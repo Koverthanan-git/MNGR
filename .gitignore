@@ -1,0 +1,6 @@
+data.json
+data.json.*
+*.bak
+*.tmp
+.DS_Store
+node_modules/

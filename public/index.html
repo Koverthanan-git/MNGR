@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Book</title>
+<style>
+:root{color-scheme:light dark}body{font:16px system-ui,sans-serif;max-width:640px;margin:auto;padding:12px}
+input,select,button{font:inherit;padding:10px;margin:3px 0;box-sizing:border-box}
+form input,form select{width:100%}li{margin:8px 0}small{opacity:.7}
+</style>
+<h2>Home Book</h2><small id="status"></small>
+<nav><button data-tab="finance">Finance</button> <button data-tab="rental">Rental</button> <button id="settings">Name / passcode</button></nav>
+<section id="finance"></section><section id="rental" hidden></section>
+<script type="module">
+import { sync, setup, onChange } from './core.js';
+import finance from './finance.js';
+import rental from './rental.js';
+const modules = { finance, rental };   // add new modules here (and in server.js)
+for (const [id, m] of Object.entries(modules)) m.mount(document.getElementById(id));
+const refresh = () => Object.values(modules).forEach(m => m.update());
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () =>
+  Object.keys(modules).forEach(id => document.getElementById(id).hidden = id !== b.dataset.tab));
+document.getElementById('settings').onclick = () => { setup(true); sync(); };
+onChange(refresh); setup(); refresh(); sync(); setInterval(sync, 10000);
+</script>
