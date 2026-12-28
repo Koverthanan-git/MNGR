@@ -1,4 +1,4 @@
-# Home Book
+# MaNaGeR
 1. Install Node.js (free) on one computer: the home "hub".
 2. In this folder run:
    - Windows PowerShell: `$env:FAMILY_KEY="your-passcode"; node server.js`
