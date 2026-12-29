@@ -1,6 +1,20 @@
+# Legacy Node prototype files
 data.json
 data.json.*
 *.bak
 *.tmp
-.DS_Store
 node_modules/
+
+# OS & IDE
+.DS_Store
+.idea/
+*.iml
+
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+*.hbbackup
