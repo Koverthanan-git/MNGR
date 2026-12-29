@@ -6,6 +6,8 @@ import 'package:uuid/uuid.dart';
 import '../../../core/auth/role.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/sync/hlc.dart';
+import '../../../core/sync/sync_engine.dart';
+import '../../../core/sync/sync_models.dart';
 import '../domain/balance_engine.dart';
 import '../domain/models.dart';
 import '../domain/statement_parser.dart';
@@ -15,14 +17,19 @@ class FinanceRepository {
   FinanceRepository({
     required AppDatabase db,
     required HlcClock clock,
+    SyncEngine? syncEngine,
     Uuid? uuid,
   }) : _db = db,
        _clock = clock,
+       _syncEngine = syncEngine ?? SyncEngine(db: db, clock: clock),
        _uuid = uuid ?? const Uuid();
 
   final AppDatabase _db;
   final HlcClock _clock;
+  final SyncEngine _syncEngine;
   final Uuid _uuid;
+
+  SyncEngine get syncEngine => _syncEngine;
 
   String nextId() => _uuid.v4();
   String nextHlc() => _clock.tick().encode();
@@ -84,6 +91,19 @@ class FinanceRepository {
             updatedAtHlc: hlc,
           ),
         );
+    await _syncEngine.recordRowChange(
+      tableName: SyncTables.familyMembers,
+      rowId: memberId,
+      senderMemberId: actor.id,
+      hlcOverride: hlc,
+      fields: {
+        'name': name.trim(),
+        'role': role.storageValue,
+        'isActive': isActive,
+        'isDeleted': false,
+        'updatedAtHlc': hlc,
+      },
+    );
     return FamilyMember(
       id: memberId,
       name: name.trim(),
@@ -145,6 +165,7 @@ class FinanceRepository {
     final accountId = id ?? nextId();
     final hlc = nextHlc();
 
+    final createdBy = existing?.createdByMemberId ?? actor.id;
     await _db.into(_db.accounts).insertOnConflictUpdate(
           AccountsCompanion.insert(
             id: accountId,
@@ -154,11 +175,28 @@ class FinanceRepository {
             isOffBudget: Value(isOffBudget),
             isArchived: Value(isArchived),
             isDeleted: const Value(false),
-            createdByMemberId: existing?.createdByMemberId ?? actor.id,
+            createdByMemberId: createdBy,
             updatedByMemberId: actor.id,
             updatedAtHlc: hlc,
           ),
         );
+    await _syncEngine.recordRowChange(
+      tableName: SyncTables.accounts,
+      rowId: accountId,
+      senderMemberId: actor.id,
+      hlcOverride: hlc,
+      fields: {
+        'name': trimmed,
+        'type': type.storageValue,
+        'openingBalancePaise': openingBalancePaise,
+        'isOffBudget': isOffBudget,
+        'isArchived': isArchived,
+        'isDeleted': false,
+        'createdByMemberId': createdBy,
+        'updatedByMemberId': actor.id,
+        'updatedAtHlc': hlc,
+      },
+    );
     return AccountRecord(
       id: accountId,
       name: trimmed,
@@ -350,6 +388,9 @@ class FinanceRepository {
 
       // Soft-delete previous splits on edit so sync history preserves deletions,
       // then insert the new split lines.
+      final oldSplits = await (_db.select(_db.transactionSplits)
+            ..where((t) => t.transactionId.equals(txnId) & t.isDeleted.equals(false)))
+          .get();
       await (_db.update(_db.transactionSplits)..where((t) => t.transactionId.equals(txnId)))
           .write(
         TransactionSplitsCompanion(
@@ -357,6 +398,23 @@ class FinanceRepository {
           updatedAtHlc: Value(hlc),
         ),
       );
+      for (final old in oldSplits) {
+        await _syncEngine.recordRowChange(
+          tableName: SyncTables.transactionSplits,
+          rowId: old.id,
+          senderMemberId: actor.id,
+          hlcOverride: hlc,
+          changeGroupId: txnId,
+          fields: {
+            'transactionId': old.transactionId,
+            'categoryId': old.categoryId,
+            'amountPaise': old.amountPaise,
+            'note': old.note,
+            'isDeleted': true,
+            'updatedAtHlc': hlc,
+          },
+        );
+      }
       for (final split in splitModels) {
         await _db.into(_db.transactionSplits).insert(
               TransactionSplitsCompanion.insert(
@@ -369,7 +427,50 @@ class FinanceRepository {
                 updatedAtHlc: split.updatedAtHlc,
               ),
             );
+        await _syncEngine.recordRowChange(
+          tableName: SyncTables.transactionSplits,
+          rowId: split.id,
+          senderMemberId: actor.id,
+          hlcOverride: hlc,
+          changeGroupId: txnId,
+          fields: {
+            'transactionId': split.transactionId,
+            'categoryId': split.categoryId,
+            'amountPaise': split.amountPaise,
+            'note': split.note,
+            'isDeleted': false,
+            'updatedAtHlc': split.updatedAtHlc,
+          },
+        );
       }
+
+      await _syncEngine.recordRowChange(
+        tableName: SyncTables.transactions,
+        rowId: candidate.id,
+        senderMemberId: actor.id,
+        hlcOverride: hlc,
+        changeGroupId: txnId,
+        fields: {
+          'type': candidate.type.storageValue,
+          'accountId': candidate.accountId,
+          'toAccountId': candidate.toAccountId,
+          'categoryId': candidate.categoryId,
+          'amountPaise': candidate.amountPaise,
+          'dateIso': candidate.dateIso,
+          'payee': candidate.payee,
+          'paymentMethod': candidate.paymentMethod.storageValue,
+          'note': candidate.note,
+          'status': candidate.status.storageValue,
+          'toStatus': candidate.toStatus?.storageValue,
+          'isReconcileAdjustment': candidate.isReconcileAdjustment,
+          'linkedModule': candidate.linkedModule,
+          'linkedEntityId': candidate.linkedEntityId,
+          'isDeleted': false,
+          'createdByMemberId': candidate.createdByMemberId,
+          'updatedByMemberId': candidate.updatedByMemberId,
+          'updatedAtHlc': candidate.updatedAtHlc,
+        },
+      );
 
       if (!isReconcileAdjustment) {
         await setSetting('last_account_${type.storageValue}', accountId);
@@ -428,6 +529,18 @@ class FinanceRepository {
         updatedAtHlc: Value(hlc),
       ),
     );
+    await _syncEngine.recordRowChange(
+      tableName: SyncTables.transactions,
+      rowId: transactionId,
+      senderMemberId: actor.id,
+      hlcOverride: hlc,
+      changeGroupId: transactionId,
+      fields: {
+        'isDeleted': true,
+        'updatedByMemberId': actor.id,
+        'updatedAtHlc': hlc,
+      },
+    );
   }
 
   Future<void> restoreTransaction({
@@ -451,6 +564,18 @@ class FinanceRepository {
         updatedByMemberId: Value(actor.id),
         updatedAtHlc: Value(hlc),
       ),
+    );
+    await _syncEngine.recordRowChange(
+      tableName: SyncTables.transactions,
+      rowId: transactionId,
+      senderMemberId: actor.id,
+      hlcOverride: hlc,
+      changeGroupId: transactionId,
+      fields: {
+        'isDeleted': false,
+        'updatedByMemberId': actor.id,
+        'updatedAtHlc': hlc,
+      },
     );
   }
 
@@ -482,6 +607,19 @@ class FinanceRepository {
           updatedAtHlc: Value(hlc),
         ),
       );
+      await _syncEngine.recordRowChange(
+        tableName: SyncTables.transactions,
+        rowId: transactionId,
+        senderMemberId: actor.id,
+        hlcOverride: hlc,
+        changeGroupId: transactionId,
+        fields: {
+          'status': TransactionStatus.voided.storageValue,
+          'toStatus': TransactionStatus.voided.storageValue,
+          'updatedByMemberId': actor.id,
+          'updatedAtHlc': hlc,
+        },
+      );
       return;
     }
 
@@ -492,6 +630,18 @@ class FinanceRepository {
         updatedByMemberId: Value(actor.id),
         updatedAtHlc: Value(hlc),
       ),
+    );
+    await _syncEngine.recordRowChange(
+      tableName: SyncTables.transactions,
+      rowId: transactionId,
+      senderMemberId: actor.id,
+      hlcOverride: hlc,
+      changeGroupId: transactionId,
+      fields: {
+        if (destinationSide) 'toStatus': status.storageValue else 'status': status.storageValue,
+        'updatedByMemberId': actor.id,
+        'updatedAtHlc': hlc,
+      },
     );
   }
 
@@ -537,29 +687,64 @@ class FinanceRepository {
           hlc: hlc,
         );
         if (adjustment != null) {
-          await _db.into(_db.transactions).insert(
-                TransactionsCompanion.insert(
-                  id: adjustment!.id,
-                  type: adjustment!.type.storageValue,
-                  accountId: adjustment!.accountId,
-                  categoryId: Value(adjustment!.categoryId),
-                  amountPaise: adjustment!.amountPaise,
-                  dateIso: adjustment!.dateIso,
-                  payee: Value(adjustment!.payee),
-                  paymentMethod: Value(adjustment!.paymentMethod.storageValue),
-                  note: Value(adjustment!.note),
-                  status: Value(TransactionStatus.reconciled.storageValue),
-                  isReconcileAdjustment: const Value(true),
-                  isDeleted: const Value(false),
-                  createdByMemberId: actor.id,
-                  updatedByMemberId: actor.id,
-                  updatedAtHlc: hlc,
-                ),
+              await _db.into(_db.transactions).insert(
+                    TransactionsCompanion.insert(
+                      id: adjustment!.id,
+                      type: adjustment!.type.storageValue,
+                      accountId: adjustment!.accountId,
+                      categoryId: Value(adjustment!.categoryId),
+                      amountPaise: adjustment!.amountPaise,
+                      dateIso: adjustment!.dateIso,
+                      payee: Value(adjustment!.payee),
+                      paymentMethod: Value(adjustment!.paymentMethod.storageValue),
+                      note: Value(adjustment!.note),
+                      status: Value(TransactionStatus.reconciled.storageValue),
+                      isReconcileAdjustment: const Value(true),
+                      isDeleted: const Value(false),
+                      createdByMemberId: actor.id,
+                      updatedByMemberId: actor.id,
+                      updatedAtHlc: hlc,
+                    ),
+                  );
+              await _syncEngine.recordRowChange(
+                tableName: SyncTables.transactions,
+                rowId: adjustment!.id,
+                senderMemberId: actor.id,
+                hlcOverride: hlc,
+                changeGroupId: adjustment!.id,
+                fields: {
+                  'type': adjustment!.type.storageValue,
+                  'accountId': adjustment!.accountId,
+                  'toAccountId': null,
+                  'categoryId': adjustment!.categoryId,
+                  'amountPaise': adjustment!.amountPaise,
+                  'dateIso': adjustment!.dateIso,
+                  'payee': adjustment!.payee,
+                  'paymentMethod': adjustment!.paymentMethod.storageValue,
+                  'note': adjustment!.note,
+                  'status': TransactionStatus.reconciled.storageValue,
+                  'toStatus': null,
+                  'isReconcileAdjustment': true,
+                  'linkedModule': null,
+                  'linkedEntityId': null,
+                  'isDeleted': false,
+                  'createdByMemberId': actor.id,
+                  'updatedByMemberId': actor.id,
+                  'updatedAtHlc': hlc,
+                },
               );
         }
       }
 
       // Promote all cleared items touching this account to reconciled.
+      final srcCleared = await (_db.select(_db.transactions)
+            ..where(
+              (t) =>
+                  t.accountId.equals(accountId) &
+                  t.status.equals(TransactionStatus.cleared.storageValue) &
+                  t.isDeleted.equals(false),
+            ))
+          .get();
       await (_db.update(_db.transactions)
             ..where(
               (t) =>
@@ -574,7 +759,29 @@ class FinanceRepository {
           updatedAtHlc: Value(hlc),
         ),
       );
+      for (final row in srcCleared) {
+        await _syncEngine.recordRowChange(
+          tableName: SyncTables.transactions,
+          rowId: row.id,
+          senderMemberId: actor.id,
+          hlcOverride: hlc,
+          changeGroupId: row.id,
+          fields: {
+            'status': TransactionStatus.reconciled.storageValue,
+            'updatedByMemberId': actor.id,
+            'updatedAtHlc': hlc,
+          },
+        );
+      }
 
+      final dstCleared = await (_db.select(_db.transactions)
+            ..where(
+              (t) =>
+                  t.toAccountId.equals(accountId) &
+                  t.toStatus.equals(TransactionStatus.cleared.storageValue) &
+                  t.isDeleted.equals(false),
+            ))
+          .get();
       await (_db.update(_db.transactions)
             ..where(
               (t) =>
@@ -589,6 +796,20 @@ class FinanceRepository {
           updatedAtHlc: Value(hlc),
         ),
       );
+      for (final row in dstCleared) {
+        await _syncEngine.recordRowChange(
+          tableName: SyncTables.transactions,
+          rowId: row.id,
+          senderMemberId: actor.id,
+          hlcOverride: hlc,
+          changeGroupId: row.id,
+          fields: {
+            'toStatus': TransactionStatus.reconciled.storageValue,
+            'updatedByMemberId': actor.id,
+            'updatedAtHlc': hlc,
+          },
+        );
+      }
     });
 
     return adjustment;
@@ -630,18 +851,34 @@ class FinanceRepository {
     }
     final presetId = id ?? nextId();
     final hlc = nextHlc();
+    final linesJson = jsonEncode(lines.map((l) => l.toJson()).toList());
     await _db.into(_db.quickPresets).insertOnConflictUpdate(
           QuickPresetsCompanion.insert(
             id: presetId,
             label: label.trim(),
             accountId: Value(accountId),
             paymentMethod: Value(paymentMethod.storageValue),
-            linesJson: jsonEncode(lines.map((l) => l.toJson()).toList()),
+            linesJson: linesJson,
             sortOrder: Value(sortOrder),
             isDeleted: const Value(false),
             updatedAtHlc: hlc,
           ),
         );
+    await _syncEngine.recordRowChange(
+      tableName: SyncTables.quickPresets,
+      rowId: presetId,
+      senderMemberId: actor.id,
+      hlcOverride: hlc,
+      fields: {
+        'label': label.trim(),
+        'accountId': accountId,
+        'paymentMethod': paymentMethod.storageValue,
+        'linesJson': linesJson,
+        'sortOrder': sortOrder,
+        'isDeleted': false,
+        'updatedAtHlc': hlc,
+      },
+    );
     return QuickPresetRecord(
       id: presetId,
       label: label.trim(),
@@ -658,11 +895,22 @@ class FinanceRepository {
     required String presetId,
   }) async {
     RoleGuard.requireAllowed(actor: actor, action: DomainAction.managePresets);
+    final hlc = nextHlc();
     await (_db.update(_db.quickPresets)..where((t) => t.id.equals(presetId))).write(
       QuickPresetsCompanion(
         isDeleted: const Value(true),
-        updatedAtHlc: Value(nextHlc()),
+        updatedAtHlc: Value(hlc),
       ),
+    );
+    await _syncEngine.recordRowChange(
+      tableName: SyncTables.quickPresets,
+      rowId: presetId,
+      senderMemberId: actor.id,
+      hlcOverride: hlc,
+      fields: {
+        'isDeleted': true,
+        'updatedAtHlc': hlc,
+      },
     );
   }
 
@@ -800,6 +1048,33 @@ class FinanceRepository {
                 updatedAtHlc: txn.updatedAtHlc,
               ),
             );
+        await _syncEngine.recordRowChange(
+          tableName: SyncTables.transactions,
+          rowId: txn.id,
+          senderMemberId: actor.id,
+          hlcOverride: hlc,
+          changeGroupId: txn.id,
+          fields: {
+            'type': txn.type.storageValue,
+            'accountId': txn.accountId,
+            'toAccountId': txn.toAccountId,
+            'categoryId': txn.categoryId,
+            'amountPaise': txn.amountPaise,
+            'dateIso': txn.dateIso,
+            'payee': txn.payee,
+            'paymentMethod': txn.paymentMethod.storageValue,
+            'note': txn.note,
+            'status': txn.status.storageValue,
+            'toStatus': txn.toStatus?.storageValue,
+            'isReconcileAdjustment': false,
+            'linkedModule': txn.linkedModule,
+            'linkedEntityId': null,
+            'isDeleted': false,
+            'createdByMemberId': txn.createdByMemberId,
+            'updatedByMemberId': txn.updatedByMemberId,
+            'updatedAtHlc': txn.updatedAtHlc,
+          },
+        );
       }
 
       if (preserveCurrentBalances) {
@@ -808,12 +1083,24 @@ class FinanceRepository {
           if (acc == null || entry.value == 0) continue;
           final adj = -entry.value;
           openingAdjustments[acc.id] = adj;
+          final newOpening = acc.openingBalancePaise + adj;
           await (_db.update(_db.accounts)..where((t) => t.id.equals(acc.id))).write(
             AccountsCompanion(
-              openingBalancePaise: Value(acc.openingBalancePaise + adj),
+              openingBalancePaise: Value(newOpening),
               updatedByMemberId: Value(actor.id),
               updatedAtHlc: Value(hlc),
             ),
+          );
+          await _syncEngine.recordRowChange(
+            tableName: SyncTables.accounts,
+            rowId: acc.id,
+            senderMemberId: actor.id,
+            hlcOverride: hlc,
+            fields: {
+              'openingBalancePaise': newOpening,
+              'updatedByMemberId': actor.id,
+              'updatedAtHlc': hlc,
+            },
           );
         }
       }

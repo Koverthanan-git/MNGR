@@ -28,5 +28,13 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Home Book discovers and syncs directly with your paired family devices over local Wi-Fi.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_homebook._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Home Book uses the camera to scan pairing QR codes from family devices.</string>
 </dict>
 </plist>

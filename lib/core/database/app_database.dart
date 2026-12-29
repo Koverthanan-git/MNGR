@@ -6,6 +6,7 @@ import 'package:drift/native.dart';
 
 import '../auth/role.dart';
 import '../sync/hlc.dart';
+import '../sync/sync_tables.dart';
 import '../../modules/finance/data/finance_tables.dart';
 import '../../modules/finance/domain/seeds.dart';
 import 'core_tables.dart';
@@ -29,6 +30,12 @@ class CipherUnavailableException implements Exception {
     Transactions,
     TransactionSplits,
     QuickPresets,
+    DeviceIdentities,
+    PairedDevices,
+    SyncOplog,
+    SyncFieldClocks,
+    SyncWatermarks,
+    SyncConflicts,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -68,13 +75,23 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) async {
           await m.createAll();
           await seedDefaults();
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.createTable(deviceIdentities);
+            await m.createTable(pairedDevices);
+            await m.createTable(syncOplog);
+            await m.createTable(syncFieldClocks);
+            await m.createTable(syncWatermarks);
+            await m.createTable(syncConflicts);
+          }
         },
       );
 

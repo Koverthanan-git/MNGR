@@ -6,6 +6,7 @@ import '../modules/finance/ui/overview_screen.dart';
 import '../modules/finance/ui/transactions_screen.dart';
 import '../modules/finance/ui/trash_screen.dart';
 import 'settings_screen.dart';
+import 'sync_screen.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -21,6 +22,7 @@ class _HomeShellState extends State<HomeShell> {
     OverviewScreen(),
     AccountsScreen(),
     TransactionsScreen(),
+    SyncScreen(),
     TrashScreen(),
     SettingsScreen(),
   ];
@@ -34,6 +36,7 @@ class _HomeShellState extends State<HomeShell> {
       (label: l10n.navOverview, icon: Icons.dashboard_outlined),
       (label: l10n.navAccounts, icon: Icons.account_balance_outlined),
       (label: l10n.navTransactions, icon: Icons.receipt_long_outlined),
+      (label: 'Sync', icon: Icons.sync),
       (label: l10n.navTrash, icon: Icons.delete_outline),
       (label: l10n.navSettings, icon: Icons.settings_outlined),
     ];

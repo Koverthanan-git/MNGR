@@ -3870,6 +3870,2755 @@ class QuickPresetsCompanion extends UpdateCompanion<QuickPresetRow> {
   }
 }
 
+class $DeviceIdentitiesTable extends DeviceIdentities
+    with TableInfo<$DeviceIdentitiesTable, DeviceIdentityRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DeviceIdentitiesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deviceNameMeta = const VerificationMeta(
+    'deviceName',
+  );
+  @override
+  late final GeneratedColumn<String> deviceName = GeneratedColumn<String>(
+    'device_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _memberIdMeta = const VerificationMeta(
+    'memberId',
+  );
+  @override
+  late final GeneratedColumn<String> memberId = GeneratedColumn<String>(
+    'member_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ed25519PrivateKeyB64Meta =
+      const VerificationMeta('ed25519PrivateKeyB64');
+  @override
+  late final GeneratedColumn<String> ed25519PrivateKeyB64 =
+      GeneratedColumn<String>(
+        'ed25519_private_key_b64',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _ed25519PublicKeyB64Meta =
+      const VerificationMeta('ed25519PublicKeyB64');
+  @override
+  late final GeneratedColumn<String> ed25519PublicKeyB64 =
+      GeneratedColumn<String>(
+        'ed25519_public_key_b64',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    deviceId,
+    deviceName,
+    memberId,
+    ed25519PrivateKeyB64,
+    ed25519PublicKeyB64,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'device_identities';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DeviceIdentityRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('device_name')) {
+      context.handle(
+        _deviceNameMeta,
+        deviceName.isAcceptableOrUnknown(data['device_name']!, _deviceNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceNameMeta);
+    }
+    if (data.containsKey('member_id')) {
+      context.handle(
+        _memberIdMeta,
+        memberId.isAcceptableOrUnknown(data['member_id']!, _memberIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_memberIdMeta);
+    }
+    if (data.containsKey('ed25519_private_key_b64')) {
+      context.handle(
+        _ed25519PrivateKeyB64Meta,
+        ed25519PrivateKeyB64.isAcceptableOrUnknown(
+          data['ed25519_private_key_b64']!,
+          _ed25519PrivateKeyB64Meta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_ed25519PrivateKeyB64Meta);
+    }
+    if (data.containsKey('ed25519_public_key_b64')) {
+      context.handle(
+        _ed25519PublicKeyB64Meta,
+        ed25519PublicKeyB64.isAcceptableOrUnknown(
+          data['ed25519_public_key_b64']!,
+          _ed25519PublicKeyB64Meta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_ed25519PublicKeyB64Meta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DeviceIdentityRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DeviceIdentityRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      deviceName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_name'],
+      )!,
+      memberId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}member_id'],
+      )!,
+      ed25519PrivateKeyB64: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ed25519_private_key_b64'],
+      )!,
+      ed25519PublicKeyB64: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ed25519_public_key_b64'],
+      )!,
+    );
+  }
+
+  @override
+  $DeviceIdentitiesTable createAlias(String alias) {
+    return $DeviceIdentitiesTable(attachedDatabase, alias);
+  }
+}
+
+class DeviceIdentityRow extends DataClass
+    implements Insertable<DeviceIdentityRow> {
+  final String id;
+  final String deviceId;
+  final String deviceName;
+  final String memberId;
+  final String ed25519PrivateKeyB64;
+  final String ed25519PublicKeyB64;
+  const DeviceIdentityRow({
+    required this.id,
+    required this.deviceId,
+    required this.deviceName,
+    required this.memberId,
+    required this.ed25519PrivateKeyB64,
+    required this.ed25519PublicKeyB64,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['device_id'] = Variable<String>(deviceId);
+    map['device_name'] = Variable<String>(deviceName);
+    map['member_id'] = Variable<String>(memberId);
+    map['ed25519_private_key_b64'] = Variable<String>(ed25519PrivateKeyB64);
+    map['ed25519_public_key_b64'] = Variable<String>(ed25519PublicKeyB64);
+    return map;
+  }
+
+  DeviceIdentitiesCompanion toCompanion(bool nullToAbsent) {
+    return DeviceIdentitiesCompanion(
+      id: Value(id),
+      deviceId: Value(deviceId),
+      deviceName: Value(deviceName),
+      memberId: Value(memberId),
+      ed25519PrivateKeyB64: Value(ed25519PrivateKeyB64),
+      ed25519PublicKeyB64: Value(ed25519PublicKeyB64),
+    );
+  }
+
+  factory DeviceIdentityRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DeviceIdentityRow(
+      id: serializer.fromJson<String>(json['id']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      deviceName: serializer.fromJson<String>(json['deviceName']),
+      memberId: serializer.fromJson<String>(json['memberId']),
+      ed25519PrivateKeyB64: serializer.fromJson<String>(
+        json['ed25519PrivateKeyB64'],
+      ),
+      ed25519PublicKeyB64: serializer.fromJson<String>(
+        json['ed25519PublicKeyB64'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'deviceName': serializer.toJson<String>(deviceName),
+      'memberId': serializer.toJson<String>(memberId),
+      'ed25519PrivateKeyB64': serializer.toJson<String>(ed25519PrivateKeyB64),
+      'ed25519PublicKeyB64': serializer.toJson<String>(ed25519PublicKeyB64),
+    };
+  }
+
+  DeviceIdentityRow copyWith({
+    String? id,
+    String? deviceId,
+    String? deviceName,
+    String? memberId,
+    String? ed25519PrivateKeyB64,
+    String? ed25519PublicKeyB64,
+  }) => DeviceIdentityRow(
+    id: id ?? this.id,
+    deviceId: deviceId ?? this.deviceId,
+    deviceName: deviceName ?? this.deviceName,
+    memberId: memberId ?? this.memberId,
+    ed25519PrivateKeyB64: ed25519PrivateKeyB64 ?? this.ed25519PrivateKeyB64,
+    ed25519PublicKeyB64: ed25519PublicKeyB64 ?? this.ed25519PublicKeyB64,
+  );
+  DeviceIdentityRow copyWithCompanion(DeviceIdentitiesCompanion data) {
+    return DeviceIdentityRow(
+      id: data.id.present ? data.id.value : this.id,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      deviceName: data.deviceName.present
+          ? data.deviceName.value
+          : this.deviceName,
+      memberId: data.memberId.present ? data.memberId.value : this.memberId,
+      ed25519PrivateKeyB64: data.ed25519PrivateKeyB64.present
+          ? data.ed25519PrivateKeyB64.value
+          : this.ed25519PrivateKeyB64,
+      ed25519PublicKeyB64: data.ed25519PublicKeyB64.present
+          ? data.ed25519PublicKeyB64.value
+          : this.ed25519PublicKeyB64,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeviceIdentityRow(')
+          ..write('id: $id, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('deviceName: $deviceName, ')
+          ..write('memberId: $memberId, ')
+          ..write('ed25519PrivateKeyB64: $ed25519PrivateKeyB64, ')
+          ..write('ed25519PublicKeyB64: $ed25519PublicKeyB64')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    deviceId,
+    deviceName,
+    memberId,
+    ed25519PrivateKeyB64,
+    ed25519PublicKeyB64,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DeviceIdentityRow &&
+          other.id == this.id &&
+          other.deviceId == this.deviceId &&
+          other.deviceName == this.deviceName &&
+          other.memberId == this.memberId &&
+          other.ed25519PrivateKeyB64 == this.ed25519PrivateKeyB64 &&
+          other.ed25519PublicKeyB64 == this.ed25519PublicKeyB64);
+}
+
+class DeviceIdentitiesCompanion extends UpdateCompanion<DeviceIdentityRow> {
+  final Value<String> id;
+  final Value<String> deviceId;
+  final Value<String> deviceName;
+  final Value<String> memberId;
+  final Value<String> ed25519PrivateKeyB64;
+  final Value<String> ed25519PublicKeyB64;
+  final Value<int> rowid;
+  const DeviceIdentitiesCompanion({
+    this.id = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.deviceName = const Value.absent(),
+    this.memberId = const Value.absent(),
+    this.ed25519PrivateKeyB64 = const Value.absent(),
+    this.ed25519PublicKeyB64 = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DeviceIdentitiesCompanion.insert({
+    required String id,
+    required String deviceId,
+    required String deviceName,
+    required String memberId,
+    required String ed25519PrivateKeyB64,
+    required String ed25519PublicKeyB64,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       deviceId = Value(deviceId),
+       deviceName = Value(deviceName),
+       memberId = Value(memberId),
+       ed25519PrivateKeyB64 = Value(ed25519PrivateKeyB64),
+       ed25519PublicKeyB64 = Value(ed25519PublicKeyB64);
+  static Insertable<DeviceIdentityRow> custom({
+    Expression<String>? id,
+    Expression<String>? deviceId,
+    Expression<String>? deviceName,
+    Expression<String>? memberId,
+    Expression<String>? ed25519PrivateKeyB64,
+    Expression<String>? ed25519PublicKeyB64,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (deviceId != null) 'device_id': deviceId,
+      if (deviceName != null) 'device_name': deviceName,
+      if (memberId != null) 'member_id': memberId,
+      if (ed25519PrivateKeyB64 != null)
+        'ed25519_private_key_b64': ed25519PrivateKeyB64,
+      if (ed25519PublicKeyB64 != null)
+        'ed25519_public_key_b64': ed25519PublicKeyB64,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DeviceIdentitiesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? deviceId,
+    Value<String>? deviceName,
+    Value<String>? memberId,
+    Value<String>? ed25519PrivateKeyB64,
+    Value<String>? ed25519PublicKeyB64,
+    Value<int>? rowid,
+  }) {
+    return DeviceIdentitiesCompanion(
+      id: id ?? this.id,
+      deviceId: deviceId ?? this.deviceId,
+      deviceName: deviceName ?? this.deviceName,
+      memberId: memberId ?? this.memberId,
+      ed25519PrivateKeyB64: ed25519PrivateKeyB64 ?? this.ed25519PrivateKeyB64,
+      ed25519PublicKeyB64: ed25519PublicKeyB64 ?? this.ed25519PublicKeyB64,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (deviceName.present) {
+      map['device_name'] = Variable<String>(deviceName.value);
+    }
+    if (memberId.present) {
+      map['member_id'] = Variable<String>(memberId.value);
+    }
+    if (ed25519PrivateKeyB64.present) {
+      map['ed25519_private_key_b64'] = Variable<String>(
+        ed25519PrivateKeyB64.value,
+      );
+    }
+    if (ed25519PublicKeyB64.present) {
+      map['ed25519_public_key_b64'] = Variable<String>(
+        ed25519PublicKeyB64.value,
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeviceIdentitiesCompanion(')
+          ..write('id: $id, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('deviceName: $deviceName, ')
+          ..write('memberId: $memberId, ')
+          ..write('ed25519PrivateKeyB64: $ed25519PrivateKeyB64, ')
+          ..write('ed25519PublicKeyB64: $ed25519PublicKeyB64, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PairedDevicesTable extends PairedDevices
+    with TableInfo<$PairedDevicesTable, PairedDeviceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PairedDevicesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deviceNameMeta = const VerificationMeta(
+    'deviceName',
+  );
+  @override
+  late final GeneratedColumn<String> deviceName = GeneratedColumn<String>(
+    'device_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _memberIdMeta = const VerificationMeta(
+    'memberId',
+  );
+  @override
+  late final GeneratedColumn<String> memberId = GeneratedColumn<String>(
+    'member_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publicKeyB64Meta = const VerificationMeta(
+    'publicKeyB64',
+  );
+  @override
+  late final GeneratedColumn<String> publicKeyB64 = GeneratedColumn<String>(
+    'public_key_b64',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sharedSecretB64Meta = const VerificationMeta(
+    'sharedSecretB64',
+  );
+  @override
+  late final GeneratedColumn<String> sharedSecretB64 = GeneratedColumn<String>(
+    'shared_secret_b64',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastIpMeta = const VerificationMeta('lastIp');
+  @override
+  late final GeneratedColumn<String> lastIp = GeneratedColumn<String>(
+    'last_ip',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastPortMeta = const VerificationMeta(
+    'lastPort',
+  );
+  @override
+  late final GeneratedColumn<int> lastPort = GeneratedColumn<int>(
+    'last_port',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastSyncedAtIsoMeta = const VerificationMeta(
+    'lastSyncedAtIso',
+  );
+  @override
+  late final GeneratedColumn<String> lastSyncedAtIso = GeneratedColumn<String>(
+    'last_synced_at_iso',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastKnownPeerVectorJsonMeta =
+      const VerificationMeta('lastKnownPeerVectorJson');
+  @override
+  late final GeneratedColumn<String> lastKnownPeerVectorJson =
+      GeneratedColumn<String>(
+        'last_known_peer_vector_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('{}'),
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    deviceId,
+    deviceName,
+    memberId,
+    publicKeyB64,
+    sharedSecretB64,
+    lastIp,
+    lastPort,
+    lastSyncedAtIso,
+    lastKnownPeerVectorJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'paired_devices';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PairedDeviceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('device_name')) {
+      context.handle(
+        _deviceNameMeta,
+        deviceName.isAcceptableOrUnknown(data['device_name']!, _deviceNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceNameMeta);
+    }
+    if (data.containsKey('member_id')) {
+      context.handle(
+        _memberIdMeta,
+        memberId.isAcceptableOrUnknown(data['member_id']!, _memberIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_memberIdMeta);
+    }
+    if (data.containsKey('public_key_b64')) {
+      context.handle(
+        _publicKeyB64Meta,
+        publicKeyB64.isAcceptableOrUnknown(
+          data['public_key_b64']!,
+          _publicKeyB64Meta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicKeyB64Meta);
+    }
+    if (data.containsKey('shared_secret_b64')) {
+      context.handle(
+        _sharedSecretB64Meta,
+        sharedSecretB64.isAcceptableOrUnknown(
+          data['shared_secret_b64']!,
+          _sharedSecretB64Meta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sharedSecretB64Meta);
+    }
+    if (data.containsKey('last_ip')) {
+      context.handle(
+        _lastIpMeta,
+        lastIp.isAcceptableOrUnknown(data['last_ip']!, _lastIpMeta),
+      );
+    }
+    if (data.containsKey('last_port')) {
+      context.handle(
+        _lastPortMeta,
+        lastPort.isAcceptableOrUnknown(data['last_port']!, _lastPortMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at_iso')) {
+      context.handle(
+        _lastSyncedAtIsoMeta,
+        lastSyncedAtIso.isAcceptableOrUnknown(
+          data['last_synced_at_iso']!,
+          _lastSyncedAtIsoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_known_peer_vector_json')) {
+      context.handle(
+        _lastKnownPeerVectorJsonMeta,
+        lastKnownPeerVectorJson.isAcceptableOrUnknown(
+          data['last_known_peer_vector_json']!,
+          _lastKnownPeerVectorJsonMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {deviceId};
+  @override
+  PairedDeviceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PairedDeviceRow(
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      deviceName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_name'],
+      )!,
+      memberId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}member_id'],
+      )!,
+      publicKeyB64: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}public_key_b64'],
+      )!,
+      sharedSecretB64: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shared_secret_b64'],
+      )!,
+      lastIp: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_ip'],
+      ),
+      lastPort: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_port'],
+      ),
+      lastSyncedAtIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_synced_at_iso'],
+      ),
+      lastKnownPeerVectorJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_known_peer_vector_json'],
+      )!,
+    );
+  }
+
+  @override
+  $PairedDevicesTable createAlias(String alias) {
+    return $PairedDevicesTable(attachedDatabase, alias);
+  }
+}
+
+class PairedDeviceRow extends DataClass implements Insertable<PairedDeviceRow> {
+  final String deviceId;
+  final String deviceName;
+  final String memberId;
+  final String publicKeyB64;
+  final String sharedSecretB64;
+  final String? lastIp;
+  final int? lastPort;
+  final String? lastSyncedAtIso;
+  final String lastKnownPeerVectorJson;
+  const PairedDeviceRow({
+    required this.deviceId,
+    required this.deviceName,
+    required this.memberId,
+    required this.publicKeyB64,
+    required this.sharedSecretB64,
+    this.lastIp,
+    this.lastPort,
+    this.lastSyncedAtIso,
+    required this.lastKnownPeerVectorJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['device_id'] = Variable<String>(deviceId);
+    map['device_name'] = Variable<String>(deviceName);
+    map['member_id'] = Variable<String>(memberId);
+    map['public_key_b64'] = Variable<String>(publicKeyB64);
+    map['shared_secret_b64'] = Variable<String>(sharedSecretB64);
+    if (!nullToAbsent || lastIp != null) {
+      map['last_ip'] = Variable<String>(lastIp);
+    }
+    if (!nullToAbsent || lastPort != null) {
+      map['last_port'] = Variable<int>(lastPort);
+    }
+    if (!nullToAbsent || lastSyncedAtIso != null) {
+      map['last_synced_at_iso'] = Variable<String>(lastSyncedAtIso);
+    }
+    map['last_known_peer_vector_json'] = Variable<String>(
+      lastKnownPeerVectorJson,
+    );
+    return map;
+  }
+
+  PairedDevicesCompanion toCompanion(bool nullToAbsent) {
+    return PairedDevicesCompanion(
+      deviceId: Value(deviceId),
+      deviceName: Value(deviceName),
+      memberId: Value(memberId),
+      publicKeyB64: Value(publicKeyB64),
+      sharedSecretB64: Value(sharedSecretB64),
+      lastIp: lastIp == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastIp),
+      lastPort: lastPort == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastPort),
+      lastSyncedAtIso: lastSyncedAtIso == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAtIso),
+      lastKnownPeerVectorJson: Value(lastKnownPeerVectorJson),
+    );
+  }
+
+  factory PairedDeviceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PairedDeviceRow(
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      deviceName: serializer.fromJson<String>(json['deviceName']),
+      memberId: serializer.fromJson<String>(json['memberId']),
+      publicKeyB64: serializer.fromJson<String>(json['publicKeyB64']),
+      sharedSecretB64: serializer.fromJson<String>(json['sharedSecretB64']),
+      lastIp: serializer.fromJson<String?>(json['lastIp']),
+      lastPort: serializer.fromJson<int?>(json['lastPort']),
+      lastSyncedAtIso: serializer.fromJson<String?>(json['lastSyncedAtIso']),
+      lastKnownPeerVectorJson: serializer.fromJson<String>(
+        json['lastKnownPeerVectorJson'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'deviceId': serializer.toJson<String>(deviceId),
+      'deviceName': serializer.toJson<String>(deviceName),
+      'memberId': serializer.toJson<String>(memberId),
+      'publicKeyB64': serializer.toJson<String>(publicKeyB64),
+      'sharedSecretB64': serializer.toJson<String>(sharedSecretB64),
+      'lastIp': serializer.toJson<String?>(lastIp),
+      'lastPort': serializer.toJson<int?>(lastPort),
+      'lastSyncedAtIso': serializer.toJson<String?>(lastSyncedAtIso),
+      'lastKnownPeerVectorJson': serializer.toJson<String>(
+        lastKnownPeerVectorJson,
+      ),
+    };
+  }
+
+  PairedDeviceRow copyWith({
+    String? deviceId,
+    String? deviceName,
+    String? memberId,
+    String? publicKeyB64,
+    String? sharedSecretB64,
+    Value<String?> lastIp = const Value.absent(),
+    Value<int?> lastPort = const Value.absent(),
+    Value<String?> lastSyncedAtIso = const Value.absent(),
+    String? lastKnownPeerVectorJson,
+  }) => PairedDeviceRow(
+    deviceId: deviceId ?? this.deviceId,
+    deviceName: deviceName ?? this.deviceName,
+    memberId: memberId ?? this.memberId,
+    publicKeyB64: publicKeyB64 ?? this.publicKeyB64,
+    sharedSecretB64: sharedSecretB64 ?? this.sharedSecretB64,
+    lastIp: lastIp.present ? lastIp.value : this.lastIp,
+    lastPort: lastPort.present ? lastPort.value : this.lastPort,
+    lastSyncedAtIso: lastSyncedAtIso.present
+        ? lastSyncedAtIso.value
+        : this.lastSyncedAtIso,
+    lastKnownPeerVectorJson:
+        lastKnownPeerVectorJson ?? this.lastKnownPeerVectorJson,
+  );
+  PairedDeviceRow copyWithCompanion(PairedDevicesCompanion data) {
+    return PairedDeviceRow(
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      deviceName: data.deviceName.present
+          ? data.deviceName.value
+          : this.deviceName,
+      memberId: data.memberId.present ? data.memberId.value : this.memberId,
+      publicKeyB64: data.publicKeyB64.present
+          ? data.publicKeyB64.value
+          : this.publicKeyB64,
+      sharedSecretB64: data.sharedSecretB64.present
+          ? data.sharedSecretB64.value
+          : this.sharedSecretB64,
+      lastIp: data.lastIp.present ? data.lastIp.value : this.lastIp,
+      lastPort: data.lastPort.present ? data.lastPort.value : this.lastPort,
+      lastSyncedAtIso: data.lastSyncedAtIso.present
+          ? data.lastSyncedAtIso.value
+          : this.lastSyncedAtIso,
+      lastKnownPeerVectorJson: data.lastKnownPeerVectorJson.present
+          ? data.lastKnownPeerVectorJson.value
+          : this.lastKnownPeerVectorJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PairedDeviceRow(')
+          ..write('deviceId: $deviceId, ')
+          ..write('deviceName: $deviceName, ')
+          ..write('memberId: $memberId, ')
+          ..write('publicKeyB64: $publicKeyB64, ')
+          ..write('sharedSecretB64: $sharedSecretB64, ')
+          ..write('lastIp: $lastIp, ')
+          ..write('lastPort: $lastPort, ')
+          ..write('lastSyncedAtIso: $lastSyncedAtIso, ')
+          ..write('lastKnownPeerVectorJson: $lastKnownPeerVectorJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    deviceId,
+    deviceName,
+    memberId,
+    publicKeyB64,
+    sharedSecretB64,
+    lastIp,
+    lastPort,
+    lastSyncedAtIso,
+    lastKnownPeerVectorJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PairedDeviceRow &&
+          other.deviceId == this.deviceId &&
+          other.deviceName == this.deviceName &&
+          other.memberId == this.memberId &&
+          other.publicKeyB64 == this.publicKeyB64 &&
+          other.sharedSecretB64 == this.sharedSecretB64 &&
+          other.lastIp == this.lastIp &&
+          other.lastPort == this.lastPort &&
+          other.lastSyncedAtIso == this.lastSyncedAtIso &&
+          other.lastKnownPeerVectorJson == this.lastKnownPeerVectorJson);
+}
+
+class PairedDevicesCompanion extends UpdateCompanion<PairedDeviceRow> {
+  final Value<String> deviceId;
+  final Value<String> deviceName;
+  final Value<String> memberId;
+  final Value<String> publicKeyB64;
+  final Value<String> sharedSecretB64;
+  final Value<String?> lastIp;
+  final Value<int?> lastPort;
+  final Value<String?> lastSyncedAtIso;
+  final Value<String> lastKnownPeerVectorJson;
+  final Value<int> rowid;
+  const PairedDevicesCompanion({
+    this.deviceId = const Value.absent(),
+    this.deviceName = const Value.absent(),
+    this.memberId = const Value.absent(),
+    this.publicKeyB64 = const Value.absent(),
+    this.sharedSecretB64 = const Value.absent(),
+    this.lastIp = const Value.absent(),
+    this.lastPort = const Value.absent(),
+    this.lastSyncedAtIso = const Value.absent(),
+    this.lastKnownPeerVectorJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PairedDevicesCompanion.insert({
+    required String deviceId,
+    required String deviceName,
+    required String memberId,
+    required String publicKeyB64,
+    required String sharedSecretB64,
+    this.lastIp = const Value.absent(),
+    this.lastPort = const Value.absent(),
+    this.lastSyncedAtIso = const Value.absent(),
+    this.lastKnownPeerVectorJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : deviceId = Value(deviceId),
+       deviceName = Value(deviceName),
+       memberId = Value(memberId),
+       publicKeyB64 = Value(publicKeyB64),
+       sharedSecretB64 = Value(sharedSecretB64);
+  static Insertable<PairedDeviceRow> custom({
+    Expression<String>? deviceId,
+    Expression<String>? deviceName,
+    Expression<String>? memberId,
+    Expression<String>? publicKeyB64,
+    Expression<String>? sharedSecretB64,
+    Expression<String>? lastIp,
+    Expression<int>? lastPort,
+    Expression<String>? lastSyncedAtIso,
+    Expression<String>? lastKnownPeerVectorJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (deviceId != null) 'device_id': deviceId,
+      if (deviceName != null) 'device_name': deviceName,
+      if (memberId != null) 'member_id': memberId,
+      if (publicKeyB64 != null) 'public_key_b64': publicKeyB64,
+      if (sharedSecretB64 != null) 'shared_secret_b64': sharedSecretB64,
+      if (lastIp != null) 'last_ip': lastIp,
+      if (lastPort != null) 'last_port': lastPort,
+      if (lastSyncedAtIso != null) 'last_synced_at_iso': lastSyncedAtIso,
+      if (lastKnownPeerVectorJson != null)
+        'last_known_peer_vector_json': lastKnownPeerVectorJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PairedDevicesCompanion copyWith({
+    Value<String>? deviceId,
+    Value<String>? deviceName,
+    Value<String>? memberId,
+    Value<String>? publicKeyB64,
+    Value<String>? sharedSecretB64,
+    Value<String?>? lastIp,
+    Value<int?>? lastPort,
+    Value<String?>? lastSyncedAtIso,
+    Value<String>? lastKnownPeerVectorJson,
+    Value<int>? rowid,
+  }) {
+    return PairedDevicesCompanion(
+      deviceId: deviceId ?? this.deviceId,
+      deviceName: deviceName ?? this.deviceName,
+      memberId: memberId ?? this.memberId,
+      publicKeyB64: publicKeyB64 ?? this.publicKeyB64,
+      sharedSecretB64: sharedSecretB64 ?? this.sharedSecretB64,
+      lastIp: lastIp ?? this.lastIp,
+      lastPort: lastPort ?? this.lastPort,
+      lastSyncedAtIso: lastSyncedAtIso ?? this.lastSyncedAtIso,
+      lastKnownPeerVectorJson:
+          lastKnownPeerVectorJson ?? this.lastKnownPeerVectorJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (deviceName.present) {
+      map['device_name'] = Variable<String>(deviceName.value);
+    }
+    if (memberId.present) {
+      map['member_id'] = Variable<String>(memberId.value);
+    }
+    if (publicKeyB64.present) {
+      map['public_key_b64'] = Variable<String>(publicKeyB64.value);
+    }
+    if (sharedSecretB64.present) {
+      map['shared_secret_b64'] = Variable<String>(sharedSecretB64.value);
+    }
+    if (lastIp.present) {
+      map['last_ip'] = Variable<String>(lastIp.value);
+    }
+    if (lastPort.present) {
+      map['last_port'] = Variable<int>(lastPort.value);
+    }
+    if (lastSyncedAtIso.present) {
+      map['last_synced_at_iso'] = Variable<String>(lastSyncedAtIso.value);
+    }
+    if (lastKnownPeerVectorJson.present) {
+      map['last_known_peer_vector_json'] = Variable<String>(
+        lastKnownPeerVectorJson.value,
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PairedDevicesCompanion(')
+          ..write('deviceId: $deviceId, ')
+          ..write('deviceName: $deviceName, ')
+          ..write('memberId: $memberId, ')
+          ..write('publicKeyB64: $publicKeyB64, ')
+          ..write('sharedSecretB64: $sharedSecretB64, ')
+          ..write('lastIp: $lastIp, ')
+          ..write('lastPort: $lastPort, ')
+          ..write('lastSyncedAtIso: $lastSyncedAtIso, ')
+          ..write('lastKnownPeerVectorJson: $lastKnownPeerVectorJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncOplogTable extends SyncOplog
+    with TableInfo<$SyncOplogTable, SyncOplogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncOplogTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originDeviceIdMeta = const VerificationMeta(
+    'originDeviceId',
+  );
+  @override
+  late final GeneratedColumn<String> originDeviceId = GeneratedColumn<String>(
+    'origin_device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originSeqMeta = const VerificationMeta(
+    'originSeq',
+  );
+  @override
+  late final GeneratedColumn<int> originSeq = GeneratedColumn<int>(
+    'origin_seq',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+    'hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _senderMemberIdMeta = const VerificationMeta(
+    'senderMemberId',
+  );
+  @override
+  late final GeneratedColumn<String> senderMemberId = GeneratedColumn<String>(
+    'sender_member_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _changeGroupIdMeta = const VerificationMeta(
+    'changeGroupId',
+  );
+  @override
+  late final GeneratedColumn<String> changeGroupId = GeneratedColumn<String>(
+    'change_group_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tableNameColMeta = const VerificationMeta(
+    'tableNameCol',
+  );
+  @override
+  late final GeneratedColumn<String> tableNameCol = GeneratedColumn<String>(
+    'table_name_col',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rowIdMeta = const VerificationMeta('rowId');
+  @override
+  late final GeneratedColumn<String> rowId = GeneratedColumn<String>(
+    'row_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fieldNameMeta = const VerificationMeta(
+    'fieldName',
+  );
+  @override
+  late final GeneratedColumn<String> fieldName = GeneratedColumn<String>(
+    'field_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueJsonMeta = const VerificationMeta(
+    'valueJson',
+  );
+  @override
+  late final GeneratedColumn<String> valueJson = GeneratedColumn<String>(
+    'value_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    originDeviceId,
+    originSeq,
+    hlc,
+    senderMemberId,
+    changeGroupId,
+    tableNameCol,
+    rowId,
+    fieldName,
+    valueJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_oplog';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncOplogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('origin_device_id')) {
+      context.handle(
+        _originDeviceIdMeta,
+        originDeviceId.isAcceptableOrUnknown(
+          data['origin_device_id']!,
+          _originDeviceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_originDeviceIdMeta);
+    }
+    if (data.containsKey('origin_seq')) {
+      context.handle(
+        _originSeqMeta,
+        originSeq.isAcceptableOrUnknown(data['origin_seq']!, _originSeqMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_originSeqMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+        _hlcMeta,
+        hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('sender_member_id')) {
+      context.handle(
+        _senderMemberIdMeta,
+        senderMemberId.isAcceptableOrUnknown(
+          data['sender_member_id']!,
+          _senderMemberIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_senderMemberIdMeta);
+    }
+    if (data.containsKey('change_group_id')) {
+      context.handle(
+        _changeGroupIdMeta,
+        changeGroupId.isAcceptableOrUnknown(
+          data['change_group_id']!,
+          _changeGroupIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_changeGroupIdMeta);
+    }
+    if (data.containsKey('table_name_col')) {
+      context.handle(
+        _tableNameColMeta,
+        tableNameCol.isAcceptableOrUnknown(
+          data['table_name_col']!,
+          _tableNameColMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_tableNameColMeta);
+    }
+    if (data.containsKey('row_id')) {
+      context.handle(
+        _rowIdMeta,
+        rowId.isAcceptableOrUnknown(data['row_id']!, _rowIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rowIdMeta);
+    }
+    if (data.containsKey('field_name')) {
+      context.handle(
+        _fieldNameMeta,
+        fieldName.isAcceptableOrUnknown(data['field_name']!, _fieldNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fieldNameMeta);
+    }
+    if (data.containsKey('value_json')) {
+      context.handle(
+        _valueJsonMeta,
+        valueJson.isAcceptableOrUnknown(data['value_json']!, _valueJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SyncOplogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncOplogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      originDeviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}origin_device_id'],
+      )!,
+      originSeq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}origin_seq'],
+      )!,
+      hlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hlc'],
+      )!,
+      senderMemberId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sender_member_id'],
+      )!,
+      changeGroupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}change_group_id'],
+      )!,
+      tableNameCol: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}table_name_col'],
+      )!,
+      rowId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}row_id'],
+      )!,
+      fieldName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}field_name'],
+      )!,
+      valueJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value_json'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncOplogTable createAlias(String alias) {
+    return $SyncOplogTable(attachedDatabase, alias);
+  }
+}
+
+class SyncOplogRow extends DataClass implements Insertable<SyncOplogRow> {
+  final String id;
+  final String originDeviceId;
+  final int originSeq;
+  final String hlc;
+  final String senderMemberId;
+  final String changeGroupId;
+  final String tableNameCol;
+  final String rowId;
+  final String fieldName;
+  final String valueJson;
+  const SyncOplogRow({
+    required this.id,
+    required this.originDeviceId,
+    required this.originSeq,
+    required this.hlc,
+    required this.senderMemberId,
+    required this.changeGroupId,
+    required this.tableNameCol,
+    required this.rowId,
+    required this.fieldName,
+    required this.valueJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['origin_device_id'] = Variable<String>(originDeviceId);
+    map['origin_seq'] = Variable<int>(originSeq);
+    map['hlc'] = Variable<String>(hlc);
+    map['sender_member_id'] = Variable<String>(senderMemberId);
+    map['change_group_id'] = Variable<String>(changeGroupId);
+    map['table_name_col'] = Variable<String>(tableNameCol);
+    map['row_id'] = Variable<String>(rowId);
+    map['field_name'] = Variable<String>(fieldName);
+    map['value_json'] = Variable<String>(valueJson);
+    return map;
+  }
+
+  SyncOplogCompanion toCompanion(bool nullToAbsent) {
+    return SyncOplogCompanion(
+      id: Value(id),
+      originDeviceId: Value(originDeviceId),
+      originSeq: Value(originSeq),
+      hlc: Value(hlc),
+      senderMemberId: Value(senderMemberId),
+      changeGroupId: Value(changeGroupId),
+      tableNameCol: Value(tableNameCol),
+      rowId: Value(rowId),
+      fieldName: Value(fieldName),
+      valueJson: Value(valueJson),
+    );
+  }
+
+  factory SyncOplogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncOplogRow(
+      id: serializer.fromJson<String>(json['id']),
+      originDeviceId: serializer.fromJson<String>(json['originDeviceId']),
+      originSeq: serializer.fromJson<int>(json['originSeq']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      senderMemberId: serializer.fromJson<String>(json['senderMemberId']),
+      changeGroupId: serializer.fromJson<String>(json['changeGroupId']),
+      tableNameCol: serializer.fromJson<String>(json['tableNameCol']),
+      rowId: serializer.fromJson<String>(json['rowId']),
+      fieldName: serializer.fromJson<String>(json['fieldName']),
+      valueJson: serializer.fromJson<String>(json['valueJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'originDeviceId': serializer.toJson<String>(originDeviceId),
+      'originSeq': serializer.toJson<int>(originSeq),
+      'hlc': serializer.toJson<String>(hlc),
+      'senderMemberId': serializer.toJson<String>(senderMemberId),
+      'changeGroupId': serializer.toJson<String>(changeGroupId),
+      'tableNameCol': serializer.toJson<String>(tableNameCol),
+      'rowId': serializer.toJson<String>(rowId),
+      'fieldName': serializer.toJson<String>(fieldName),
+      'valueJson': serializer.toJson<String>(valueJson),
+    };
+  }
+
+  SyncOplogRow copyWith({
+    String? id,
+    String? originDeviceId,
+    int? originSeq,
+    String? hlc,
+    String? senderMemberId,
+    String? changeGroupId,
+    String? tableNameCol,
+    String? rowId,
+    String? fieldName,
+    String? valueJson,
+  }) => SyncOplogRow(
+    id: id ?? this.id,
+    originDeviceId: originDeviceId ?? this.originDeviceId,
+    originSeq: originSeq ?? this.originSeq,
+    hlc: hlc ?? this.hlc,
+    senderMemberId: senderMemberId ?? this.senderMemberId,
+    changeGroupId: changeGroupId ?? this.changeGroupId,
+    tableNameCol: tableNameCol ?? this.tableNameCol,
+    rowId: rowId ?? this.rowId,
+    fieldName: fieldName ?? this.fieldName,
+    valueJson: valueJson ?? this.valueJson,
+  );
+  SyncOplogRow copyWithCompanion(SyncOplogCompanion data) {
+    return SyncOplogRow(
+      id: data.id.present ? data.id.value : this.id,
+      originDeviceId: data.originDeviceId.present
+          ? data.originDeviceId.value
+          : this.originDeviceId,
+      originSeq: data.originSeq.present ? data.originSeq.value : this.originSeq,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      senderMemberId: data.senderMemberId.present
+          ? data.senderMemberId.value
+          : this.senderMemberId,
+      changeGroupId: data.changeGroupId.present
+          ? data.changeGroupId.value
+          : this.changeGroupId,
+      tableNameCol: data.tableNameCol.present
+          ? data.tableNameCol.value
+          : this.tableNameCol,
+      rowId: data.rowId.present ? data.rowId.value : this.rowId,
+      fieldName: data.fieldName.present ? data.fieldName.value : this.fieldName,
+      valueJson: data.valueJson.present ? data.valueJson.value : this.valueJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncOplogRow(')
+          ..write('id: $id, ')
+          ..write('originDeviceId: $originDeviceId, ')
+          ..write('originSeq: $originSeq, ')
+          ..write('hlc: $hlc, ')
+          ..write('senderMemberId: $senderMemberId, ')
+          ..write('changeGroupId: $changeGroupId, ')
+          ..write('tableNameCol: $tableNameCol, ')
+          ..write('rowId: $rowId, ')
+          ..write('fieldName: $fieldName, ')
+          ..write('valueJson: $valueJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    originDeviceId,
+    originSeq,
+    hlc,
+    senderMemberId,
+    changeGroupId,
+    tableNameCol,
+    rowId,
+    fieldName,
+    valueJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncOplogRow &&
+          other.id == this.id &&
+          other.originDeviceId == this.originDeviceId &&
+          other.originSeq == this.originSeq &&
+          other.hlc == this.hlc &&
+          other.senderMemberId == this.senderMemberId &&
+          other.changeGroupId == this.changeGroupId &&
+          other.tableNameCol == this.tableNameCol &&
+          other.rowId == this.rowId &&
+          other.fieldName == this.fieldName &&
+          other.valueJson == this.valueJson);
+}
+
+class SyncOplogCompanion extends UpdateCompanion<SyncOplogRow> {
+  final Value<String> id;
+  final Value<String> originDeviceId;
+  final Value<int> originSeq;
+  final Value<String> hlc;
+  final Value<String> senderMemberId;
+  final Value<String> changeGroupId;
+  final Value<String> tableNameCol;
+  final Value<String> rowId;
+  final Value<String> fieldName;
+  final Value<String> valueJson;
+  final Value<int> rowid;
+  const SyncOplogCompanion({
+    this.id = const Value.absent(),
+    this.originDeviceId = const Value.absent(),
+    this.originSeq = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.senderMemberId = const Value.absent(),
+    this.changeGroupId = const Value.absent(),
+    this.tableNameCol = const Value.absent(),
+    this.rowId = const Value.absent(),
+    this.fieldName = const Value.absent(),
+    this.valueJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncOplogCompanion.insert({
+    required String id,
+    required String originDeviceId,
+    required int originSeq,
+    required String hlc,
+    required String senderMemberId,
+    required String changeGroupId,
+    required String tableNameCol,
+    required String rowId,
+    required String fieldName,
+    required String valueJson,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       originDeviceId = Value(originDeviceId),
+       originSeq = Value(originSeq),
+       hlc = Value(hlc),
+       senderMemberId = Value(senderMemberId),
+       changeGroupId = Value(changeGroupId),
+       tableNameCol = Value(tableNameCol),
+       rowId = Value(rowId),
+       fieldName = Value(fieldName),
+       valueJson = Value(valueJson);
+  static Insertable<SyncOplogRow> custom({
+    Expression<String>? id,
+    Expression<String>? originDeviceId,
+    Expression<int>? originSeq,
+    Expression<String>? hlc,
+    Expression<String>? senderMemberId,
+    Expression<String>? changeGroupId,
+    Expression<String>? tableNameCol,
+    Expression<String>? rowId,
+    Expression<String>? fieldName,
+    Expression<String>? valueJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (originDeviceId != null) 'origin_device_id': originDeviceId,
+      if (originSeq != null) 'origin_seq': originSeq,
+      if (hlc != null) 'hlc': hlc,
+      if (senderMemberId != null) 'sender_member_id': senderMemberId,
+      if (changeGroupId != null) 'change_group_id': changeGroupId,
+      if (tableNameCol != null) 'table_name_col': tableNameCol,
+      if (rowId != null) 'row_id': rowId,
+      if (fieldName != null) 'field_name': fieldName,
+      if (valueJson != null) 'value_json': valueJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncOplogCompanion copyWith({
+    Value<String>? id,
+    Value<String>? originDeviceId,
+    Value<int>? originSeq,
+    Value<String>? hlc,
+    Value<String>? senderMemberId,
+    Value<String>? changeGroupId,
+    Value<String>? tableNameCol,
+    Value<String>? rowId,
+    Value<String>? fieldName,
+    Value<String>? valueJson,
+    Value<int>? rowid,
+  }) {
+    return SyncOplogCompanion(
+      id: id ?? this.id,
+      originDeviceId: originDeviceId ?? this.originDeviceId,
+      originSeq: originSeq ?? this.originSeq,
+      hlc: hlc ?? this.hlc,
+      senderMemberId: senderMemberId ?? this.senderMemberId,
+      changeGroupId: changeGroupId ?? this.changeGroupId,
+      tableNameCol: tableNameCol ?? this.tableNameCol,
+      rowId: rowId ?? this.rowId,
+      fieldName: fieldName ?? this.fieldName,
+      valueJson: valueJson ?? this.valueJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (originDeviceId.present) {
+      map['origin_device_id'] = Variable<String>(originDeviceId.value);
+    }
+    if (originSeq.present) {
+      map['origin_seq'] = Variable<int>(originSeq.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (senderMemberId.present) {
+      map['sender_member_id'] = Variable<String>(senderMemberId.value);
+    }
+    if (changeGroupId.present) {
+      map['change_group_id'] = Variable<String>(changeGroupId.value);
+    }
+    if (tableNameCol.present) {
+      map['table_name_col'] = Variable<String>(tableNameCol.value);
+    }
+    if (rowId.present) {
+      map['row_id'] = Variable<String>(rowId.value);
+    }
+    if (fieldName.present) {
+      map['field_name'] = Variable<String>(fieldName.value);
+    }
+    if (valueJson.present) {
+      map['value_json'] = Variable<String>(valueJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncOplogCompanion(')
+          ..write('id: $id, ')
+          ..write('originDeviceId: $originDeviceId, ')
+          ..write('originSeq: $originSeq, ')
+          ..write('hlc: $hlc, ')
+          ..write('senderMemberId: $senderMemberId, ')
+          ..write('changeGroupId: $changeGroupId, ')
+          ..write('tableNameCol: $tableNameCol, ')
+          ..write('rowId: $rowId, ')
+          ..write('fieldName: $fieldName, ')
+          ..write('valueJson: $valueJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncFieldClocksTable extends SyncFieldClocks
+    with TableInfo<$SyncFieldClocksTable, SyncFieldClockRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncFieldClocksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _tableNameColMeta = const VerificationMeta(
+    'tableNameCol',
+  );
+  @override
+  late final GeneratedColumn<String> tableNameCol = GeneratedColumn<String>(
+    'table_name_col',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rowIdMeta = const VerificationMeta('rowId');
+  @override
+  late final GeneratedColumn<String> rowId = GeneratedColumn<String>(
+    'row_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fieldNameMeta = const VerificationMeta(
+    'fieldName',
+  );
+  @override
+  late final GeneratedColumn<String> fieldName = GeneratedColumn<String>(
+    'field_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+    'hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueJsonMeta = const VerificationMeta(
+    'valueJson',
+  );
+  @override
+  late final GeneratedColumn<String> valueJson = GeneratedColumn<String>(
+    'value_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    tableNameCol,
+    rowId,
+    fieldName,
+    hlc,
+    valueJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_field_clocks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncFieldClockRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('table_name_col')) {
+      context.handle(
+        _tableNameColMeta,
+        tableNameCol.isAcceptableOrUnknown(
+          data['table_name_col']!,
+          _tableNameColMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_tableNameColMeta);
+    }
+    if (data.containsKey('row_id')) {
+      context.handle(
+        _rowIdMeta,
+        rowId.isAcceptableOrUnknown(data['row_id']!, _rowIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rowIdMeta);
+    }
+    if (data.containsKey('field_name')) {
+      context.handle(
+        _fieldNameMeta,
+        fieldName.isAcceptableOrUnknown(data['field_name']!, _fieldNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fieldNameMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+        _hlcMeta,
+        hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('value_json')) {
+      context.handle(
+        _valueJsonMeta,
+        valueJson.isAcceptableOrUnknown(data['value_json']!, _valueJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {tableNameCol, rowId, fieldName};
+  @override
+  SyncFieldClockRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncFieldClockRow(
+      tableNameCol: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}table_name_col'],
+      )!,
+      rowId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}row_id'],
+      )!,
+      fieldName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}field_name'],
+      )!,
+      hlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hlc'],
+      )!,
+      valueJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value_json'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncFieldClocksTable createAlias(String alias) {
+    return $SyncFieldClocksTable(attachedDatabase, alias);
+  }
+}
+
+class SyncFieldClockRow extends DataClass
+    implements Insertable<SyncFieldClockRow> {
+  final String tableNameCol;
+  final String rowId;
+  final String fieldName;
+  final String hlc;
+  final String valueJson;
+  const SyncFieldClockRow({
+    required this.tableNameCol,
+    required this.rowId,
+    required this.fieldName,
+    required this.hlc,
+    required this.valueJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['table_name_col'] = Variable<String>(tableNameCol);
+    map['row_id'] = Variable<String>(rowId);
+    map['field_name'] = Variable<String>(fieldName);
+    map['hlc'] = Variable<String>(hlc);
+    map['value_json'] = Variable<String>(valueJson);
+    return map;
+  }
+
+  SyncFieldClocksCompanion toCompanion(bool nullToAbsent) {
+    return SyncFieldClocksCompanion(
+      tableNameCol: Value(tableNameCol),
+      rowId: Value(rowId),
+      fieldName: Value(fieldName),
+      hlc: Value(hlc),
+      valueJson: Value(valueJson),
+    );
+  }
+
+  factory SyncFieldClockRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncFieldClockRow(
+      tableNameCol: serializer.fromJson<String>(json['tableNameCol']),
+      rowId: serializer.fromJson<String>(json['rowId']),
+      fieldName: serializer.fromJson<String>(json['fieldName']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      valueJson: serializer.fromJson<String>(json['valueJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'tableNameCol': serializer.toJson<String>(tableNameCol),
+      'rowId': serializer.toJson<String>(rowId),
+      'fieldName': serializer.toJson<String>(fieldName),
+      'hlc': serializer.toJson<String>(hlc),
+      'valueJson': serializer.toJson<String>(valueJson),
+    };
+  }
+
+  SyncFieldClockRow copyWith({
+    String? tableNameCol,
+    String? rowId,
+    String? fieldName,
+    String? hlc,
+    String? valueJson,
+  }) => SyncFieldClockRow(
+    tableNameCol: tableNameCol ?? this.tableNameCol,
+    rowId: rowId ?? this.rowId,
+    fieldName: fieldName ?? this.fieldName,
+    hlc: hlc ?? this.hlc,
+    valueJson: valueJson ?? this.valueJson,
+  );
+  SyncFieldClockRow copyWithCompanion(SyncFieldClocksCompanion data) {
+    return SyncFieldClockRow(
+      tableNameCol: data.tableNameCol.present
+          ? data.tableNameCol.value
+          : this.tableNameCol,
+      rowId: data.rowId.present ? data.rowId.value : this.rowId,
+      fieldName: data.fieldName.present ? data.fieldName.value : this.fieldName,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      valueJson: data.valueJson.present ? data.valueJson.value : this.valueJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncFieldClockRow(')
+          ..write('tableNameCol: $tableNameCol, ')
+          ..write('rowId: $rowId, ')
+          ..write('fieldName: $fieldName, ')
+          ..write('hlc: $hlc, ')
+          ..write('valueJson: $valueJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(tableNameCol, rowId, fieldName, hlc, valueJson);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncFieldClockRow &&
+          other.tableNameCol == this.tableNameCol &&
+          other.rowId == this.rowId &&
+          other.fieldName == this.fieldName &&
+          other.hlc == this.hlc &&
+          other.valueJson == this.valueJson);
+}
+
+class SyncFieldClocksCompanion extends UpdateCompanion<SyncFieldClockRow> {
+  final Value<String> tableNameCol;
+  final Value<String> rowId;
+  final Value<String> fieldName;
+  final Value<String> hlc;
+  final Value<String> valueJson;
+  final Value<int> rowid;
+  const SyncFieldClocksCompanion({
+    this.tableNameCol = const Value.absent(),
+    this.rowId = const Value.absent(),
+    this.fieldName = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.valueJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncFieldClocksCompanion.insert({
+    required String tableNameCol,
+    required String rowId,
+    required String fieldName,
+    required String hlc,
+    required String valueJson,
+    this.rowid = const Value.absent(),
+  }) : tableNameCol = Value(tableNameCol),
+       rowId = Value(rowId),
+       fieldName = Value(fieldName),
+       hlc = Value(hlc),
+       valueJson = Value(valueJson);
+  static Insertable<SyncFieldClockRow> custom({
+    Expression<String>? tableNameCol,
+    Expression<String>? rowId,
+    Expression<String>? fieldName,
+    Expression<String>? hlc,
+    Expression<String>? valueJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (tableNameCol != null) 'table_name_col': tableNameCol,
+      if (rowId != null) 'row_id': rowId,
+      if (fieldName != null) 'field_name': fieldName,
+      if (hlc != null) 'hlc': hlc,
+      if (valueJson != null) 'value_json': valueJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncFieldClocksCompanion copyWith({
+    Value<String>? tableNameCol,
+    Value<String>? rowId,
+    Value<String>? fieldName,
+    Value<String>? hlc,
+    Value<String>? valueJson,
+    Value<int>? rowid,
+  }) {
+    return SyncFieldClocksCompanion(
+      tableNameCol: tableNameCol ?? this.tableNameCol,
+      rowId: rowId ?? this.rowId,
+      fieldName: fieldName ?? this.fieldName,
+      hlc: hlc ?? this.hlc,
+      valueJson: valueJson ?? this.valueJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (tableNameCol.present) {
+      map['table_name_col'] = Variable<String>(tableNameCol.value);
+    }
+    if (rowId.present) {
+      map['row_id'] = Variable<String>(rowId.value);
+    }
+    if (fieldName.present) {
+      map['field_name'] = Variable<String>(fieldName.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (valueJson.present) {
+      map['value_json'] = Variable<String>(valueJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncFieldClocksCompanion(')
+          ..write('tableNameCol: $tableNameCol, ')
+          ..write('rowId: $rowId, ')
+          ..write('fieldName: $fieldName, ')
+          ..write('hlc: $hlc, ')
+          ..write('valueJson: $valueJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncWatermarksTable extends SyncWatermarks
+    with TableInfo<$SyncWatermarksTable, SyncWatermarkRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncWatermarksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _originDeviceIdMeta = const VerificationMeta(
+    'originDeviceId',
+  );
+  @override
+  late final GeneratedColumn<String> originDeviceId = GeneratedColumn<String>(
+    'origin_device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _highestOriginSeqMeta = const VerificationMeta(
+    'highestOriginSeq',
+  );
+  @override
+  late final GeneratedColumn<int> highestOriginSeq = GeneratedColumn<int>(
+    'highest_origin_seq',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [originDeviceId, highestOriginSeq];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_watermarks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncWatermarkRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('origin_device_id')) {
+      context.handle(
+        _originDeviceIdMeta,
+        originDeviceId.isAcceptableOrUnknown(
+          data['origin_device_id']!,
+          _originDeviceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_originDeviceIdMeta);
+    }
+    if (data.containsKey('highest_origin_seq')) {
+      context.handle(
+        _highestOriginSeqMeta,
+        highestOriginSeq.isAcceptableOrUnknown(
+          data['highest_origin_seq']!,
+          _highestOriginSeqMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_highestOriginSeqMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {originDeviceId};
+  @override
+  SyncWatermarkRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncWatermarkRow(
+      originDeviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}origin_device_id'],
+      )!,
+      highestOriginSeq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}highest_origin_seq'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncWatermarksTable createAlias(String alias) {
+    return $SyncWatermarksTable(attachedDatabase, alias);
+  }
+}
+
+class SyncWatermarkRow extends DataClass
+    implements Insertable<SyncWatermarkRow> {
+  final String originDeviceId;
+  final int highestOriginSeq;
+  const SyncWatermarkRow({
+    required this.originDeviceId,
+    required this.highestOriginSeq,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['origin_device_id'] = Variable<String>(originDeviceId);
+    map['highest_origin_seq'] = Variable<int>(highestOriginSeq);
+    return map;
+  }
+
+  SyncWatermarksCompanion toCompanion(bool nullToAbsent) {
+    return SyncWatermarksCompanion(
+      originDeviceId: Value(originDeviceId),
+      highestOriginSeq: Value(highestOriginSeq),
+    );
+  }
+
+  factory SyncWatermarkRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncWatermarkRow(
+      originDeviceId: serializer.fromJson<String>(json['originDeviceId']),
+      highestOriginSeq: serializer.fromJson<int>(json['highestOriginSeq']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'originDeviceId': serializer.toJson<String>(originDeviceId),
+      'highestOriginSeq': serializer.toJson<int>(highestOriginSeq),
+    };
+  }
+
+  SyncWatermarkRow copyWith({String? originDeviceId, int? highestOriginSeq}) =>
+      SyncWatermarkRow(
+        originDeviceId: originDeviceId ?? this.originDeviceId,
+        highestOriginSeq: highestOriginSeq ?? this.highestOriginSeq,
+      );
+  SyncWatermarkRow copyWithCompanion(SyncWatermarksCompanion data) {
+    return SyncWatermarkRow(
+      originDeviceId: data.originDeviceId.present
+          ? data.originDeviceId.value
+          : this.originDeviceId,
+      highestOriginSeq: data.highestOriginSeq.present
+          ? data.highestOriginSeq.value
+          : this.highestOriginSeq,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncWatermarkRow(')
+          ..write('originDeviceId: $originDeviceId, ')
+          ..write('highestOriginSeq: $highestOriginSeq')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(originDeviceId, highestOriginSeq);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncWatermarkRow &&
+          other.originDeviceId == this.originDeviceId &&
+          other.highestOriginSeq == this.highestOriginSeq);
+}
+
+class SyncWatermarksCompanion extends UpdateCompanion<SyncWatermarkRow> {
+  final Value<String> originDeviceId;
+  final Value<int> highestOriginSeq;
+  final Value<int> rowid;
+  const SyncWatermarksCompanion({
+    this.originDeviceId = const Value.absent(),
+    this.highestOriginSeq = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncWatermarksCompanion.insert({
+    required String originDeviceId,
+    required int highestOriginSeq,
+    this.rowid = const Value.absent(),
+  }) : originDeviceId = Value(originDeviceId),
+       highestOriginSeq = Value(highestOriginSeq);
+  static Insertable<SyncWatermarkRow> custom({
+    Expression<String>? originDeviceId,
+    Expression<int>? highestOriginSeq,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (originDeviceId != null) 'origin_device_id': originDeviceId,
+      if (highestOriginSeq != null) 'highest_origin_seq': highestOriginSeq,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncWatermarksCompanion copyWith({
+    Value<String>? originDeviceId,
+    Value<int>? highestOriginSeq,
+    Value<int>? rowid,
+  }) {
+    return SyncWatermarksCompanion(
+      originDeviceId: originDeviceId ?? this.originDeviceId,
+      highestOriginSeq: highestOriginSeq ?? this.highestOriginSeq,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (originDeviceId.present) {
+      map['origin_device_id'] = Variable<String>(originDeviceId.value);
+    }
+    if (highestOriginSeq.present) {
+      map['highest_origin_seq'] = Variable<int>(highestOriginSeq.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncWatermarksCompanion(')
+          ..write('originDeviceId: $originDeviceId, ')
+          ..write('highestOriginSeq: $highestOriginSeq, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncConflictsTable extends SyncConflicts
+    with TableInfo<$SyncConflictsTable, SyncConflictRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncConflictsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _changeGroupIdMeta = const VerificationMeta(
+    'changeGroupId',
+  );
+  @override
+  late final GeneratedColumn<String> changeGroupId = GeneratedColumn<String>(
+    'change_group_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ruleCodeMeta = const VerificationMeta(
+    'ruleCode',
+  );
+  @override
+  late final GeneratedColumn<String> ruleCode = GeneratedColumn<String>(
+    'rule_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta(
+    'payloadJson',
+  );
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+    'payload_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtIsoMeta = const VerificationMeta(
+    'createdAtIso',
+  );
+  @override
+  late final GeneratedColumn<String> createdAtIso = GeneratedColumn<String>(
+    'created_at_iso',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resolvedMeta = const VerificationMeta(
+    'resolved',
+  );
+  @override
+  late final GeneratedColumn<bool> resolved = GeneratedColumn<bool>(
+    'resolved',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("resolved" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    changeGroupId,
+    ruleCode,
+    description,
+    payloadJson,
+    createdAtIso,
+    resolved,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_conflicts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncConflictRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('change_group_id')) {
+      context.handle(
+        _changeGroupIdMeta,
+        changeGroupId.isAcceptableOrUnknown(
+          data['change_group_id']!,
+          _changeGroupIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_changeGroupIdMeta);
+    }
+    if (data.containsKey('rule_code')) {
+      context.handle(
+        _ruleCodeMeta,
+        ruleCode.isAcceptableOrUnknown(data['rule_code']!, _ruleCodeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ruleCodeMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_descriptionMeta);
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(
+          data['payload_json']!,
+          _payloadJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('created_at_iso')) {
+      context.handle(
+        _createdAtIsoMeta,
+        createdAtIso.isAcceptableOrUnknown(
+          data['created_at_iso']!,
+          _createdAtIsoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtIsoMeta);
+    }
+    if (data.containsKey('resolved')) {
+      context.handle(
+        _resolvedMeta,
+        resolved.isAcceptableOrUnknown(data['resolved']!, _resolvedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SyncConflictRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncConflictRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      changeGroupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}change_group_id'],
+      )!,
+      ruleCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rule_code'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      )!,
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      createdAtIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at_iso'],
+      )!,
+      resolved: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}resolved'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncConflictsTable createAlias(String alias) {
+    return $SyncConflictsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncConflictRow extends DataClass implements Insertable<SyncConflictRow> {
+  final String id;
+  final String changeGroupId;
+  final String ruleCode;
+  final String description;
+  final String payloadJson;
+  final String createdAtIso;
+  final bool resolved;
+  const SyncConflictRow({
+    required this.id,
+    required this.changeGroupId,
+    required this.ruleCode,
+    required this.description,
+    required this.payloadJson,
+    required this.createdAtIso,
+    required this.resolved,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['change_group_id'] = Variable<String>(changeGroupId);
+    map['rule_code'] = Variable<String>(ruleCode);
+    map['description'] = Variable<String>(description);
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['created_at_iso'] = Variable<String>(createdAtIso);
+    map['resolved'] = Variable<bool>(resolved);
+    return map;
+  }
+
+  SyncConflictsCompanion toCompanion(bool nullToAbsent) {
+    return SyncConflictsCompanion(
+      id: Value(id),
+      changeGroupId: Value(changeGroupId),
+      ruleCode: Value(ruleCode),
+      description: Value(description),
+      payloadJson: Value(payloadJson),
+      createdAtIso: Value(createdAtIso),
+      resolved: Value(resolved),
+    );
+  }
+
+  factory SyncConflictRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncConflictRow(
+      id: serializer.fromJson<String>(json['id']),
+      changeGroupId: serializer.fromJson<String>(json['changeGroupId']),
+      ruleCode: serializer.fromJson<String>(json['ruleCode']),
+      description: serializer.fromJson<String>(json['description']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      createdAtIso: serializer.fromJson<String>(json['createdAtIso']),
+      resolved: serializer.fromJson<bool>(json['resolved']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'changeGroupId': serializer.toJson<String>(changeGroupId),
+      'ruleCode': serializer.toJson<String>(ruleCode),
+      'description': serializer.toJson<String>(description),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'createdAtIso': serializer.toJson<String>(createdAtIso),
+      'resolved': serializer.toJson<bool>(resolved),
+    };
+  }
+
+  SyncConflictRow copyWith({
+    String? id,
+    String? changeGroupId,
+    String? ruleCode,
+    String? description,
+    String? payloadJson,
+    String? createdAtIso,
+    bool? resolved,
+  }) => SyncConflictRow(
+    id: id ?? this.id,
+    changeGroupId: changeGroupId ?? this.changeGroupId,
+    ruleCode: ruleCode ?? this.ruleCode,
+    description: description ?? this.description,
+    payloadJson: payloadJson ?? this.payloadJson,
+    createdAtIso: createdAtIso ?? this.createdAtIso,
+    resolved: resolved ?? this.resolved,
+  );
+  SyncConflictRow copyWithCompanion(SyncConflictsCompanion data) {
+    return SyncConflictRow(
+      id: data.id.present ? data.id.value : this.id,
+      changeGroupId: data.changeGroupId.present
+          ? data.changeGroupId.value
+          : this.changeGroupId,
+      ruleCode: data.ruleCode.present ? data.ruleCode.value : this.ruleCode,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      createdAtIso: data.createdAtIso.present
+          ? data.createdAtIso.value
+          : this.createdAtIso,
+      resolved: data.resolved.present ? data.resolved.value : this.resolved,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflictRow(')
+          ..write('id: $id, ')
+          ..write('changeGroupId: $changeGroupId, ')
+          ..write('ruleCode: $ruleCode, ')
+          ..write('description: $description, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('createdAtIso: $createdAtIso, ')
+          ..write('resolved: $resolved')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    changeGroupId,
+    ruleCode,
+    description,
+    payloadJson,
+    createdAtIso,
+    resolved,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncConflictRow &&
+          other.id == this.id &&
+          other.changeGroupId == this.changeGroupId &&
+          other.ruleCode == this.ruleCode &&
+          other.description == this.description &&
+          other.payloadJson == this.payloadJson &&
+          other.createdAtIso == this.createdAtIso &&
+          other.resolved == this.resolved);
+}
+
+class SyncConflictsCompanion extends UpdateCompanion<SyncConflictRow> {
+  final Value<String> id;
+  final Value<String> changeGroupId;
+  final Value<String> ruleCode;
+  final Value<String> description;
+  final Value<String> payloadJson;
+  final Value<String> createdAtIso;
+  final Value<bool> resolved;
+  final Value<int> rowid;
+  const SyncConflictsCompanion({
+    this.id = const Value.absent(),
+    this.changeGroupId = const Value.absent(),
+    this.ruleCode = const Value.absent(),
+    this.description = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.createdAtIso = const Value.absent(),
+    this.resolved = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncConflictsCompanion.insert({
+    required String id,
+    required String changeGroupId,
+    required String ruleCode,
+    required String description,
+    required String payloadJson,
+    required String createdAtIso,
+    this.resolved = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       changeGroupId = Value(changeGroupId),
+       ruleCode = Value(ruleCode),
+       description = Value(description),
+       payloadJson = Value(payloadJson),
+       createdAtIso = Value(createdAtIso);
+  static Insertable<SyncConflictRow> custom({
+    Expression<String>? id,
+    Expression<String>? changeGroupId,
+    Expression<String>? ruleCode,
+    Expression<String>? description,
+    Expression<String>? payloadJson,
+    Expression<String>? createdAtIso,
+    Expression<bool>? resolved,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (changeGroupId != null) 'change_group_id': changeGroupId,
+      if (ruleCode != null) 'rule_code': ruleCode,
+      if (description != null) 'description': description,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (createdAtIso != null) 'created_at_iso': createdAtIso,
+      if (resolved != null) 'resolved': resolved,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncConflictsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? changeGroupId,
+    Value<String>? ruleCode,
+    Value<String>? description,
+    Value<String>? payloadJson,
+    Value<String>? createdAtIso,
+    Value<bool>? resolved,
+    Value<int>? rowid,
+  }) {
+    return SyncConflictsCompanion(
+      id: id ?? this.id,
+      changeGroupId: changeGroupId ?? this.changeGroupId,
+      ruleCode: ruleCode ?? this.ruleCode,
+      description: description ?? this.description,
+      payloadJson: payloadJson ?? this.payloadJson,
+      createdAtIso: createdAtIso ?? this.createdAtIso,
+      resolved: resolved ?? this.resolved,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (changeGroupId.present) {
+      map['change_group_id'] = Variable<String>(changeGroupId.value);
+    }
+    if (ruleCode.present) {
+      map['rule_code'] = Variable<String>(ruleCode.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (createdAtIso.present) {
+      map['created_at_iso'] = Variable<String>(createdAtIso.value);
+    }
+    if (resolved.present) {
+      map['resolved'] = Variable<bool>(resolved.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflictsCompanion(')
+          ..write('id: $id, ')
+          ..write('changeGroupId: $changeGroupId, ')
+          ..write('ruleCode: $ruleCode, ')
+          ..write('description: $description, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('createdAtIso: $createdAtIso, ')
+          ..write('resolved: $resolved, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3881,6 +6630,16 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TransactionSplitsTable transactionSplits =
       $TransactionSplitsTable(this);
   late final $QuickPresetsTable quickPresets = $QuickPresetsTable(this);
+  late final $DeviceIdentitiesTable deviceIdentities = $DeviceIdentitiesTable(
+    this,
+  );
+  late final $PairedDevicesTable pairedDevices = $PairedDevicesTable(this);
+  late final $SyncOplogTable syncOplog = $SyncOplogTable(this);
+  late final $SyncFieldClocksTable syncFieldClocks = $SyncFieldClocksTable(
+    this,
+  );
+  late final $SyncWatermarksTable syncWatermarks = $SyncWatermarksTable(this);
+  late final $SyncConflictsTable syncConflicts = $SyncConflictsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3893,6 +6652,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     transactions,
     transactionSplits,
     quickPresets,
+    deviceIdentities,
+    pairedDevices,
+    syncOplog,
+    syncFieldClocks,
+    syncWatermarks,
+    syncConflicts,
   ];
 }
 
@@ -5887,6 +8652,1489 @@ typedef $$QuickPresetsTableProcessedTableManager =
       QuickPresetRow,
       PrefetchHooks Function()
     >;
+typedef $$DeviceIdentitiesTableCreateCompanionBuilder =
+    DeviceIdentitiesCompanion Function({
+      required String id,
+      required String deviceId,
+      required String deviceName,
+      required String memberId,
+      required String ed25519PrivateKeyB64,
+      required String ed25519PublicKeyB64,
+      Value<int> rowid,
+    });
+typedef $$DeviceIdentitiesTableUpdateCompanionBuilder =
+    DeviceIdentitiesCompanion Function({
+      Value<String> id,
+      Value<String> deviceId,
+      Value<String> deviceName,
+      Value<String> memberId,
+      Value<String> ed25519PrivateKeyB64,
+      Value<String> ed25519PublicKeyB64,
+      Value<int> rowid,
+    });
+
+class $$DeviceIdentitiesTableFilterComposer
+    extends Composer<_$AppDatabase, $DeviceIdentitiesTable> {
+  $$DeviceIdentitiesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get memberId => $composableBuilder(
+    column: $table.memberId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ed25519PrivateKeyB64 => $composableBuilder(
+    column: $table.ed25519PrivateKeyB64,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ed25519PublicKeyB64 => $composableBuilder(
+    column: $table.ed25519PublicKeyB64,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DeviceIdentitiesTableOrderingComposer
+    extends Composer<_$AppDatabase, $DeviceIdentitiesTable> {
+  $$DeviceIdentitiesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get memberId => $composableBuilder(
+    column: $table.memberId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ed25519PrivateKeyB64 => $composableBuilder(
+    column: $table.ed25519PrivateKeyB64,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ed25519PublicKeyB64 => $composableBuilder(
+    column: $table.ed25519PublicKeyB64,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DeviceIdentitiesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DeviceIdentitiesTable> {
+  $$DeviceIdentitiesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get memberId =>
+      $composableBuilder(column: $table.memberId, builder: (column) => column);
+
+  GeneratedColumn<String> get ed25519PrivateKeyB64 => $composableBuilder(
+    column: $table.ed25519PrivateKeyB64,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ed25519PublicKeyB64 => $composableBuilder(
+    column: $table.ed25519PublicKeyB64,
+    builder: (column) => column,
+  );
+}
+
+class $$DeviceIdentitiesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DeviceIdentitiesTable,
+          DeviceIdentityRow,
+          $$DeviceIdentitiesTableFilterComposer,
+          $$DeviceIdentitiesTableOrderingComposer,
+          $$DeviceIdentitiesTableAnnotationComposer,
+          $$DeviceIdentitiesTableCreateCompanionBuilder,
+          $$DeviceIdentitiesTableUpdateCompanionBuilder,
+          (
+            DeviceIdentityRow,
+            BaseReferences<
+              _$AppDatabase,
+              $DeviceIdentitiesTable,
+              DeviceIdentityRow
+            >,
+          ),
+          DeviceIdentityRow,
+          PrefetchHooks Function()
+        > {
+  $$DeviceIdentitiesTableTableManager(
+    _$AppDatabase db,
+    $DeviceIdentitiesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DeviceIdentitiesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DeviceIdentitiesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DeviceIdentitiesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<String> deviceName = const Value.absent(),
+                Value<String> memberId = const Value.absent(),
+                Value<String> ed25519PrivateKeyB64 = const Value.absent(),
+                Value<String> ed25519PublicKeyB64 = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DeviceIdentitiesCompanion(
+                id: id,
+                deviceId: deviceId,
+                deviceName: deviceName,
+                memberId: memberId,
+                ed25519PrivateKeyB64: ed25519PrivateKeyB64,
+                ed25519PublicKeyB64: ed25519PublicKeyB64,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String deviceId,
+                required String deviceName,
+                required String memberId,
+                required String ed25519PrivateKeyB64,
+                required String ed25519PublicKeyB64,
+                Value<int> rowid = const Value.absent(),
+              }) => DeviceIdentitiesCompanion.insert(
+                id: id,
+                deviceId: deviceId,
+                deviceName: deviceName,
+                memberId: memberId,
+                ed25519PrivateKeyB64: ed25519PrivateKeyB64,
+                ed25519PublicKeyB64: ed25519PublicKeyB64,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DeviceIdentitiesTable, DeviceIdentityRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $DeviceIdentitiesTable,
+                    DeviceIdentityRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DeviceIdentitiesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DeviceIdentitiesTable,
+      DeviceIdentityRow,
+      $$DeviceIdentitiesTableFilterComposer,
+      $$DeviceIdentitiesTableOrderingComposer,
+      $$DeviceIdentitiesTableAnnotationComposer,
+      $$DeviceIdentitiesTableCreateCompanionBuilder,
+      $$DeviceIdentitiesTableUpdateCompanionBuilder,
+      (
+        DeviceIdentityRow,
+        BaseReferences<
+          _$AppDatabase,
+          $DeviceIdentitiesTable,
+          DeviceIdentityRow
+        >,
+      ),
+      DeviceIdentityRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PairedDevicesTableCreateCompanionBuilder =
+    PairedDevicesCompanion Function({
+      required String deviceId,
+      required String deviceName,
+      required String memberId,
+      required String publicKeyB64,
+      required String sharedSecretB64,
+      Value<String?> lastIp,
+      Value<int?> lastPort,
+      Value<String?> lastSyncedAtIso,
+      Value<String> lastKnownPeerVectorJson,
+      Value<int> rowid,
+    });
+typedef $$PairedDevicesTableUpdateCompanionBuilder =
+    PairedDevicesCompanion Function({
+      Value<String> deviceId,
+      Value<String> deviceName,
+      Value<String> memberId,
+      Value<String> publicKeyB64,
+      Value<String> sharedSecretB64,
+      Value<String?> lastIp,
+      Value<int?> lastPort,
+      Value<String?> lastSyncedAtIso,
+      Value<String> lastKnownPeerVectorJson,
+      Value<int> rowid,
+    });
+
+class $$PairedDevicesTableFilterComposer
+    extends Composer<_$AppDatabase, $PairedDevicesTable> {
+  $$PairedDevicesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get memberId => $composableBuilder(
+    column: $table.memberId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get publicKeyB64 => $composableBuilder(
+    column: $table.publicKeyB64,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sharedSecretB64 => $composableBuilder(
+    column: $table.sharedSecretB64,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastIp => $composableBuilder(
+    column: $table.lastIp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastPort => $composableBuilder(
+    column: $table.lastPort,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastSyncedAtIso => $composableBuilder(
+    column: $table.lastSyncedAtIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastKnownPeerVectorJson => $composableBuilder(
+    column: $table.lastKnownPeerVectorJson,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PairedDevicesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PairedDevicesTable> {
+  $$PairedDevicesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get memberId => $composableBuilder(
+    column: $table.memberId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get publicKeyB64 => $composableBuilder(
+    column: $table.publicKeyB64,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sharedSecretB64 => $composableBuilder(
+    column: $table.sharedSecretB64,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastIp => $composableBuilder(
+    column: $table.lastIp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastPort => $composableBuilder(
+    column: $table.lastPort,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastSyncedAtIso => $composableBuilder(
+    column: $table.lastSyncedAtIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastKnownPeerVectorJson => $composableBuilder(
+    column: $table.lastKnownPeerVectorJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PairedDevicesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PairedDevicesTable> {
+  $$PairedDevicesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get memberId =>
+      $composableBuilder(column: $table.memberId, builder: (column) => column);
+
+  GeneratedColumn<String> get publicKeyB64 => $composableBuilder(
+    column: $table.publicKeyB64,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sharedSecretB64 => $composableBuilder(
+    column: $table.sharedSecretB64,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastIp =>
+      $composableBuilder(column: $table.lastIp, builder: (column) => column);
+
+  GeneratedColumn<int> get lastPort =>
+      $composableBuilder(column: $table.lastPort, builder: (column) => column);
+
+  GeneratedColumn<String> get lastSyncedAtIso => $composableBuilder(
+    column: $table.lastSyncedAtIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastKnownPeerVectorJson => $composableBuilder(
+    column: $table.lastKnownPeerVectorJson,
+    builder: (column) => column,
+  );
+}
+
+class $$PairedDevicesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PairedDevicesTable,
+          PairedDeviceRow,
+          $$PairedDevicesTableFilterComposer,
+          $$PairedDevicesTableOrderingComposer,
+          $$PairedDevicesTableAnnotationComposer,
+          $$PairedDevicesTableCreateCompanionBuilder,
+          $$PairedDevicesTableUpdateCompanionBuilder,
+          (
+            PairedDeviceRow,
+            BaseReferences<_$AppDatabase, $PairedDevicesTable, PairedDeviceRow>,
+          ),
+          PairedDeviceRow,
+          PrefetchHooks Function()
+        > {
+  $$PairedDevicesTableTableManager(_$AppDatabase db, $PairedDevicesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PairedDevicesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PairedDevicesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PairedDevicesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> deviceId = const Value.absent(),
+                Value<String> deviceName = const Value.absent(),
+                Value<String> memberId = const Value.absent(),
+                Value<String> publicKeyB64 = const Value.absent(),
+                Value<String> sharedSecretB64 = const Value.absent(),
+                Value<String?> lastIp = const Value.absent(),
+                Value<int?> lastPort = const Value.absent(),
+                Value<String?> lastSyncedAtIso = const Value.absent(),
+                Value<String> lastKnownPeerVectorJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PairedDevicesCompanion(
+                deviceId: deviceId,
+                deviceName: deviceName,
+                memberId: memberId,
+                publicKeyB64: publicKeyB64,
+                sharedSecretB64: sharedSecretB64,
+                lastIp: lastIp,
+                lastPort: lastPort,
+                lastSyncedAtIso: lastSyncedAtIso,
+                lastKnownPeerVectorJson: lastKnownPeerVectorJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String deviceId,
+                required String deviceName,
+                required String memberId,
+                required String publicKeyB64,
+                required String sharedSecretB64,
+                Value<String?> lastIp = const Value.absent(),
+                Value<int?> lastPort = const Value.absent(),
+                Value<String?> lastSyncedAtIso = const Value.absent(),
+                Value<String> lastKnownPeerVectorJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PairedDevicesCompanion.insert(
+                deviceId: deviceId,
+                deviceName: deviceName,
+                memberId: memberId,
+                publicKeyB64: publicKeyB64,
+                sharedSecretB64: sharedSecretB64,
+                lastIp: lastIp,
+                lastPort: lastPort,
+                lastSyncedAtIso: lastSyncedAtIso,
+                lastKnownPeerVectorJson: lastKnownPeerVectorJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PairedDevicesTable, PairedDeviceRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PairedDevicesTable,
+                    PairedDeviceRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PairedDevicesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PairedDevicesTable,
+      PairedDeviceRow,
+      $$PairedDevicesTableFilterComposer,
+      $$PairedDevicesTableOrderingComposer,
+      $$PairedDevicesTableAnnotationComposer,
+      $$PairedDevicesTableCreateCompanionBuilder,
+      $$PairedDevicesTableUpdateCompanionBuilder,
+      (
+        PairedDeviceRow,
+        BaseReferences<_$AppDatabase, $PairedDevicesTable, PairedDeviceRow>,
+      ),
+      PairedDeviceRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncOplogTableCreateCompanionBuilder = SyncOplogCompanion Function({
+  required String id,
+  required String originDeviceId,
+  required int originSeq,
+  required String hlc,
+  required String senderMemberId,
+  required String changeGroupId,
+  required String tableNameCol,
+  required String rowId,
+  required String fieldName,
+  required String valueJson,
+  Value<int> rowid,
+});
+typedef $$SyncOplogTableUpdateCompanionBuilder = SyncOplogCompanion Function({
+  Value<String> id,
+  Value<String> originDeviceId,
+  Value<int> originSeq,
+  Value<String> hlc,
+  Value<String> senderMemberId,
+  Value<String> changeGroupId,
+  Value<String> tableNameCol,
+  Value<String> rowId,
+  Value<String> fieldName,
+  Value<String> valueJson,
+  Value<int> rowid,
+});
+
+class $$SyncOplogTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncOplogTable> {
+  $$SyncOplogTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originDeviceId => $composableBuilder(
+    column: $table.originDeviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get originSeq => $composableBuilder(
+    column: $table.originSeq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hlc => $composableBuilder(
+    column: $table.hlc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get senderMemberId => $composableBuilder(
+    column: $table.senderMemberId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get changeGroupId => $composableBuilder(
+    column: $table.changeGroupId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tableNameCol => $composableBuilder(
+    column: $table.tableNameCol,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rowId => $composableBuilder(
+    column: $table.rowId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fieldName => $composableBuilder(
+    column: $table.fieldName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get valueJson => $composableBuilder(
+    column: $table.valueJson,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncOplogTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncOplogTable> {
+  $$SyncOplogTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originDeviceId => $composableBuilder(
+    column: $table.originDeviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get originSeq => $composableBuilder(
+    column: $table.originSeq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hlc => $composableBuilder(
+    column: $table.hlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get senderMemberId => $composableBuilder(
+    column: $table.senderMemberId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get changeGroupId => $composableBuilder(
+    column: $table.changeGroupId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tableNameCol => $composableBuilder(
+    column: $table.tableNameCol,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rowId => $composableBuilder(
+    column: $table.rowId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fieldName => $composableBuilder(
+    column: $table.fieldName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get valueJson => $composableBuilder(
+    column: $table.valueJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncOplogTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncOplogTable> {
+  $$SyncOplogTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get originDeviceId => $composableBuilder(
+    column: $table.originDeviceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get originSeq =>
+      $composableBuilder(column: $table.originSeq, builder: (column) => column);
+
+  GeneratedColumn<String> get hlc =>
+      $composableBuilder(column: $table.hlc, builder: (column) => column);
+
+  GeneratedColumn<String> get senderMemberId => $composableBuilder(
+    column: $table.senderMemberId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get changeGroupId => $composableBuilder(
+    column: $table.changeGroupId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get tableNameCol => $composableBuilder(
+    column: $table.tableNameCol,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get rowId =>
+      $composableBuilder(column: $table.rowId, builder: (column) => column);
+
+  GeneratedColumn<String> get fieldName =>
+      $composableBuilder(column: $table.fieldName, builder: (column) => column);
+
+  GeneratedColumn<String> get valueJson =>
+      $composableBuilder(column: $table.valueJson, builder: (column) => column);
+}
+
+class $$SyncOplogTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncOplogTable,
+          SyncOplogRow,
+          $$SyncOplogTableFilterComposer,
+          $$SyncOplogTableOrderingComposer,
+          $$SyncOplogTableAnnotationComposer,
+          $$SyncOplogTableCreateCompanionBuilder,
+          $$SyncOplogTableUpdateCompanionBuilder,
+          (
+            SyncOplogRow,
+            BaseReferences<_$AppDatabase, $SyncOplogTable, SyncOplogRow>,
+          ),
+          SyncOplogRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncOplogTableTableManager(_$AppDatabase db, $SyncOplogTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncOplogTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncOplogTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncOplogTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> originDeviceId = const Value.absent(),
+                Value<int> originSeq = const Value.absent(),
+                Value<String> hlc = const Value.absent(),
+                Value<String> senderMemberId = const Value.absent(),
+                Value<String> changeGroupId = const Value.absent(),
+                Value<String> tableNameCol = const Value.absent(),
+                Value<String> rowId = const Value.absent(),
+                Value<String> fieldName = const Value.absent(),
+                Value<String> valueJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncOplogCompanion(
+                id: id,
+                originDeviceId: originDeviceId,
+                originSeq: originSeq,
+                hlc: hlc,
+                senderMemberId: senderMemberId,
+                changeGroupId: changeGroupId,
+                tableNameCol: tableNameCol,
+                rowId: rowId,
+                fieldName: fieldName,
+                valueJson: valueJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String originDeviceId,
+                required int originSeq,
+                required String hlc,
+                required String senderMemberId,
+                required String changeGroupId,
+                required String tableNameCol,
+                required String rowId,
+                required String fieldName,
+                required String valueJson,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncOplogCompanion.insert(
+                id: id,
+                originDeviceId: originDeviceId,
+                originSeq: originSeq,
+                hlc: hlc,
+                senderMemberId: senderMemberId,
+                changeGroupId: changeGroupId,
+                tableNameCol: tableNameCol,
+                rowId: rowId,
+                fieldName: fieldName,
+                valueJson: valueJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncOplogTable, SyncOplogRow>(table),
+                  BaseReferences<_$AppDatabase, $SyncOplogTable, SyncOplogRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncOplogTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncOplogTable,
+      SyncOplogRow,
+      $$SyncOplogTableFilterComposer,
+      $$SyncOplogTableOrderingComposer,
+      $$SyncOplogTableAnnotationComposer,
+      $$SyncOplogTableCreateCompanionBuilder,
+      $$SyncOplogTableUpdateCompanionBuilder,
+      (
+        SyncOplogRow,
+        BaseReferences<_$AppDatabase, $SyncOplogTable, SyncOplogRow>,
+      ),
+      SyncOplogRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncFieldClocksTableCreateCompanionBuilder =
+    SyncFieldClocksCompanion Function({
+      required String tableNameCol,
+      required String rowId,
+      required String fieldName,
+      required String hlc,
+      required String valueJson,
+      Value<int> rowid,
+    });
+typedef $$SyncFieldClocksTableUpdateCompanionBuilder =
+    SyncFieldClocksCompanion Function({
+      Value<String> tableNameCol,
+      Value<String> rowId,
+      Value<String> fieldName,
+      Value<String> hlc,
+      Value<String> valueJson,
+      Value<int> rowid,
+    });
+
+class $$SyncFieldClocksTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncFieldClocksTable> {
+  $$SyncFieldClocksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get tableNameCol => $composableBuilder(
+    column: $table.tableNameCol,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rowId => $composableBuilder(
+    column: $table.rowId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fieldName => $composableBuilder(
+    column: $table.fieldName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hlc => $composableBuilder(
+    column: $table.hlc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get valueJson => $composableBuilder(
+    column: $table.valueJson,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncFieldClocksTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncFieldClocksTable> {
+  $$SyncFieldClocksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get tableNameCol => $composableBuilder(
+    column: $table.tableNameCol,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rowId => $composableBuilder(
+    column: $table.rowId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fieldName => $composableBuilder(
+    column: $table.fieldName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hlc => $composableBuilder(
+    column: $table.hlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get valueJson => $composableBuilder(
+    column: $table.valueJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncFieldClocksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncFieldClocksTable> {
+  $$SyncFieldClocksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get tableNameCol => $composableBuilder(
+    column: $table.tableNameCol,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get rowId =>
+      $composableBuilder(column: $table.rowId, builder: (column) => column);
+
+  GeneratedColumn<String> get fieldName =>
+      $composableBuilder(column: $table.fieldName, builder: (column) => column);
+
+  GeneratedColumn<String> get hlc =>
+      $composableBuilder(column: $table.hlc, builder: (column) => column);
+
+  GeneratedColumn<String> get valueJson =>
+      $composableBuilder(column: $table.valueJson, builder: (column) => column);
+}
+
+class $$SyncFieldClocksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncFieldClocksTable,
+          SyncFieldClockRow,
+          $$SyncFieldClocksTableFilterComposer,
+          $$SyncFieldClocksTableOrderingComposer,
+          $$SyncFieldClocksTableAnnotationComposer,
+          $$SyncFieldClocksTableCreateCompanionBuilder,
+          $$SyncFieldClocksTableUpdateCompanionBuilder,
+          (
+            SyncFieldClockRow,
+            BaseReferences<
+              _$AppDatabase,
+              $SyncFieldClocksTable,
+              SyncFieldClockRow
+            >,
+          ),
+          SyncFieldClockRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncFieldClocksTableTableManager(
+    _$AppDatabase db,
+    $SyncFieldClocksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncFieldClocksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncFieldClocksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncFieldClocksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> tableNameCol = const Value.absent(),
+                Value<String> rowId = const Value.absent(),
+                Value<String> fieldName = const Value.absent(),
+                Value<String> hlc = const Value.absent(),
+                Value<String> valueJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncFieldClocksCompanion(
+                tableNameCol: tableNameCol,
+                rowId: rowId,
+                fieldName: fieldName,
+                hlc: hlc,
+                valueJson: valueJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String tableNameCol,
+                required String rowId,
+                required String fieldName,
+                required String hlc,
+                required String valueJson,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncFieldClocksCompanion.insert(
+                tableNameCol: tableNameCol,
+                rowId: rowId,
+                fieldName: fieldName,
+                hlc: hlc,
+                valueJson: valueJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncFieldClocksTable, SyncFieldClockRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncFieldClocksTable,
+                    SyncFieldClockRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncFieldClocksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncFieldClocksTable,
+      SyncFieldClockRow,
+      $$SyncFieldClocksTableFilterComposer,
+      $$SyncFieldClocksTableOrderingComposer,
+      $$SyncFieldClocksTableAnnotationComposer,
+      $$SyncFieldClocksTableCreateCompanionBuilder,
+      $$SyncFieldClocksTableUpdateCompanionBuilder,
+      (
+        SyncFieldClockRow,
+        BaseReferences<_$AppDatabase, $SyncFieldClocksTable, SyncFieldClockRow>,
+      ),
+      SyncFieldClockRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncWatermarksTableCreateCompanionBuilder =
+    SyncWatermarksCompanion Function({
+      required String originDeviceId,
+      required int highestOriginSeq,
+      Value<int> rowid,
+    });
+typedef $$SyncWatermarksTableUpdateCompanionBuilder =
+    SyncWatermarksCompanion Function({
+      Value<String> originDeviceId,
+      Value<int> highestOriginSeq,
+      Value<int> rowid,
+    });
+
+class $$SyncWatermarksTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncWatermarksTable> {
+  $$SyncWatermarksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get originDeviceId => $composableBuilder(
+    column: $table.originDeviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get highestOriginSeq => $composableBuilder(
+    column: $table.highestOriginSeq,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncWatermarksTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncWatermarksTable> {
+  $$SyncWatermarksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get originDeviceId => $composableBuilder(
+    column: $table.originDeviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get highestOriginSeq => $composableBuilder(
+    column: $table.highestOriginSeq,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncWatermarksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncWatermarksTable> {
+  $$SyncWatermarksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get originDeviceId => $composableBuilder(
+    column: $table.originDeviceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get highestOriginSeq => $composableBuilder(
+    column: $table.highestOriginSeq,
+    builder: (column) => column,
+  );
+}
+
+class $$SyncWatermarksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncWatermarksTable,
+          SyncWatermarkRow,
+          $$SyncWatermarksTableFilterComposer,
+          $$SyncWatermarksTableOrderingComposer,
+          $$SyncWatermarksTableAnnotationComposer,
+          $$SyncWatermarksTableCreateCompanionBuilder,
+          $$SyncWatermarksTableUpdateCompanionBuilder,
+          (
+            SyncWatermarkRow,
+            BaseReferences<
+              _$AppDatabase,
+              $SyncWatermarksTable,
+              SyncWatermarkRow
+            >,
+          ),
+          SyncWatermarkRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncWatermarksTableTableManager(
+    _$AppDatabase db,
+    $SyncWatermarksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncWatermarksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncWatermarksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncWatermarksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> originDeviceId = const Value.absent(),
+                Value<int> highestOriginSeq = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncWatermarksCompanion(
+                originDeviceId: originDeviceId,
+                highestOriginSeq: highestOriginSeq,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String originDeviceId,
+                required int highestOriginSeq,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncWatermarksCompanion.insert(
+                originDeviceId: originDeviceId,
+                highestOriginSeq: highestOriginSeq,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncWatermarksTable, SyncWatermarkRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncWatermarksTable,
+                    SyncWatermarkRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncWatermarksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncWatermarksTable,
+      SyncWatermarkRow,
+      $$SyncWatermarksTableFilterComposer,
+      $$SyncWatermarksTableOrderingComposer,
+      $$SyncWatermarksTableAnnotationComposer,
+      $$SyncWatermarksTableCreateCompanionBuilder,
+      $$SyncWatermarksTableUpdateCompanionBuilder,
+      (
+        SyncWatermarkRow,
+        BaseReferences<_$AppDatabase, $SyncWatermarksTable, SyncWatermarkRow>,
+      ),
+      SyncWatermarkRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncConflictsTableCreateCompanionBuilder =
+    SyncConflictsCompanion Function({
+      required String id,
+      required String changeGroupId,
+      required String ruleCode,
+      required String description,
+      required String payloadJson,
+      required String createdAtIso,
+      Value<bool> resolved,
+      Value<int> rowid,
+    });
+typedef $$SyncConflictsTableUpdateCompanionBuilder =
+    SyncConflictsCompanion Function({
+      Value<String> id,
+      Value<String> changeGroupId,
+      Value<String> ruleCode,
+      Value<String> description,
+      Value<String> payloadJson,
+      Value<String> createdAtIso,
+      Value<bool> resolved,
+      Value<int> rowid,
+    });
+
+class $$SyncConflictsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get changeGroupId => $composableBuilder(
+    column: $table.changeGroupId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ruleCode => $composableBuilder(
+    column: $table.ruleCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAtIso => $composableBuilder(
+    column: $table.createdAtIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get resolved => $composableBuilder(
+    column: $table.resolved,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncConflictsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get changeGroupId => $composableBuilder(
+    column: $table.changeGroupId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ruleCode => $composableBuilder(
+    column: $table.ruleCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAtIso => $composableBuilder(
+    column: $table.createdAtIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get resolved => $composableBuilder(
+    column: $table.resolved,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncConflictsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get changeGroupId => $composableBuilder(
+    column: $table.changeGroupId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ruleCode =>
+      $composableBuilder(column: $table.ruleCode, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get createdAtIso => $composableBuilder(
+    column: $table.createdAtIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get resolved =>
+      $composableBuilder(column: $table.resolved, builder: (column) => column);
+}
+
+class $$SyncConflictsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncConflictsTable,
+          SyncConflictRow,
+          $$SyncConflictsTableFilterComposer,
+          $$SyncConflictsTableOrderingComposer,
+          $$SyncConflictsTableAnnotationComposer,
+          $$SyncConflictsTableCreateCompanionBuilder,
+          $$SyncConflictsTableUpdateCompanionBuilder,
+          (
+            SyncConflictRow,
+            BaseReferences<_$AppDatabase, $SyncConflictsTable, SyncConflictRow>,
+          ),
+          SyncConflictRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncConflictsTableTableManager(_$AppDatabase db, $SyncConflictsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncConflictsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncConflictsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncConflictsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> changeGroupId = const Value.absent(),
+                Value<String> ruleCode = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<String> payloadJson = const Value.absent(),
+                Value<String> createdAtIso = const Value.absent(),
+                Value<bool> resolved = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncConflictsCompanion(
+                id: id,
+                changeGroupId: changeGroupId,
+                ruleCode: ruleCode,
+                description: description,
+                payloadJson: payloadJson,
+                createdAtIso: createdAtIso,
+                resolved: resolved,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String changeGroupId,
+                required String ruleCode,
+                required String description,
+                required String payloadJson,
+                required String createdAtIso,
+                Value<bool> resolved = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncConflictsCompanion.insert(
+                id: id,
+                changeGroupId: changeGroupId,
+                ruleCode: ruleCode,
+                description: description,
+                payloadJson: payloadJson,
+                createdAtIso: createdAtIso,
+                resolved: resolved,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncConflictsTable, SyncConflictRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncConflictsTable,
+                    SyncConflictRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncConflictsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncConflictsTable,
+      SyncConflictRow,
+      $$SyncConflictsTableFilterComposer,
+      $$SyncConflictsTableOrderingComposer,
+      $$SyncConflictsTableAnnotationComposer,
+      $$SyncConflictsTableCreateCompanionBuilder,
+      $$SyncConflictsTableUpdateCompanionBuilder,
+      (
+        SyncConflictRow,
+        BaseReferences<_$AppDatabase, $SyncConflictsTable, SyncConflictRow>,
+      ),
+      SyncConflictRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5905,4 +10153,16 @@ class $AppDatabaseManager {
       $$TransactionSplitsTableTableManager(_db, _db.transactionSplits);
   $$QuickPresetsTableTableManager get quickPresets =>
       $$QuickPresetsTableTableManager(_db, _db.quickPresets);
+  $$DeviceIdentitiesTableTableManager get deviceIdentities =>
+      $$DeviceIdentitiesTableTableManager(_db, _db.deviceIdentities);
+  $$PairedDevicesTableTableManager get pairedDevices =>
+      $$PairedDevicesTableTableManager(_db, _db.pairedDevices);
+  $$SyncOplogTableTableManager get syncOplog =>
+      $$SyncOplogTableTableManager(_db, _db.syncOplog);
+  $$SyncFieldClocksTableTableManager get syncFieldClocks =>
+      $$SyncFieldClocksTableTableManager(_db, _db.syncFieldClocks);
+  $$SyncWatermarksTableTableManager get syncWatermarks =>
+      $$SyncWatermarksTableTableManager(_db, _db.syncWatermarks);
+  $$SyncConflictsTableTableManager get syncConflicts =>
+      $$SyncConflictsTableTableManager(_db, _db.syncConflicts);
 }

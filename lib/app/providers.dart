@@ -5,6 +5,10 @@ import '../core/database/app_database.dart';
 import '../core/security/app_lock_service.dart';
 import '../core/security/backup_service.dart';
 import '../core/sync/hlc.dart';
+import '../core/sync/mdns_discovery.dart';
+import '../core/sync/sync_engine.dart';
+import '../core/sync/sync_models.dart';
+import '../core/sync/sync_transport.dart';
 import '../modules/finance/data/finance_repository.dart';
 import '../modules/finance/domain/balance_engine.dart';
 import '../modules/finance/domain/models.dart';
@@ -22,10 +26,33 @@ final hlcClockProvider = Provider<HlcClock>((ref) {
   return HlcClock(deviceId: 'local_device');
 });
 
+final syncEngineProvider = Provider<SyncEngine>((ref) {
+  return SyncEngine(
+    db: ref.watch(appDatabaseProvider),
+    clock: ref.watch(hlcClockProvider),
+  );
+});
+
+final syncTransportProvider = Provider<SyncTransport>((ref) {
+  final transport = SyncTransport(engine: ref.watch(syncEngineProvider));
+  ref.onDispose(() => transport.stopServer());
+  return transport;
+});
+
+final mdnsDiscoveryProvider = Provider<MdnsSyncDiscovery>((ref) {
+  final mdns = MdnsSyncDiscovery();
+  ref.onDispose(() {
+    mdns.stopDiscovery();
+    mdns.stopAdvertising();
+  });
+  return mdns;
+});
+
 final financeRepositoryProvider = Provider<FinanceRepository>((ref) {
   return FinanceRepository(
     db: ref.watch(appDatabaseProvider),
     clock: ref.watch(hlcClockProvider),
+    syncEngine: ref.watch(syncEngineProvider),
   );
 });
 
@@ -60,6 +87,10 @@ class HomeBookSnapshot {
     required this.biometricEnabled,
     required this.autoLockMinutes,
     required this.lockOnBackground,
+    required this.pendingSyncCount,
+    required this.lastSyncIso,
+    required this.pairedDevices,
+    required this.syncConflicts,
   });
 
   final FamilyMember activeMember;
@@ -75,6 +106,10 @@ class HomeBookSnapshot {
   final bool biometricEnabled;
   final int autoLockMinutes;
   final bool lockOnBackground;
+  final int pendingSyncCount;
+  final String? lastSyncIso;
+  final List<PairedDeviceRecord> pairedDevices;
+  final List<SyncConflictRecord> syncConflicts;
 
   AccountRecord? accountById(String id) {
     for (final a in accounts) {
@@ -113,6 +148,12 @@ class HomeBookController extends AsyncNotifier<HomeBookSnapshot> {
       for (final type in TransactionType.values) type: await repo.getRememberedDefaults(type),
     };
 
+    final syncEngine = ref.read(syncEngineProvider);
+    final pendingSyncCount = await syncEngine.getPendingChangesCount();
+    final lastSyncIso = await syncEngine.getLatestSyncIso();
+    final pairedDevices = await syncEngine.listPairedDevices();
+    final syncConflicts = await syncEngine.listConflicts();
+
     return HomeBookSnapshot(
       activeMember: activeMember,
       members: members,
@@ -127,6 +168,10 @@ class HomeBookController extends AsyncNotifier<HomeBookSnapshot> {
       biometricEnabled: await lock.isBiometricEnabled(),
       autoLockMinutes: await lock.getAutoLockMinutes(),
       lockOnBackground: await lock.isLockOnBackgroundEnabled(),
+      pendingSyncCount: pendingSyncCount,
+      lastSyncIso: lastSyncIso,
+      pairedDevices: pairedDevices,
+      syncConflicts: syncConflicts,
     );
   }
 

@@ -5,12 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:uuid/uuid.dart';
 
 import 'app/app.dart';
 import 'app/providers.dart';
 import 'core/database/app_database.dart';
 import 'core/security/app_lock_service.dart';
 import 'core/security/flutter_secure_adapters.dart';
+import 'core/sync/hlc.dart';
+import 'core/sync/sync_engine.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +30,7 @@ class _HomeBookBootstrap extends StatefulWidget {
 class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
   AppDatabase? _db;
   AppLockService? _lockService;
+  HlcClock? _clock;
   bool _pinEnabled = false;
   String? _error;
   File? _dbFile;
@@ -62,6 +66,26 @@ class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
       );
       final pinEnabled = await lockService.isPinEnabled();
 
+      // Persist a stable local device ID inside the encrypted DB.
+      final existingDev = await (db.select(db.appSettings)
+            ..where((t) => t.key.equals('local_device_id')))
+          .getSingleOrNull();
+      final deviceId = existingDev?.value ?? const Uuid().v4();
+      if (existingDev == null) {
+        await db.into(db.appSettings).insertOnConflictUpdate(
+              AppSettingsCompanion.insert(key: 'local_device_id', value: deviceId),
+            );
+      }
+      final clock = HlcClock(deviceId: deviceId);
+      final syncEngine = SyncEngine(db: db, clock: clock);
+      final members = await db.select(db.familyMembers).get();
+      final primaryMemberId = members.isNotEmpty ? members.first.id : 'member_owner';
+      await syncEngine.ensureIdentity(
+        defaultDeviceName: Platform.localHostname,
+        memberId: primaryMemberId,
+      );
+      await syncEngine.bootstrapExistingLocalRows(fallbackMemberId: primaryMemberId);
+
       if (!mounted) {
         await db.close();
         return;
@@ -69,6 +93,7 @@ class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
       setState(() {
         _lockService = lockService;
         _db = db;
+        _clock = clock;
         _pinEnabled = pinEnabled;
       });
     } on PlatformException catch (e) {
@@ -124,11 +149,12 @@ class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
   Widget build(BuildContext context) {
     final db = _db;
     final lock = _lockService;
-    if (db != null && lock != null) {
+    if (db != null && lock != null && _clock != null) {
       return ProviderScope(
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
           appLockServiceProvider.overrideWithValue(lock),
+          hlcClockProvider.overrideWithValue(_clock!),
           appUnlockedProvider.overrideWith(() => _InitialUnlockedNotifier(!_pinEnabled)),
         ],
         child: const HomeBookApp(),
