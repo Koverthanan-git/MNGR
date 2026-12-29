@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../modules/finance/ui/accounts_screen.dart';
+import '../modules/finance/ui/budgets_screen.dart';
 import '../modules/finance/ui/overview_screen.dart';
+import '../modules/finance/ui/planning_screen.dart';
 import '../modules/finance/ui/transactions_screen.dart';
 import '../modules/finance/ui/trash_screen.dart';
 import '../modules/rental/ui/rental_screen.dart';
@@ -31,6 +33,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       (label: l10n.navOverview, icon: Icons.dashboard_outlined, screen: const OverviewScreen()),
       (label: l10n.navAccounts, icon: Icons.account_balance_outlined, screen: const AccountsScreen()),
       (label: l10n.navTransactions, icon: Icons.receipt_long_outlined, screen: const TransactionsScreen()),
+      (label: 'Budgets', icon: Icons.pie_chart_outline, screen: const BudgetsScreen()),
+      (label: 'Planning', icon: Icons.event_repeat, screen: const PlanningScreen()),
       if (rentalEnabled)
         (label: 'Rental', icon: Icons.home_work_outlined, screen: const RentalScreen()),
       (label: 'Sync', icon: Icons.sync, screen: const SyncScreen()),

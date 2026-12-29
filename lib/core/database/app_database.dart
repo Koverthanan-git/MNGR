@@ -7,6 +7,7 @@ import 'package:drift/native.dart';
 import '../auth/role.dart';
 import '../sync/hlc.dart';
 import '../sync/sync_tables.dart';
+import '../../modules/finance/data/finance_phase4_tables.dart';
 import '../../modules/finance/data/finance_tables.dart';
 import '../../modules/finance/domain/seeds.dart';
 import '../../modules/rental/data/rental_tables.dart';
@@ -45,6 +46,12 @@ class CipherUnavailableException implements Exception {
     RentPayments,
     RentAllocations,
     DepositEntries,
+    BudgetAllocations,
+    RecurringSchedules,
+    RecurringOccurrences,
+    Loans,
+    LoanRepayments,
+    SavingsGoals,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -84,7 +91,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -110,6 +117,14 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(rentPayments);
             await m.createTable(rentAllocations);
             await m.createTable(depositEntries);
+          }
+          if (from < 4) {
+            await m.createTable(budgetAllocations);
+            await m.createTable(recurringSchedules);
+            await m.createTable(recurringOccurrences);
+            await m.createTable(loans);
+            await m.createTable(loanRepayments);
+            await m.createTable(savingsGoals);
           }
         },
       );

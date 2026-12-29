@@ -10921,6 +10921,3754 @@ class DepositEntriesCompanion extends UpdateCompanion<DepositEntryRow> {
   }
 }
 
+class $BudgetAllocationsTable extends BudgetAllocations
+    with TableInfo<$BudgetAllocationsTable, BudgetAllocationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BudgetAllocationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _monthKeyMeta = const VerificationMeta(
+    'monthKey',
+  );
+  @override
+  late final GeneratedColumn<String> monthKey = GeneratedColumn<String>(
+    'month_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _assignedPaiseMeta = const VerificationMeta(
+    'assignedPaise',
+  );
+  @override
+  late final GeneratedColumn<int> assignedPaise = GeneratedColumn<int>(
+    'assigned_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _carryNegativeMeta = const VerificationMeta(
+    'carryNegative',
+  );
+  @override
+  late final GeneratedColumn<bool> carryNegative = GeneratedColumn<bool>(
+    'carry_negative',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("carry_negative" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    monthKey,
+    categoryId,
+    assignedPaise,
+    carryNegative,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'budget_allocations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BudgetAllocationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('month_key')) {
+      context.handle(
+        _monthKeyMeta,
+        monthKey.isAcceptableOrUnknown(data['month_key']!, _monthKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_monthKeyMeta);
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('assigned_paise')) {
+      context.handle(
+        _assignedPaiseMeta,
+        assignedPaise.isAcceptableOrUnknown(
+          data['assigned_paise']!,
+          _assignedPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_assignedPaiseMeta);
+    }
+    if (data.containsKey('carry_negative')) {
+      context.handle(
+        _carryNegativeMeta,
+        carryNegative.isAcceptableOrUnknown(
+          data['carry_negative']!,
+          _carryNegativeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BudgetAllocationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BudgetAllocationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      monthKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}month_key'],
+      )!,
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      )!,
+      assignedPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}assigned_paise'],
+      )!,
+      carryNegative: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}carry_negative'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $BudgetAllocationsTable createAlias(String alias) {
+    return $BudgetAllocationsTable(attachedDatabase, alias);
+  }
+}
+
+class BudgetAllocationRow extends DataClass
+    implements Insertable<BudgetAllocationRow> {
+  final String id;
+  final String monthKey;
+  final String categoryId;
+  final int assignedPaise;
+  final bool carryNegative;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const BudgetAllocationRow({
+    required this.id,
+    required this.monthKey,
+    required this.categoryId,
+    required this.assignedPaise,
+    required this.carryNegative,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['month_key'] = Variable<String>(monthKey);
+    map['category_id'] = Variable<String>(categoryId);
+    map['assigned_paise'] = Variable<int>(assignedPaise);
+    map['carry_negative'] = Variable<bool>(carryNegative);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  BudgetAllocationsCompanion toCompanion(bool nullToAbsent) {
+    return BudgetAllocationsCompanion(
+      id: Value(id),
+      monthKey: Value(monthKey),
+      categoryId: Value(categoryId),
+      assignedPaise: Value(assignedPaise),
+      carryNegative: Value(carryNegative),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory BudgetAllocationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BudgetAllocationRow(
+      id: serializer.fromJson<String>(json['id']),
+      monthKey: serializer.fromJson<String>(json['monthKey']),
+      categoryId: serializer.fromJson<String>(json['categoryId']),
+      assignedPaise: serializer.fromJson<int>(json['assignedPaise']),
+      carryNegative: serializer.fromJson<bool>(json['carryNegative']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'monthKey': serializer.toJson<String>(monthKey),
+      'categoryId': serializer.toJson<String>(categoryId),
+      'assignedPaise': serializer.toJson<int>(assignedPaise),
+      'carryNegative': serializer.toJson<bool>(carryNegative),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  BudgetAllocationRow copyWith({
+    String? id,
+    String? monthKey,
+    String? categoryId,
+    int? assignedPaise,
+    bool? carryNegative,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => BudgetAllocationRow(
+    id: id ?? this.id,
+    monthKey: monthKey ?? this.monthKey,
+    categoryId: categoryId ?? this.categoryId,
+    assignedPaise: assignedPaise ?? this.assignedPaise,
+    carryNegative: carryNegative ?? this.carryNegative,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  BudgetAllocationRow copyWithCompanion(BudgetAllocationsCompanion data) {
+    return BudgetAllocationRow(
+      id: data.id.present ? data.id.value : this.id,
+      monthKey: data.monthKey.present ? data.monthKey.value : this.monthKey,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      assignedPaise: data.assignedPaise.present
+          ? data.assignedPaise.value
+          : this.assignedPaise,
+      carryNegative: data.carryNegative.present
+          ? data.carryNegative.value
+          : this.carryNegative,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BudgetAllocationRow(')
+          ..write('id: $id, ')
+          ..write('monthKey: $monthKey, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('assignedPaise: $assignedPaise, ')
+          ..write('carryNegative: $carryNegative, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    monthKey,
+    categoryId,
+    assignedPaise,
+    carryNegative,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BudgetAllocationRow &&
+          other.id == this.id &&
+          other.monthKey == this.monthKey &&
+          other.categoryId == this.categoryId &&
+          other.assignedPaise == this.assignedPaise &&
+          other.carryNegative == this.carryNegative &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class BudgetAllocationsCompanion extends UpdateCompanion<BudgetAllocationRow> {
+  final Value<String> id;
+  final Value<String> monthKey;
+  final Value<String> categoryId;
+  final Value<int> assignedPaise;
+  final Value<bool> carryNegative;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const BudgetAllocationsCompanion({
+    this.id = const Value.absent(),
+    this.monthKey = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.assignedPaise = const Value.absent(),
+    this.carryNegative = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BudgetAllocationsCompanion.insert({
+    required String id,
+    required String monthKey,
+    required String categoryId,
+    required int assignedPaise,
+    this.carryNegative = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       monthKey = Value(monthKey),
+       categoryId = Value(categoryId),
+       assignedPaise = Value(assignedPaise),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<BudgetAllocationRow> custom({
+    Expression<String>? id,
+    Expression<String>? monthKey,
+    Expression<String>? categoryId,
+    Expression<int>? assignedPaise,
+    Expression<bool>? carryNegative,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (monthKey != null) 'month_key': monthKey,
+      if (categoryId != null) 'category_id': categoryId,
+      if (assignedPaise != null) 'assigned_paise': assignedPaise,
+      if (carryNegative != null) 'carry_negative': carryNegative,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BudgetAllocationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? monthKey,
+    Value<String>? categoryId,
+    Value<int>? assignedPaise,
+    Value<bool>? carryNegative,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return BudgetAllocationsCompanion(
+      id: id ?? this.id,
+      monthKey: monthKey ?? this.monthKey,
+      categoryId: categoryId ?? this.categoryId,
+      assignedPaise: assignedPaise ?? this.assignedPaise,
+      carryNegative: carryNegative ?? this.carryNegative,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (monthKey.present) {
+      map['month_key'] = Variable<String>(monthKey.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (assignedPaise.present) {
+      map['assigned_paise'] = Variable<int>(assignedPaise.value);
+    }
+    if (carryNegative.present) {
+      map['carry_negative'] = Variable<bool>(carryNegative.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BudgetAllocationsCompanion(')
+          ..write('id: $id, ')
+          ..write('monthKey: $monthKey, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('assignedPaise: $assignedPaise, ')
+          ..write('carryNegative: $carryNegative, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RecurringSchedulesTable extends RecurringSchedules
+    with TableInfo<$RecurringSchedulesTable, RecurringScheduleRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecurringSchedulesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _toAccountIdMeta = const VerificationMeta(
+    'toAccountId',
+  );
+  @override
+  late final GeneratedColumn<String> toAccountId = GeneratedColumn<String>(
+    'to_account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountPaiseMeta = const VerificationMeta(
+    'amountPaise',
+  );
+  @override
+  late final GeneratedColumn<int> amountPaise = GeneratedColumn<int>(
+    'amount_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _frequencyMeta = const VerificationMeta(
+    'frequency',
+  );
+  @override
+  late final GeneratedColumn<String> frequency = GeneratedColumn<String>(
+    'frequency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _intervalNMeta = const VerificationMeta(
+    'intervalN',
+  );
+  @override
+  late final GeneratedColumn<int> intervalN = GeneratedColumn<int>(
+    'interval_n',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _anchorDayMeta = const VerificationMeta(
+    'anchorDay',
+  );
+  @override
+  late final GeneratedColumn<int> anchorDay = GeneratedColumn<int>(
+    'anchor_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _startDateIsoMeta = const VerificationMeta(
+    'startDateIso',
+  );
+  @override
+  late final GeneratedColumn<String> startDateIso = GeneratedColumn<String>(
+    'start_date_iso',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateIsoMeta = const VerificationMeta(
+    'endDateIso',
+  );
+  @override
+  late final GeneratedColumn<String> endDateIso = GeneratedColumn<String>(
+    'end_date_iso',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    title,
+    type,
+    accountId,
+    toAccountId,
+    categoryId,
+    amountPaise,
+    frequency,
+    intervalN,
+    anchorDay,
+    startDateIso,
+    endDateIso,
+    isActive,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recurring_schedules';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecurringScheduleRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('to_account_id')) {
+      context.handle(
+        _toAccountIdMeta,
+        toAccountId.isAcceptableOrUnknown(
+          data['to_account_id']!,
+          _toAccountIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    }
+    if (data.containsKey('amount_paise')) {
+      context.handle(
+        _amountPaiseMeta,
+        amountPaise.isAcceptableOrUnknown(
+          data['amount_paise']!,
+          _amountPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountPaiseMeta);
+    }
+    if (data.containsKey('frequency')) {
+      context.handle(
+        _frequencyMeta,
+        frequency.isAcceptableOrUnknown(data['frequency']!, _frequencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_frequencyMeta);
+    }
+    if (data.containsKey('interval_n')) {
+      context.handle(
+        _intervalNMeta,
+        intervalN.isAcceptableOrUnknown(data['interval_n']!, _intervalNMeta),
+      );
+    }
+    if (data.containsKey('anchor_day')) {
+      context.handle(
+        _anchorDayMeta,
+        anchorDay.isAcceptableOrUnknown(data['anchor_day']!, _anchorDayMeta),
+      );
+    }
+    if (data.containsKey('start_date_iso')) {
+      context.handle(
+        _startDateIsoMeta,
+        startDateIso.isAcceptableOrUnknown(
+          data['start_date_iso']!,
+          _startDateIsoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateIsoMeta);
+    }
+    if (data.containsKey('end_date_iso')) {
+      context.handle(
+        _endDateIsoMeta,
+        endDateIso.isAcceptableOrUnknown(
+          data['end_date_iso']!,
+          _endDateIsoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecurringScheduleRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecurringScheduleRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      )!,
+      toAccountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}to_account_id'],
+      ),
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      ),
+      amountPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_paise'],
+      )!,
+      frequency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}frequency'],
+      )!,
+      intervalN: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interval_n'],
+      )!,
+      anchorDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}anchor_day'],
+      )!,
+      startDateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date_iso'],
+      )!,
+      endDateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_date_iso'],
+      ),
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $RecurringSchedulesTable createAlias(String alias) {
+    return $RecurringSchedulesTable(attachedDatabase, alias);
+  }
+}
+
+class RecurringScheduleRow extends DataClass
+    implements Insertable<RecurringScheduleRow> {
+  final String id;
+  final String title;
+  final String type;
+  final String accountId;
+  final String? toAccountId;
+  final String? categoryId;
+  final int amountPaise;
+  final String frequency;
+  final int intervalN;
+  final int anchorDay;
+  final String startDateIso;
+  final String? endDateIso;
+  final bool isActive;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const RecurringScheduleRow({
+    required this.id,
+    required this.title,
+    required this.type,
+    required this.accountId,
+    this.toAccountId,
+    this.categoryId,
+    required this.amountPaise,
+    required this.frequency,
+    required this.intervalN,
+    required this.anchorDay,
+    required this.startDateIso,
+    this.endDateIso,
+    required this.isActive,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['title'] = Variable<String>(title);
+    map['type'] = Variable<String>(type);
+    map['account_id'] = Variable<String>(accountId);
+    if (!nullToAbsent || toAccountId != null) {
+      map['to_account_id'] = Variable<String>(toAccountId);
+    }
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<String>(categoryId);
+    }
+    map['amount_paise'] = Variable<int>(amountPaise);
+    map['frequency'] = Variable<String>(frequency);
+    map['interval_n'] = Variable<int>(intervalN);
+    map['anchor_day'] = Variable<int>(anchorDay);
+    map['start_date_iso'] = Variable<String>(startDateIso);
+    if (!nullToAbsent || endDateIso != null) {
+      map['end_date_iso'] = Variable<String>(endDateIso);
+    }
+    map['is_active'] = Variable<bool>(isActive);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  RecurringSchedulesCompanion toCompanion(bool nullToAbsent) {
+    return RecurringSchedulesCompanion(
+      id: Value(id),
+      title: Value(title),
+      type: Value(type),
+      accountId: Value(accountId),
+      toAccountId: toAccountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(toAccountId),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
+      amountPaise: Value(amountPaise),
+      frequency: Value(frequency),
+      intervalN: Value(intervalN),
+      anchorDay: Value(anchorDay),
+      startDateIso: Value(startDateIso),
+      endDateIso: endDateIso == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDateIso),
+      isActive: Value(isActive),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory RecurringScheduleRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecurringScheduleRow(
+      id: serializer.fromJson<String>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      type: serializer.fromJson<String>(json['type']),
+      accountId: serializer.fromJson<String>(json['accountId']),
+      toAccountId: serializer.fromJson<String?>(json['toAccountId']),
+      categoryId: serializer.fromJson<String?>(json['categoryId']),
+      amountPaise: serializer.fromJson<int>(json['amountPaise']),
+      frequency: serializer.fromJson<String>(json['frequency']),
+      intervalN: serializer.fromJson<int>(json['intervalN']),
+      anchorDay: serializer.fromJson<int>(json['anchorDay']),
+      startDateIso: serializer.fromJson<String>(json['startDateIso']),
+      endDateIso: serializer.fromJson<String?>(json['endDateIso']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'title': serializer.toJson<String>(title),
+      'type': serializer.toJson<String>(type),
+      'accountId': serializer.toJson<String>(accountId),
+      'toAccountId': serializer.toJson<String?>(toAccountId),
+      'categoryId': serializer.toJson<String?>(categoryId),
+      'amountPaise': serializer.toJson<int>(amountPaise),
+      'frequency': serializer.toJson<String>(frequency),
+      'intervalN': serializer.toJson<int>(intervalN),
+      'anchorDay': serializer.toJson<int>(anchorDay),
+      'startDateIso': serializer.toJson<String>(startDateIso),
+      'endDateIso': serializer.toJson<String?>(endDateIso),
+      'isActive': serializer.toJson<bool>(isActive),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  RecurringScheduleRow copyWith({
+    String? id,
+    String? title,
+    String? type,
+    String? accountId,
+    Value<String?> toAccountId = const Value.absent(),
+    Value<String?> categoryId = const Value.absent(),
+    int? amountPaise,
+    String? frequency,
+    int? intervalN,
+    int? anchorDay,
+    String? startDateIso,
+    Value<String?> endDateIso = const Value.absent(),
+    bool? isActive,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => RecurringScheduleRow(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    type: type ?? this.type,
+    accountId: accountId ?? this.accountId,
+    toAccountId: toAccountId.present ? toAccountId.value : this.toAccountId,
+    categoryId: categoryId.present ? categoryId.value : this.categoryId,
+    amountPaise: amountPaise ?? this.amountPaise,
+    frequency: frequency ?? this.frequency,
+    intervalN: intervalN ?? this.intervalN,
+    anchorDay: anchorDay ?? this.anchorDay,
+    startDateIso: startDateIso ?? this.startDateIso,
+    endDateIso: endDateIso.present ? endDateIso.value : this.endDateIso,
+    isActive: isActive ?? this.isActive,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  RecurringScheduleRow copyWithCompanion(RecurringSchedulesCompanion data) {
+    return RecurringScheduleRow(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      type: data.type.present ? data.type.value : this.type,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      toAccountId: data.toAccountId.present
+          ? data.toAccountId.value
+          : this.toAccountId,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      amountPaise: data.amountPaise.present
+          ? data.amountPaise.value
+          : this.amountPaise,
+      frequency: data.frequency.present ? data.frequency.value : this.frequency,
+      intervalN: data.intervalN.present ? data.intervalN.value : this.intervalN,
+      anchorDay: data.anchorDay.present ? data.anchorDay.value : this.anchorDay,
+      startDateIso: data.startDateIso.present
+          ? data.startDateIso.value
+          : this.startDateIso,
+      endDateIso: data.endDateIso.present
+          ? data.endDateIso.value
+          : this.endDateIso,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurringScheduleRow(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('type: $type, ')
+          ..write('accountId: $accountId, ')
+          ..write('toAccountId: $toAccountId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('frequency: $frequency, ')
+          ..write('intervalN: $intervalN, ')
+          ..write('anchorDay: $anchorDay, ')
+          ..write('startDateIso: $startDateIso, ')
+          ..write('endDateIso: $endDateIso, ')
+          ..write('isActive: $isActive, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    title,
+    type,
+    accountId,
+    toAccountId,
+    categoryId,
+    amountPaise,
+    frequency,
+    intervalN,
+    anchorDay,
+    startDateIso,
+    endDateIso,
+    isActive,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecurringScheduleRow &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.type == this.type &&
+          other.accountId == this.accountId &&
+          other.toAccountId == this.toAccountId &&
+          other.categoryId == this.categoryId &&
+          other.amountPaise == this.amountPaise &&
+          other.frequency == this.frequency &&
+          other.intervalN == this.intervalN &&
+          other.anchorDay == this.anchorDay &&
+          other.startDateIso == this.startDateIso &&
+          other.endDateIso == this.endDateIso &&
+          other.isActive == this.isActive &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class RecurringSchedulesCompanion
+    extends UpdateCompanion<RecurringScheduleRow> {
+  final Value<String> id;
+  final Value<String> title;
+  final Value<String> type;
+  final Value<String> accountId;
+  final Value<String?> toAccountId;
+  final Value<String?> categoryId;
+  final Value<int> amountPaise;
+  final Value<String> frequency;
+  final Value<int> intervalN;
+  final Value<int> anchorDay;
+  final Value<String> startDateIso;
+  final Value<String?> endDateIso;
+  final Value<bool> isActive;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const RecurringSchedulesCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.type = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.toAccountId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.amountPaise = const Value.absent(),
+    this.frequency = const Value.absent(),
+    this.intervalN = const Value.absent(),
+    this.anchorDay = const Value.absent(),
+    this.startDateIso = const Value.absent(),
+    this.endDateIso = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecurringSchedulesCompanion.insert({
+    required String id,
+    required String title,
+    required String type,
+    required String accountId,
+    this.toAccountId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    required int amountPaise,
+    required String frequency,
+    this.intervalN = const Value.absent(),
+    this.anchorDay = const Value.absent(),
+    required String startDateIso,
+    this.endDateIso = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       title = Value(title),
+       type = Value(type),
+       accountId = Value(accountId),
+       amountPaise = Value(amountPaise),
+       frequency = Value(frequency),
+       startDateIso = Value(startDateIso),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<RecurringScheduleRow> custom({
+    Expression<String>? id,
+    Expression<String>? title,
+    Expression<String>? type,
+    Expression<String>? accountId,
+    Expression<String>? toAccountId,
+    Expression<String>? categoryId,
+    Expression<int>? amountPaise,
+    Expression<String>? frequency,
+    Expression<int>? intervalN,
+    Expression<int>? anchorDay,
+    Expression<String>? startDateIso,
+    Expression<String>? endDateIso,
+    Expression<bool>? isActive,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
+      if (accountId != null) 'account_id': accountId,
+      if (toAccountId != null) 'to_account_id': toAccountId,
+      if (categoryId != null) 'category_id': categoryId,
+      if (amountPaise != null) 'amount_paise': amountPaise,
+      if (frequency != null) 'frequency': frequency,
+      if (intervalN != null) 'interval_n': intervalN,
+      if (anchorDay != null) 'anchor_day': anchorDay,
+      if (startDateIso != null) 'start_date_iso': startDateIso,
+      if (endDateIso != null) 'end_date_iso': endDateIso,
+      if (isActive != null) 'is_active': isActive,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecurringSchedulesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? title,
+    Value<String>? type,
+    Value<String>? accountId,
+    Value<String?>? toAccountId,
+    Value<String?>? categoryId,
+    Value<int>? amountPaise,
+    Value<String>? frequency,
+    Value<int>? intervalN,
+    Value<int>? anchorDay,
+    Value<String>? startDateIso,
+    Value<String?>? endDateIso,
+    Value<bool>? isActive,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return RecurringSchedulesCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      type: type ?? this.type,
+      accountId: accountId ?? this.accountId,
+      toAccountId: toAccountId ?? this.toAccountId,
+      categoryId: categoryId ?? this.categoryId,
+      amountPaise: amountPaise ?? this.amountPaise,
+      frequency: frequency ?? this.frequency,
+      intervalN: intervalN ?? this.intervalN,
+      anchorDay: anchorDay ?? this.anchorDay,
+      startDateIso: startDateIso ?? this.startDateIso,
+      endDateIso: endDateIso ?? this.endDateIso,
+      isActive: isActive ?? this.isActive,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (toAccountId.present) {
+      map['to_account_id'] = Variable<String>(toAccountId.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (amountPaise.present) {
+      map['amount_paise'] = Variable<int>(amountPaise.value);
+    }
+    if (frequency.present) {
+      map['frequency'] = Variable<String>(frequency.value);
+    }
+    if (intervalN.present) {
+      map['interval_n'] = Variable<int>(intervalN.value);
+    }
+    if (anchorDay.present) {
+      map['anchor_day'] = Variable<int>(anchorDay.value);
+    }
+    if (startDateIso.present) {
+      map['start_date_iso'] = Variable<String>(startDateIso.value);
+    }
+    if (endDateIso.present) {
+      map['end_date_iso'] = Variable<String>(endDateIso.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurringSchedulesCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('type: $type, ')
+          ..write('accountId: $accountId, ')
+          ..write('toAccountId: $toAccountId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('frequency: $frequency, ')
+          ..write('intervalN: $intervalN, ')
+          ..write('anchorDay: $anchorDay, ')
+          ..write('startDateIso: $startDateIso, ')
+          ..write('endDateIso: $endDateIso, ')
+          ..write('isActive: $isActive, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RecurringOccurrencesTable extends RecurringOccurrences
+    with TableInfo<$RecurringOccurrencesTable, RecurringOccurrenceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecurringOccurrencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scheduleIdMeta = const VerificationMeta(
+    'scheduleId',
+  );
+  @override
+  late final GeneratedColumn<String> scheduleId = GeneratedColumn<String>(
+    'schedule_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dueDateIsoMeta = const VerificationMeta(
+    'dueDateIso',
+  );
+  @override
+  late final GeneratedColumn<String> dueDateIso = GeneratedColumn<String>(
+    'due_date_iso',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _transactionIdMeta = const VerificationMeta(
+    'transactionId',
+  );
+  @override
+  late final GeneratedColumn<String> transactionId = GeneratedColumn<String>(
+    'transaction_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    scheduleId,
+    dueDateIso,
+    status,
+    transactionId,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recurring_occurrences';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecurringOccurrenceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('schedule_id')) {
+      context.handle(
+        _scheduleIdMeta,
+        scheduleId.isAcceptableOrUnknown(data['schedule_id']!, _scheduleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scheduleIdMeta);
+    }
+    if (data.containsKey('due_date_iso')) {
+      context.handle(
+        _dueDateIsoMeta,
+        dueDateIso.isAcceptableOrUnknown(
+          data['due_date_iso']!,
+          _dueDateIsoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_dueDateIsoMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('transaction_id')) {
+      context.handle(
+        _transactionIdMeta,
+        transactionId.isAcceptableOrUnknown(
+          data['transaction_id']!,
+          _transactionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecurringOccurrenceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecurringOccurrenceRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      scheduleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_id'],
+      )!,
+      dueDateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}due_date_iso'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      transactionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transaction_id'],
+      ),
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $RecurringOccurrencesTable createAlias(String alias) {
+    return $RecurringOccurrencesTable(attachedDatabase, alias);
+  }
+}
+
+class RecurringOccurrenceRow extends DataClass
+    implements Insertable<RecurringOccurrenceRow> {
+  final String id;
+  final String scheduleId;
+  final String dueDateIso;
+  final String status;
+  final String? transactionId;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const RecurringOccurrenceRow({
+    required this.id,
+    required this.scheduleId,
+    required this.dueDateIso,
+    required this.status,
+    this.transactionId,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['schedule_id'] = Variable<String>(scheduleId);
+    map['due_date_iso'] = Variable<String>(dueDateIso);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || transactionId != null) {
+      map['transaction_id'] = Variable<String>(transactionId);
+    }
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  RecurringOccurrencesCompanion toCompanion(bool nullToAbsent) {
+    return RecurringOccurrencesCompanion(
+      id: Value(id),
+      scheduleId: Value(scheduleId),
+      dueDateIso: Value(dueDateIso),
+      status: Value(status),
+      transactionId: transactionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transactionId),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory RecurringOccurrenceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecurringOccurrenceRow(
+      id: serializer.fromJson<String>(json['id']),
+      scheduleId: serializer.fromJson<String>(json['scheduleId']),
+      dueDateIso: serializer.fromJson<String>(json['dueDateIso']),
+      status: serializer.fromJson<String>(json['status']),
+      transactionId: serializer.fromJson<String?>(json['transactionId']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'scheduleId': serializer.toJson<String>(scheduleId),
+      'dueDateIso': serializer.toJson<String>(dueDateIso),
+      'status': serializer.toJson<String>(status),
+      'transactionId': serializer.toJson<String?>(transactionId),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  RecurringOccurrenceRow copyWith({
+    String? id,
+    String? scheduleId,
+    String? dueDateIso,
+    String? status,
+    Value<String?> transactionId = const Value.absent(),
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => RecurringOccurrenceRow(
+    id: id ?? this.id,
+    scheduleId: scheduleId ?? this.scheduleId,
+    dueDateIso: dueDateIso ?? this.dueDateIso,
+    status: status ?? this.status,
+    transactionId: transactionId.present
+        ? transactionId.value
+        : this.transactionId,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  RecurringOccurrenceRow copyWithCompanion(RecurringOccurrencesCompanion data) {
+    return RecurringOccurrenceRow(
+      id: data.id.present ? data.id.value : this.id,
+      scheduleId: data.scheduleId.present
+          ? data.scheduleId.value
+          : this.scheduleId,
+      dueDateIso: data.dueDateIso.present
+          ? data.dueDateIso.value
+          : this.dueDateIso,
+      status: data.status.present ? data.status.value : this.status,
+      transactionId: data.transactionId.present
+          ? data.transactionId.value
+          : this.transactionId,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurringOccurrenceRow(')
+          ..write('id: $id, ')
+          ..write('scheduleId: $scheduleId, ')
+          ..write('dueDateIso: $dueDateIso, ')
+          ..write('status: $status, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    scheduleId,
+    dueDateIso,
+    status,
+    transactionId,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecurringOccurrenceRow &&
+          other.id == this.id &&
+          other.scheduleId == this.scheduleId &&
+          other.dueDateIso == this.dueDateIso &&
+          other.status == this.status &&
+          other.transactionId == this.transactionId &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class RecurringOccurrencesCompanion
+    extends UpdateCompanion<RecurringOccurrenceRow> {
+  final Value<String> id;
+  final Value<String> scheduleId;
+  final Value<String> dueDateIso;
+  final Value<String> status;
+  final Value<String?> transactionId;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const RecurringOccurrencesCompanion({
+    this.id = const Value.absent(),
+    this.scheduleId = const Value.absent(),
+    this.dueDateIso = const Value.absent(),
+    this.status = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecurringOccurrencesCompanion.insert({
+    required String id,
+    required String scheduleId,
+    required String dueDateIso,
+    this.status = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       scheduleId = Value(scheduleId),
+       dueDateIso = Value(dueDateIso),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<RecurringOccurrenceRow> custom({
+    Expression<String>? id,
+    Expression<String>? scheduleId,
+    Expression<String>? dueDateIso,
+    Expression<String>? status,
+    Expression<String>? transactionId,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (scheduleId != null) 'schedule_id': scheduleId,
+      if (dueDateIso != null) 'due_date_iso': dueDateIso,
+      if (status != null) 'status': status,
+      if (transactionId != null) 'transaction_id': transactionId,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecurringOccurrencesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? scheduleId,
+    Value<String>? dueDateIso,
+    Value<String>? status,
+    Value<String?>? transactionId,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return RecurringOccurrencesCompanion(
+      id: id ?? this.id,
+      scheduleId: scheduleId ?? this.scheduleId,
+      dueDateIso: dueDateIso ?? this.dueDateIso,
+      status: status ?? this.status,
+      transactionId: transactionId ?? this.transactionId,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (scheduleId.present) {
+      map['schedule_id'] = Variable<String>(scheduleId.value);
+    }
+    if (dueDateIso.present) {
+      map['due_date_iso'] = Variable<String>(dueDateIso.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (transactionId.present) {
+      map['transaction_id'] = Variable<String>(transactionId.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurringOccurrencesCompanion(')
+          ..write('id: $id, ')
+          ..write('scheduleId: $scheduleId, ')
+          ..write('dueDateIso: $dueDateIso, ')
+          ..write('status: $status, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LoansTable extends Loans with TableInfo<$LoansTable, LoanRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LoansTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _directionMeta = const VerificationMeta(
+    'direction',
+  );
+  @override
+  late final GeneratedColumn<String> direction = GeneratedColumn<String>(
+    'direction',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _counterpartyMeta = const VerificationMeta(
+    'counterparty',
+  );
+  @override
+  late final GeneratedColumn<String> counterparty = GeneratedColumn<String>(
+    'counterparty',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _principalPaiseMeta = const VerificationMeta(
+    'principalPaise',
+  );
+  @override
+  late final GeneratedColumn<int> principalPaise = GeneratedColumn<int>(
+    'principal_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _interestRateBpsMeta = const VerificationMeta(
+    'interestRateBps',
+  );
+  @override
+  late final GeneratedColumn<int> interestRateBps = GeneratedColumn<int>(
+    'interest_rate_bps',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _linkedAccountIdMeta = const VerificationMeta(
+    'linkedAccountId',
+  );
+  @override
+  late final GeneratedColumn<String> linkedAccountId = GeneratedColumn<String>(
+    'linked_account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startDateIsoMeta = const VerificationMeta(
+    'startDateIso',
+  );
+  @override
+  late final GeneratedColumn<String> startDateIso = GeneratedColumn<String>(
+    'start_date_iso',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dueDateIsoMeta = const VerificationMeta(
+    'dueDateIso',
+  );
+  @override
+  late final GeneratedColumn<String> dueDateIso = GeneratedColumn<String>(
+    'due_date_iso',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    direction,
+    counterparty,
+    principalPaise,
+    interestRateBps,
+    linkedAccountId,
+    startDateIso,
+    dueDateIso,
+    notes,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'loans';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LoanRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('direction')) {
+      context.handle(
+        _directionMeta,
+        direction.isAcceptableOrUnknown(data['direction']!, _directionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_directionMeta);
+    }
+    if (data.containsKey('counterparty')) {
+      context.handle(
+        _counterpartyMeta,
+        counterparty.isAcceptableOrUnknown(
+          data['counterparty']!,
+          _counterpartyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_counterpartyMeta);
+    }
+    if (data.containsKey('principal_paise')) {
+      context.handle(
+        _principalPaiseMeta,
+        principalPaise.isAcceptableOrUnknown(
+          data['principal_paise']!,
+          _principalPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_principalPaiseMeta);
+    }
+    if (data.containsKey('interest_rate_bps')) {
+      context.handle(
+        _interestRateBpsMeta,
+        interestRateBps.isAcceptableOrUnknown(
+          data['interest_rate_bps']!,
+          _interestRateBpsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('linked_account_id')) {
+      context.handle(
+        _linkedAccountIdMeta,
+        linkedAccountId.isAcceptableOrUnknown(
+          data['linked_account_id']!,
+          _linkedAccountIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('start_date_iso')) {
+      context.handle(
+        _startDateIsoMeta,
+        startDateIso.isAcceptableOrUnknown(
+          data['start_date_iso']!,
+          _startDateIsoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateIsoMeta);
+    }
+    if (data.containsKey('due_date_iso')) {
+      context.handle(
+        _dueDateIsoMeta,
+        dueDateIso.isAcceptableOrUnknown(
+          data['due_date_iso']!,
+          _dueDateIsoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LoanRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LoanRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      direction: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}direction'],
+      )!,
+      counterparty: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}counterparty'],
+      )!,
+      principalPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}principal_paise'],
+      )!,
+      interestRateBps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interest_rate_bps'],
+      )!,
+      linkedAccountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}linked_account_id'],
+      ),
+      startDateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date_iso'],
+      )!,
+      dueDateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}due_date_iso'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $LoansTable createAlias(String alias) {
+    return $LoansTable(attachedDatabase, alias);
+  }
+}
+
+class LoanRow extends DataClass implements Insertable<LoanRow> {
+  final String id;
+  final String direction;
+  final String counterparty;
+  final int principalPaise;
+  final int interestRateBps;
+  final String? linkedAccountId;
+  final String startDateIso;
+  final String? dueDateIso;
+  final String notes;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const LoanRow({
+    required this.id,
+    required this.direction,
+    required this.counterparty,
+    required this.principalPaise,
+    required this.interestRateBps,
+    this.linkedAccountId,
+    required this.startDateIso,
+    this.dueDateIso,
+    required this.notes,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['direction'] = Variable<String>(direction);
+    map['counterparty'] = Variable<String>(counterparty);
+    map['principal_paise'] = Variable<int>(principalPaise);
+    map['interest_rate_bps'] = Variable<int>(interestRateBps);
+    if (!nullToAbsent || linkedAccountId != null) {
+      map['linked_account_id'] = Variable<String>(linkedAccountId);
+    }
+    map['start_date_iso'] = Variable<String>(startDateIso);
+    if (!nullToAbsent || dueDateIso != null) {
+      map['due_date_iso'] = Variable<String>(dueDateIso);
+    }
+    map['notes'] = Variable<String>(notes);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  LoansCompanion toCompanion(bool nullToAbsent) {
+    return LoansCompanion(
+      id: Value(id),
+      direction: Value(direction),
+      counterparty: Value(counterparty),
+      principalPaise: Value(principalPaise),
+      interestRateBps: Value(interestRateBps),
+      linkedAccountId: linkedAccountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(linkedAccountId),
+      startDateIso: Value(startDateIso),
+      dueDateIso: dueDateIso == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueDateIso),
+      notes: Value(notes),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory LoanRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LoanRow(
+      id: serializer.fromJson<String>(json['id']),
+      direction: serializer.fromJson<String>(json['direction']),
+      counterparty: serializer.fromJson<String>(json['counterparty']),
+      principalPaise: serializer.fromJson<int>(json['principalPaise']),
+      interestRateBps: serializer.fromJson<int>(json['interestRateBps']),
+      linkedAccountId: serializer.fromJson<String?>(json['linkedAccountId']),
+      startDateIso: serializer.fromJson<String>(json['startDateIso']),
+      dueDateIso: serializer.fromJson<String?>(json['dueDateIso']),
+      notes: serializer.fromJson<String>(json['notes']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'direction': serializer.toJson<String>(direction),
+      'counterparty': serializer.toJson<String>(counterparty),
+      'principalPaise': serializer.toJson<int>(principalPaise),
+      'interestRateBps': serializer.toJson<int>(interestRateBps),
+      'linkedAccountId': serializer.toJson<String?>(linkedAccountId),
+      'startDateIso': serializer.toJson<String>(startDateIso),
+      'dueDateIso': serializer.toJson<String?>(dueDateIso),
+      'notes': serializer.toJson<String>(notes),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  LoanRow copyWith({
+    String? id,
+    String? direction,
+    String? counterparty,
+    int? principalPaise,
+    int? interestRateBps,
+    Value<String?> linkedAccountId = const Value.absent(),
+    String? startDateIso,
+    Value<String?> dueDateIso = const Value.absent(),
+    String? notes,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => LoanRow(
+    id: id ?? this.id,
+    direction: direction ?? this.direction,
+    counterparty: counterparty ?? this.counterparty,
+    principalPaise: principalPaise ?? this.principalPaise,
+    interestRateBps: interestRateBps ?? this.interestRateBps,
+    linkedAccountId: linkedAccountId.present
+        ? linkedAccountId.value
+        : this.linkedAccountId,
+    startDateIso: startDateIso ?? this.startDateIso,
+    dueDateIso: dueDateIso.present ? dueDateIso.value : this.dueDateIso,
+    notes: notes ?? this.notes,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  LoanRow copyWithCompanion(LoansCompanion data) {
+    return LoanRow(
+      id: data.id.present ? data.id.value : this.id,
+      direction: data.direction.present ? data.direction.value : this.direction,
+      counterparty: data.counterparty.present
+          ? data.counterparty.value
+          : this.counterparty,
+      principalPaise: data.principalPaise.present
+          ? data.principalPaise.value
+          : this.principalPaise,
+      interestRateBps: data.interestRateBps.present
+          ? data.interestRateBps.value
+          : this.interestRateBps,
+      linkedAccountId: data.linkedAccountId.present
+          ? data.linkedAccountId.value
+          : this.linkedAccountId,
+      startDateIso: data.startDateIso.present
+          ? data.startDateIso.value
+          : this.startDateIso,
+      dueDateIso: data.dueDateIso.present
+          ? data.dueDateIso.value
+          : this.dueDateIso,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LoanRow(')
+          ..write('id: $id, ')
+          ..write('direction: $direction, ')
+          ..write('counterparty: $counterparty, ')
+          ..write('principalPaise: $principalPaise, ')
+          ..write('interestRateBps: $interestRateBps, ')
+          ..write('linkedAccountId: $linkedAccountId, ')
+          ..write('startDateIso: $startDateIso, ')
+          ..write('dueDateIso: $dueDateIso, ')
+          ..write('notes: $notes, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    direction,
+    counterparty,
+    principalPaise,
+    interestRateBps,
+    linkedAccountId,
+    startDateIso,
+    dueDateIso,
+    notes,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LoanRow &&
+          other.id == this.id &&
+          other.direction == this.direction &&
+          other.counterparty == this.counterparty &&
+          other.principalPaise == this.principalPaise &&
+          other.interestRateBps == this.interestRateBps &&
+          other.linkedAccountId == this.linkedAccountId &&
+          other.startDateIso == this.startDateIso &&
+          other.dueDateIso == this.dueDateIso &&
+          other.notes == this.notes &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class LoansCompanion extends UpdateCompanion<LoanRow> {
+  final Value<String> id;
+  final Value<String> direction;
+  final Value<String> counterparty;
+  final Value<int> principalPaise;
+  final Value<int> interestRateBps;
+  final Value<String?> linkedAccountId;
+  final Value<String> startDateIso;
+  final Value<String?> dueDateIso;
+  final Value<String> notes;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const LoansCompanion({
+    this.id = const Value.absent(),
+    this.direction = const Value.absent(),
+    this.counterparty = const Value.absent(),
+    this.principalPaise = const Value.absent(),
+    this.interestRateBps = const Value.absent(),
+    this.linkedAccountId = const Value.absent(),
+    this.startDateIso = const Value.absent(),
+    this.dueDateIso = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LoansCompanion.insert({
+    required String id,
+    required String direction,
+    required String counterparty,
+    required int principalPaise,
+    this.interestRateBps = const Value.absent(),
+    this.linkedAccountId = const Value.absent(),
+    required String startDateIso,
+    this.dueDateIso = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       direction = Value(direction),
+       counterparty = Value(counterparty),
+       principalPaise = Value(principalPaise),
+       startDateIso = Value(startDateIso),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<LoanRow> custom({
+    Expression<String>? id,
+    Expression<String>? direction,
+    Expression<String>? counterparty,
+    Expression<int>? principalPaise,
+    Expression<int>? interestRateBps,
+    Expression<String>? linkedAccountId,
+    Expression<String>? startDateIso,
+    Expression<String>? dueDateIso,
+    Expression<String>? notes,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (direction != null) 'direction': direction,
+      if (counterparty != null) 'counterparty': counterparty,
+      if (principalPaise != null) 'principal_paise': principalPaise,
+      if (interestRateBps != null) 'interest_rate_bps': interestRateBps,
+      if (linkedAccountId != null) 'linked_account_id': linkedAccountId,
+      if (startDateIso != null) 'start_date_iso': startDateIso,
+      if (dueDateIso != null) 'due_date_iso': dueDateIso,
+      if (notes != null) 'notes': notes,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LoansCompanion copyWith({
+    Value<String>? id,
+    Value<String>? direction,
+    Value<String>? counterparty,
+    Value<int>? principalPaise,
+    Value<int>? interestRateBps,
+    Value<String?>? linkedAccountId,
+    Value<String>? startDateIso,
+    Value<String?>? dueDateIso,
+    Value<String>? notes,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return LoansCompanion(
+      id: id ?? this.id,
+      direction: direction ?? this.direction,
+      counterparty: counterparty ?? this.counterparty,
+      principalPaise: principalPaise ?? this.principalPaise,
+      interestRateBps: interestRateBps ?? this.interestRateBps,
+      linkedAccountId: linkedAccountId ?? this.linkedAccountId,
+      startDateIso: startDateIso ?? this.startDateIso,
+      dueDateIso: dueDateIso ?? this.dueDateIso,
+      notes: notes ?? this.notes,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (direction.present) {
+      map['direction'] = Variable<String>(direction.value);
+    }
+    if (counterparty.present) {
+      map['counterparty'] = Variable<String>(counterparty.value);
+    }
+    if (principalPaise.present) {
+      map['principal_paise'] = Variable<int>(principalPaise.value);
+    }
+    if (interestRateBps.present) {
+      map['interest_rate_bps'] = Variable<int>(interestRateBps.value);
+    }
+    if (linkedAccountId.present) {
+      map['linked_account_id'] = Variable<String>(linkedAccountId.value);
+    }
+    if (startDateIso.present) {
+      map['start_date_iso'] = Variable<String>(startDateIso.value);
+    }
+    if (dueDateIso.present) {
+      map['due_date_iso'] = Variable<String>(dueDateIso.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LoansCompanion(')
+          ..write('id: $id, ')
+          ..write('direction: $direction, ')
+          ..write('counterparty: $counterparty, ')
+          ..write('principalPaise: $principalPaise, ')
+          ..write('interestRateBps: $interestRateBps, ')
+          ..write('linkedAccountId: $linkedAccountId, ')
+          ..write('startDateIso: $startDateIso, ')
+          ..write('dueDateIso: $dueDateIso, ')
+          ..write('notes: $notes, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LoanRepaymentsTable extends LoanRepayments
+    with TableInfo<$LoanRepaymentsTable, LoanRepaymentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LoanRepaymentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _loanIdMeta = const VerificationMeta('loanId');
+  @override
+  late final GeneratedColumn<String> loanId = GeneratedColumn<String>(
+    'loan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateIsoMeta = const VerificationMeta(
+    'dateIso',
+  );
+  @override
+  late final GeneratedColumn<String> dateIso = GeneratedColumn<String>(
+    'date_iso',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _principalPaiseMeta = const VerificationMeta(
+    'principalPaise',
+  );
+  @override
+  late final GeneratedColumn<int> principalPaise = GeneratedColumn<int>(
+    'principal_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _interestPaiseMeta = const VerificationMeta(
+    'interestPaise',
+  );
+  @override
+  late final GeneratedColumn<int> interestPaise = GeneratedColumn<int>(
+    'interest_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _principalTxnIdMeta = const VerificationMeta(
+    'principalTxnId',
+  );
+  @override
+  late final GeneratedColumn<String> principalTxnId = GeneratedColumn<String>(
+    'principal_txn_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _interestTxnIdMeta = const VerificationMeta(
+    'interestTxnId',
+  );
+  @override
+  late final GeneratedColumn<String> interestTxnId = GeneratedColumn<String>(
+    'interest_txn_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    loanId,
+    dateIso,
+    principalPaise,
+    interestPaise,
+    accountId,
+    principalTxnId,
+    interestTxnId,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'loan_repayments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LoanRepaymentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('loan_id')) {
+      context.handle(
+        _loanIdMeta,
+        loanId.isAcceptableOrUnknown(data['loan_id']!, _loanIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_loanIdMeta);
+    }
+    if (data.containsKey('date_iso')) {
+      context.handle(
+        _dateIsoMeta,
+        dateIso.isAcceptableOrUnknown(data['date_iso']!, _dateIsoMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateIsoMeta);
+    }
+    if (data.containsKey('principal_paise')) {
+      context.handle(
+        _principalPaiseMeta,
+        principalPaise.isAcceptableOrUnknown(
+          data['principal_paise']!,
+          _principalPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_principalPaiseMeta);
+    }
+    if (data.containsKey('interest_paise')) {
+      context.handle(
+        _interestPaiseMeta,
+        interestPaise.isAcceptableOrUnknown(
+          data['interest_paise']!,
+          _interestPaiseMeta,
+        ),
+      );
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('principal_txn_id')) {
+      context.handle(
+        _principalTxnIdMeta,
+        principalTxnId.isAcceptableOrUnknown(
+          data['principal_txn_id']!,
+          _principalTxnIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('interest_txn_id')) {
+      context.handle(
+        _interestTxnIdMeta,
+        interestTxnId.isAcceptableOrUnknown(
+          data['interest_txn_id']!,
+          _interestTxnIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LoanRepaymentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LoanRepaymentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      loanId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}loan_id'],
+      )!,
+      dateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_iso'],
+      )!,
+      principalPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}principal_paise'],
+      )!,
+      interestPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interest_paise'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      )!,
+      principalTxnId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}principal_txn_id'],
+      ),
+      interestTxnId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}interest_txn_id'],
+      ),
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $LoanRepaymentsTable createAlias(String alias) {
+    return $LoanRepaymentsTable(attachedDatabase, alias);
+  }
+}
+
+class LoanRepaymentRow extends DataClass
+    implements Insertable<LoanRepaymentRow> {
+  final String id;
+  final String loanId;
+  final String dateIso;
+  final int principalPaise;
+  final int interestPaise;
+  final String accountId;
+  final String? principalTxnId;
+  final String? interestTxnId;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const LoanRepaymentRow({
+    required this.id,
+    required this.loanId,
+    required this.dateIso,
+    required this.principalPaise,
+    required this.interestPaise,
+    required this.accountId,
+    this.principalTxnId,
+    this.interestTxnId,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['loan_id'] = Variable<String>(loanId);
+    map['date_iso'] = Variable<String>(dateIso);
+    map['principal_paise'] = Variable<int>(principalPaise);
+    map['interest_paise'] = Variable<int>(interestPaise);
+    map['account_id'] = Variable<String>(accountId);
+    if (!nullToAbsent || principalTxnId != null) {
+      map['principal_txn_id'] = Variable<String>(principalTxnId);
+    }
+    if (!nullToAbsent || interestTxnId != null) {
+      map['interest_txn_id'] = Variable<String>(interestTxnId);
+    }
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  LoanRepaymentsCompanion toCompanion(bool nullToAbsent) {
+    return LoanRepaymentsCompanion(
+      id: Value(id),
+      loanId: Value(loanId),
+      dateIso: Value(dateIso),
+      principalPaise: Value(principalPaise),
+      interestPaise: Value(interestPaise),
+      accountId: Value(accountId),
+      principalTxnId: principalTxnId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(principalTxnId),
+      interestTxnId: interestTxnId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(interestTxnId),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory LoanRepaymentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LoanRepaymentRow(
+      id: serializer.fromJson<String>(json['id']),
+      loanId: serializer.fromJson<String>(json['loanId']),
+      dateIso: serializer.fromJson<String>(json['dateIso']),
+      principalPaise: serializer.fromJson<int>(json['principalPaise']),
+      interestPaise: serializer.fromJson<int>(json['interestPaise']),
+      accountId: serializer.fromJson<String>(json['accountId']),
+      principalTxnId: serializer.fromJson<String?>(json['principalTxnId']),
+      interestTxnId: serializer.fromJson<String?>(json['interestTxnId']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'loanId': serializer.toJson<String>(loanId),
+      'dateIso': serializer.toJson<String>(dateIso),
+      'principalPaise': serializer.toJson<int>(principalPaise),
+      'interestPaise': serializer.toJson<int>(interestPaise),
+      'accountId': serializer.toJson<String>(accountId),
+      'principalTxnId': serializer.toJson<String?>(principalTxnId),
+      'interestTxnId': serializer.toJson<String?>(interestTxnId),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  LoanRepaymentRow copyWith({
+    String? id,
+    String? loanId,
+    String? dateIso,
+    int? principalPaise,
+    int? interestPaise,
+    String? accountId,
+    Value<String?> principalTxnId = const Value.absent(),
+    Value<String?> interestTxnId = const Value.absent(),
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => LoanRepaymentRow(
+    id: id ?? this.id,
+    loanId: loanId ?? this.loanId,
+    dateIso: dateIso ?? this.dateIso,
+    principalPaise: principalPaise ?? this.principalPaise,
+    interestPaise: interestPaise ?? this.interestPaise,
+    accountId: accountId ?? this.accountId,
+    principalTxnId: principalTxnId.present
+        ? principalTxnId.value
+        : this.principalTxnId,
+    interestTxnId: interestTxnId.present
+        ? interestTxnId.value
+        : this.interestTxnId,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  LoanRepaymentRow copyWithCompanion(LoanRepaymentsCompanion data) {
+    return LoanRepaymentRow(
+      id: data.id.present ? data.id.value : this.id,
+      loanId: data.loanId.present ? data.loanId.value : this.loanId,
+      dateIso: data.dateIso.present ? data.dateIso.value : this.dateIso,
+      principalPaise: data.principalPaise.present
+          ? data.principalPaise.value
+          : this.principalPaise,
+      interestPaise: data.interestPaise.present
+          ? data.interestPaise.value
+          : this.interestPaise,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      principalTxnId: data.principalTxnId.present
+          ? data.principalTxnId.value
+          : this.principalTxnId,
+      interestTxnId: data.interestTxnId.present
+          ? data.interestTxnId.value
+          : this.interestTxnId,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LoanRepaymentRow(')
+          ..write('id: $id, ')
+          ..write('loanId: $loanId, ')
+          ..write('dateIso: $dateIso, ')
+          ..write('principalPaise: $principalPaise, ')
+          ..write('interestPaise: $interestPaise, ')
+          ..write('accountId: $accountId, ')
+          ..write('principalTxnId: $principalTxnId, ')
+          ..write('interestTxnId: $interestTxnId, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    loanId,
+    dateIso,
+    principalPaise,
+    interestPaise,
+    accountId,
+    principalTxnId,
+    interestTxnId,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LoanRepaymentRow &&
+          other.id == this.id &&
+          other.loanId == this.loanId &&
+          other.dateIso == this.dateIso &&
+          other.principalPaise == this.principalPaise &&
+          other.interestPaise == this.interestPaise &&
+          other.accountId == this.accountId &&
+          other.principalTxnId == this.principalTxnId &&
+          other.interestTxnId == this.interestTxnId &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class LoanRepaymentsCompanion extends UpdateCompanion<LoanRepaymentRow> {
+  final Value<String> id;
+  final Value<String> loanId;
+  final Value<String> dateIso;
+  final Value<int> principalPaise;
+  final Value<int> interestPaise;
+  final Value<String> accountId;
+  final Value<String?> principalTxnId;
+  final Value<String?> interestTxnId;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const LoanRepaymentsCompanion({
+    this.id = const Value.absent(),
+    this.loanId = const Value.absent(),
+    this.dateIso = const Value.absent(),
+    this.principalPaise = const Value.absent(),
+    this.interestPaise = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.principalTxnId = const Value.absent(),
+    this.interestTxnId = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LoanRepaymentsCompanion.insert({
+    required String id,
+    required String loanId,
+    required String dateIso,
+    required int principalPaise,
+    this.interestPaise = const Value.absent(),
+    required String accountId,
+    this.principalTxnId = const Value.absent(),
+    this.interestTxnId = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       loanId = Value(loanId),
+       dateIso = Value(dateIso),
+       principalPaise = Value(principalPaise),
+       accountId = Value(accountId),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<LoanRepaymentRow> custom({
+    Expression<String>? id,
+    Expression<String>? loanId,
+    Expression<String>? dateIso,
+    Expression<int>? principalPaise,
+    Expression<int>? interestPaise,
+    Expression<String>? accountId,
+    Expression<String>? principalTxnId,
+    Expression<String>? interestTxnId,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (loanId != null) 'loan_id': loanId,
+      if (dateIso != null) 'date_iso': dateIso,
+      if (principalPaise != null) 'principal_paise': principalPaise,
+      if (interestPaise != null) 'interest_paise': interestPaise,
+      if (accountId != null) 'account_id': accountId,
+      if (principalTxnId != null) 'principal_txn_id': principalTxnId,
+      if (interestTxnId != null) 'interest_txn_id': interestTxnId,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LoanRepaymentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? loanId,
+    Value<String>? dateIso,
+    Value<int>? principalPaise,
+    Value<int>? interestPaise,
+    Value<String>? accountId,
+    Value<String?>? principalTxnId,
+    Value<String?>? interestTxnId,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return LoanRepaymentsCompanion(
+      id: id ?? this.id,
+      loanId: loanId ?? this.loanId,
+      dateIso: dateIso ?? this.dateIso,
+      principalPaise: principalPaise ?? this.principalPaise,
+      interestPaise: interestPaise ?? this.interestPaise,
+      accountId: accountId ?? this.accountId,
+      principalTxnId: principalTxnId ?? this.principalTxnId,
+      interestTxnId: interestTxnId ?? this.interestTxnId,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (loanId.present) {
+      map['loan_id'] = Variable<String>(loanId.value);
+    }
+    if (dateIso.present) {
+      map['date_iso'] = Variable<String>(dateIso.value);
+    }
+    if (principalPaise.present) {
+      map['principal_paise'] = Variable<int>(principalPaise.value);
+    }
+    if (interestPaise.present) {
+      map['interest_paise'] = Variable<int>(interestPaise.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (principalTxnId.present) {
+      map['principal_txn_id'] = Variable<String>(principalTxnId.value);
+    }
+    if (interestTxnId.present) {
+      map['interest_txn_id'] = Variable<String>(interestTxnId.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LoanRepaymentsCompanion(')
+          ..write('id: $id, ')
+          ..write('loanId: $loanId, ')
+          ..write('dateIso: $dateIso, ')
+          ..write('principalPaise: $principalPaise, ')
+          ..write('interestPaise: $interestPaise, ')
+          ..write('accountId: $accountId, ')
+          ..write('principalTxnId: $principalTxnId, ')
+          ..write('interestTxnId: $interestTxnId, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SavingsGoalsTable extends SavingsGoals
+    with TableInfo<$SavingsGoalsTable, SavingsGoalRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SavingsGoalsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetPaiseMeta = const VerificationMeta(
+    'targetPaise',
+  );
+  @override
+  late final GeneratedColumn<int> targetPaise = GeneratedColumn<int>(
+    'target_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _savedPaiseMeta = const VerificationMeta(
+    'savedPaise',
+  );
+  @override
+  late final GeneratedColumn<int> savedPaise = GeneratedColumn<int>(
+    'saved_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _linkedAccountIdMeta = const VerificationMeta(
+    'linkedAccountId',
+  );
+  @override
+  late final GeneratedColumn<String> linkedAccountId = GeneratedColumn<String>(
+    'linked_account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetDateIsoMeta = const VerificationMeta(
+    'targetDateIso',
+  );
+  @override
+  late final GeneratedColumn<String> targetDateIso = GeneratedColumn<String>(
+    'target_date_iso',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    targetPaise,
+    savedPaise,
+    linkedAccountId,
+    targetDateIso,
+    note,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'savings_goals';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SavingsGoalRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('target_paise')) {
+      context.handle(
+        _targetPaiseMeta,
+        targetPaise.isAcceptableOrUnknown(
+          data['target_paise']!,
+          _targetPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_targetPaiseMeta);
+    }
+    if (data.containsKey('saved_paise')) {
+      context.handle(
+        _savedPaiseMeta,
+        savedPaise.isAcceptableOrUnknown(data['saved_paise']!, _savedPaiseMeta),
+      );
+    }
+    if (data.containsKey('linked_account_id')) {
+      context.handle(
+        _linkedAccountIdMeta,
+        linkedAccountId.isAcceptableOrUnknown(
+          data['linked_account_id']!,
+          _linkedAccountIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_date_iso')) {
+      context.handle(
+        _targetDateIsoMeta,
+        targetDateIso.isAcceptableOrUnknown(
+          data['target_date_iso']!,
+          _targetDateIsoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SavingsGoalRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SavingsGoalRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      targetPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_paise'],
+      )!,
+      savedPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}saved_paise'],
+      )!,
+      linkedAccountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}linked_account_id'],
+      ),
+      targetDateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_date_iso'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $SavingsGoalsTable createAlias(String alias) {
+    return $SavingsGoalsTable(attachedDatabase, alias);
+  }
+}
+
+class SavingsGoalRow extends DataClass implements Insertable<SavingsGoalRow> {
+  final String id;
+  final String name;
+  final int targetPaise;
+  final int savedPaise;
+  final String? linkedAccountId;
+  final String? targetDateIso;
+  final String note;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const SavingsGoalRow({
+    required this.id,
+    required this.name,
+    required this.targetPaise,
+    required this.savedPaise,
+    this.linkedAccountId,
+    this.targetDateIso,
+    required this.note,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['target_paise'] = Variable<int>(targetPaise);
+    map['saved_paise'] = Variable<int>(savedPaise);
+    if (!nullToAbsent || linkedAccountId != null) {
+      map['linked_account_id'] = Variable<String>(linkedAccountId);
+    }
+    if (!nullToAbsent || targetDateIso != null) {
+      map['target_date_iso'] = Variable<String>(targetDateIso);
+    }
+    map['note'] = Variable<String>(note);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  SavingsGoalsCompanion toCompanion(bool nullToAbsent) {
+    return SavingsGoalsCompanion(
+      id: Value(id),
+      name: Value(name),
+      targetPaise: Value(targetPaise),
+      savedPaise: Value(savedPaise),
+      linkedAccountId: linkedAccountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(linkedAccountId),
+      targetDateIso: targetDateIso == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetDateIso),
+      note: Value(note),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory SavingsGoalRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SavingsGoalRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      targetPaise: serializer.fromJson<int>(json['targetPaise']),
+      savedPaise: serializer.fromJson<int>(json['savedPaise']),
+      linkedAccountId: serializer.fromJson<String?>(json['linkedAccountId']),
+      targetDateIso: serializer.fromJson<String?>(json['targetDateIso']),
+      note: serializer.fromJson<String>(json['note']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'targetPaise': serializer.toJson<int>(targetPaise),
+      'savedPaise': serializer.toJson<int>(savedPaise),
+      'linkedAccountId': serializer.toJson<String?>(linkedAccountId),
+      'targetDateIso': serializer.toJson<String?>(targetDateIso),
+      'note': serializer.toJson<String>(note),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  SavingsGoalRow copyWith({
+    String? id,
+    String? name,
+    int? targetPaise,
+    int? savedPaise,
+    Value<String?> linkedAccountId = const Value.absent(),
+    Value<String?> targetDateIso = const Value.absent(),
+    String? note,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => SavingsGoalRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    targetPaise: targetPaise ?? this.targetPaise,
+    savedPaise: savedPaise ?? this.savedPaise,
+    linkedAccountId: linkedAccountId.present
+        ? linkedAccountId.value
+        : this.linkedAccountId,
+    targetDateIso: targetDateIso.present
+        ? targetDateIso.value
+        : this.targetDateIso,
+    note: note ?? this.note,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  SavingsGoalRow copyWithCompanion(SavingsGoalsCompanion data) {
+    return SavingsGoalRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      targetPaise: data.targetPaise.present
+          ? data.targetPaise.value
+          : this.targetPaise,
+      savedPaise: data.savedPaise.present
+          ? data.savedPaise.value
+          : this.savedPaise,
+      linkedAccountId: data.linkedAccountId.present
+          ? data.linkedAccountId.value
+          : this.linkedAccountId,
+      targetDateIso: data.targetDateIso.present
+          ? data.targetDateIso.value
+          : this.targetDateIso,
+      note: data.note.present ? data.note.value : this.note,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavingsGoalRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('targetPaise: $targetPaise, ')
+          ..write('savedPaise: $savedPaise, ')
+          ..write('linkedAccountId: $linkedAccountId, ')
+          ..write('targetDateIso: $targetDateIso, ')
+          ..write('note: $note, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    targetPaise,
+    savedPaise,
+    linkedAccountId,
+    targetDateIso,
+    note,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SavingsGoalRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.targetPaise == this.targetPaise &&
+          other.savedPaise == this.savedPaise &&
+          other.linkedAccountId == this.linkedAccountId &&
+          other.targetDateIso == this.targetDateIso &&
+          other.note == this.note &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class SavingsGoalsCompanion extends UpdateCompanion<SavingsGoalRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> targetPaise;
+  final Value<int> savedPaise;
+  final Value<String?> linkedAccountId;
+  final Value<String?> targetDateIso;
+  final Value<String> note;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const SavingsGoalsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.targetPaise = const Value.absent(),
+    this.savedPaise = const Value.absent(),
+    this.linkedAccountId = const Value.absent(),
+    this.targetDateIso = const Value.absent(),
+    this.note = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SavingsGoalsCompanion.insert({
+    required String id,
+    required String name,
+    required int targetPaise,
+    this.savedPaise = const Value.absent(),
+    this.linkedAccountId = const Value.absent(),
+    this.targetDateIso = const Value.absent(),
+    this.note = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       targetPaise = Value(targetPaise),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<SavingsGoalRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? targetPaise,
+    Expression<int>? savedPaise,
+    Expression<String>? linkedAccountId,
+    Expression<String>? targetDateIso,
+    Expression<String>? note,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (targetPaise != null) 'target_paise': targetPaise,
+      if (savedPaise != null) 'saved_paise': savedPaise,
+      if (linkedAccountId != null) 'linked_account_id': linkedAccountId,
+      if (targetDateIso != null) 'target_date_iso': targetDateIso,
+      if (note != null) 'note': note,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SavingsGoalsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? targetPaise,
+    Value<int>? savedPaise,
+    Value<String?>? linkedAccountId,
+    Value<String?>? targetDateIso,
+    Value<String>? note,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return SavingsGoalsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      targetPaise: targetPaise ?? this.targetPaise,
+      savedPaise: savedPaise ?? this.savedPaise,
+      linkedAccountId: linkedAccountId ?? this.linkedAccountId,
+      targetDateIso: targetDateIso ?? this.targetDateIso,
+      note: note ?? this.note,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (targetPaise.present) {
+      map['target_paise'] = Variable<int>(targetPaise.value);
+    }
+    if (savedPaise.present) {
+      map['saved_paise'] = Variable<int>(savedPaise.value);
+    }
+    if (linkedAccountId.present) {
+      map['linked_account_id'] = Variable<String>(linkedAccountId.value);
+    }
+    if (targetDateIso.present) {
+      map['target_date_iso'] = Variable<String>(targetDateIso.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavingsGoalsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('targetPaise: $targetPaise, ')
+          ..write('savedPaise: $savedPaise, ')
+          ..write('linkedAccountId: $linkedAccountId, ')
+          ..write('targetDateIso: $targetDateIso, ')
+          ..write('note: $note, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -10952,6 +14700,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $DepositEntriesTable depositEntries = $DepositEntriesTable(this);
+  late final $BudgetAllocationsTable budgetAllocations =
+      $BudgetAllocationsTable(this);
+  late final $RecurringSchedulesTable recurringSchedules =
+      $RecurringSchedulesTable(this);
+  late final $RecurringOccurrencesTable recurringOccurrences =
+      $RecurringOccurrencesTable(this);
+  late final $LoansTable loans = $LoansTable(this);
+  late final $LoanRepaymentsTable loanRepayments = $LoanRepaymentsTable(this);
+  late final $SavingsGoalsTable savingsGoals = $SavingsGoalsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -10978,6 +14735,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     rentPayments,
     rentAllocations,
     depositEntries,
+    budgetAllocations,
+    recurringSchedules,
+    recurringOccurrences,
+    loans,
+    loanRepayments,
+    savingsGoals,
   ];
 }
 
@@ -16669,6 +20432,1919 @@ typedef $$DepositEntriesTableProcessedTableManager =
       DepositEntryRow,
       PrefetchHooks Function()
     >;
+typedef $$BudgetAllocationsTableCreateCompanionBuilder =
+    BudgetAllocationsCompanion Function({
+      required String id,
+      required String monthKey,
+      required String categoryId,
+      required int assignedPaise,
+      Value<bool> carryNegative,
+      Value<bool> isDeleted,
+      required String updatedAtHlc,
+      Value<int> rowid,
+    });
+typedef $$BudgetAllocationsTableUpdateCompanionBuilder =
+    BudgetAllocationsCompanion Function({
+      Value<String> id,
+      Value<String> monthKey,
+      Value<String> categoryId,
+      Value<int> assignedPaise,
+      Value<bool> carryNegative,
+      Value<bool> isDeleted,
+      Value<String> updatedAtHlc,
+      Value<int> rowid,
+    });
+
+class $$BudgetAllocationsTableFilterComposer
+    extends Composer<_$AppDatabase, $BudgetAllocationsTable> {
+  $$BudgetAllocationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get monthKey => $composableBuilder(
+    column: $table.monthKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get assignedPaise => $composableBuilder(
+    column: $table.assignedPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get carryNegative => $composableBuilder(
+    column: $table.carryNegative,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BudgetAllocationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BudgetAllocationsTable> {
+  $$BudgetAllocationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get monthKey => $composableBuilder(
+    column: $table.monthKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get assignedPaise => $composableBuilder(
+    column: $table.assignedPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get carryNegative => $composableBuilder(
+    column: $table.carryNegative,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BudgetAllocationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BudgetAllocationsTable> {
+  $$BudgetAllocationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get monthKey =>
+      $composableBuilder(column: $table.monthKey, builder: (column) => column);
+
+  GeneratedColumn<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get assignedPaise => $composableBuilder(
+    column: $table.assignedPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get carryNegative => $composableBuilder(
+    column: $table.carryNegative,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$BudgetAllocationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BudgetAllocationsTable,
+          BudgetAllocationRow,
+          $$BudgetAllocationsTableFilterComposer,
+          $$BudgetAllocationsTableOrderingComposer,
+          $$BudgetAllocationsTableAnnotationComposer,
+          $$BudgetAllocationsTableCreateCompanionBuilder,
+          $$BudgetAllocationsTableUpdateCompanionBuilder,
+          (
+            BudgetAllocationRow,
+            BaseReferences<
+              _$AppDatabase,
+              $BudgetAllocationsTable,
+              BudgetAllocationRow
+            >,
+          ),
+          BudgetAllocationRow,
+          PrefetchHooks Function()
+        > {
+  $$BudgetAllocationsTableTableManager(
+    _$AppDatabase db,
+    $BudgetAllocationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BudgetAllocationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BudgetAllocationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BudgetAllocationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> monthKey = const Value.absent(),
+                Value<String> categoryId = const Value.absent(),
+                Value<int> assignedPaise = const Value.absent(),
+                Value<bool> carryNegative = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BudgetAllocationsCompanion(
+                id: id,
+                monthKey: monthKey,
+                categoryId: categoryId,
+                assignedPaise: assignedPaise,
+                carryNegative: carryNegative,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String monthKey,
+                required String categoryId,
+                required int assignedPaise,
+                Value<bool> carryNegative = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => BudgetAllocationsCompanion.insert(
+                id: id,
+                monthKey: monthKey,
+                categoryId: categoryId,
+                assignedPaise: assignedPaise,
+                carryNegative: carryNegative,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BudgetAllocationsTable, BudgetAllocationRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $BudgetAllocationsTable,
+                    BudgetAllocationRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BudgetAllocationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BudgetAllocationsTable,
+      BudgetAllocationRow,
+      $$BudgetAllocationsTableFilterComposer,
+      $$BudgetAllocationsTableOrderingComposer,
+      $$BudgetAllocationsTableAnnotationComposer,
+      $$BudgetAllocationsTableCreateCompanionBuilder,
+      $$BudgetAllocationsTableUpdateCompanionBuilder,
+      (
+        BudgetAllocationRow,
+        BaseReferences<
+          _$AppDatabase,
+          $BudgetAllocationsTable,
+          BudgetAllocationRow
+        >,
+      ),
+      BudgetAllocationRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RecurringSchedulesTableCreateCompanionBuilder =
+    RecurringSchedulesCompanion Function({
+      required String id,
+      required String title,
+      required String type,
+      required String accountId,
+      Value<String?> toAccountId,
+      Value<String?> categoryId,
+      required int amountPaise,
+      required String frequency,
+      Value<int> intervalN,
+      Value<int> anchorDay,
+      required String startDateIso,
+      Value<String?> endDateIso,
+      Value<bool> isActive,
+      Value<bool> isDeleted,
+      required String updatedAtHlc,
+      Value<int> rowid,
+    });
+typedef $$RecurringSchedulesTableUpdateCompanionBuilder =
+    RecurringSchedulesCompanion Function({
+      Value<String> id,
+      Value<String> title,
+      Value<String> type,
+      Value<String> accountId,
+      Value<String?> toAccountId,
+      Value<String?> categoryId,
+      Value<int> amountPaise,
+      Value<String> frequency,
+      Value<int> intervalN,
+      Value<int> anchorDay,
+      Value<String> startDateIso,
+      Value<String?> endDateIso,
+      Value<bool> isActive,
+      Value<bool> isDeleted,
+      Value<String> updatedAtHlc,
+      Value<int> rowid,
+    });
+
+class $$RecurringSchedulesTableFilterComposer
+    extends Composer<_$AppDatabase, $RecurringSchedulesTable> {
+  $$RecurringSchedulesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get toAccountId => $composableBuilder(
+    column: $table.toAccountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get frequency => $composableBuilder(
+    column: $table.frequency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get intervalN => $composableBuilder(
+    column: $table.intervalN,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get anchorDay => $composableBuilder(
+    column: $table.anchorDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDateIso => $composableBuilder(
+    column: $table.startDateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endDateIso => $composableBuilder(
+    column: $table.endDateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RecurringSchedulesTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecurringSchedulesTable> {
+  $$RecurringSchedulesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get toAccountId => $composableBuilder(
+    column: $table.toAccountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get frequency => $composableBuilder(
+    column: $table.frequency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get intervalN => $composableBuilder(
+    column: $table.intervalN,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get anchorDay => $composableBuilder(
+    column: $table.anchorDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDateIso => $composableBuilder(
+    column: $table.startDateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endDateIso => $composableBuilder(
+    column: $table.endDateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RecurringSchedulesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecurringSchedulesTable> {
+  $$RecurringSchedulesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get accountId =>
+      $composableBuilder(column: $table.accountId, builder: (column) => column);
+
+  GeneratedColumn<String> get toAccountId => $composableBuilder(
+    column: $table.toAccountId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get frequency =>
+      $composableBuilder(column: $table.frequency, builder: (column) => column);
+
+  GeneratedColumn<int> get intervalN =>
+      $composableBuilder(column: $table.intervalN, builder: (column) => column);
+
+  GeneratedColumn<int> get anchorDay =>
+      $composableBuilder(column: $table.anchorDay, builder: (column) => column);
+
+  GeneratedColumn<String> get startDateIso => $composableBuilder(
+    column: $table.startDateIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get endDateIso => $composableBuilder(
+    column: $table.endDateIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$RecurringSchedulesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecurringSchedulesTable,
+          RecurringScheduleRow,
+          $$RecurringSchedulesTableFilterComposer,
+          $$RecurringSchedulesTableOrderingComposer,
+          $$RecurringSchedulesTableAnnotationComposer,
+          $$RecurringSchedulesTableCreateCompanionBuilder,
+          $$RecurringSchedulesTableUpdateCompanionBuilder,
+          (
+            RecurringScheduleRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RecurringSchedulesTable,
+              RecurringScheduleRow
+            >,
+          ),
+          RecurringScheduleRow,
+          PrefetchHooks Function()
+        > {
+  $$RecurringSchedulesTableTableManager(
+    _$AppDatabase db,
+    $RecurringSchedulesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecurringSchedulesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RecurringSchedulesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RecurringSchedulesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String> accountId = const Value.absent(),
+                Value<String?> toAccountId = const Value.absent(),
+                Value<String?> categoryId = const Value.absent(),
+                Value<int> amountPaise = const Value.absent(),
+                Value<String> frequency = const Value.absent(),
+                Value<int> intervalN = const Value.absent(),
+                Value<int> anchorDay = const Value.absent(),
+                Value<String> startDateIso = const Value.absent(),
+                Value<String?> endDateIso = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecurringSchedulesCompanion(
+                id: id,
+                title: title,
+                type: type,
+                accountId: accountId,
+                toAccountId: toAccountId,
+                categoryId: categoryId,
+                amountPaise: amountPaise,
+                frequency: frequency,
+                intervalN: intervalN,
+                anchorDay: anchorDay,
+                startDateIso: startDateIso,
+                endDateIso: endDateIso,
+                isActive: isActive,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String title,
+                required String type,
+                required String accountId,
+                Value<String?> toAccountId = const Value.absent(),
+                Value<String?> categoryId = const Value.absent(),
+                required int amountPaise,
+                required String frequency,
+                Value<int> intervalN = const Value.absent(),
+                Value<int> anchorDay = const Value.absent(),
+                required String startDateIso,
+                Value<String?> endDateIso = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => RecurringSchedulesCompanion.insert(
+                id: id,
+                title: title,
+                type: type,
+                accountId: accountId,
+                toAccountId: toAccountId,
+                categoryId: categoryId,
+                amountPaise: amountPaise,
+                frequency: frequency,
+                intervalN: intervalN,
+                anchorDay: anchorDay,
+                startDateIso: startDateIso,
+                endDateIso: endDateIso,
+                isActive: isActive,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RecurringSchedulesTable, RecurringScheduleRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RecurringSchedulesTable,
+                    RecurringScheduleRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RecurringSchedulesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecurringSchedulesTable,
+      RecurringScheduleRow,
+      $$RecurringSchedulesTableFilterComposer,
+      $$RecurringSchedulesTableOrderingComposer,
+      $$RecurringSchedulesTableAnnotationComposer,
+      $$RecurringSchedulesTableCreateCompanionBuilder,
+      $$RecurringSchedulesTableUpdateCompanionBuilder,
+      (
+        RecurringScheduleRow,
+        BaseReferences<
+          _$AppDatabase,
+          $RecurringSchedulesTable,
+          RecurringScheduleRow
+        >,
+      ),
+      RecurringScheduleRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RecurringOccurrencesTableCreateCompanionBuilder =
+    RecurringOccurrencesCompanion Function({
+      required String id,
+      required String scheduleId,
+      required String dueDateIso,
+      Value<String> status,
+      Value<String?> transactionId,
+      Value<bool> isDeleted,
+      required String updatedAtHlc,
+      Value<int> rowid,
+    });
+typedef $$RecurringOccurrencesTableUpdateCompanionBuilder =
+    RecurringOccurrencesCompanion Function({
+      Value<String> id,
+      Value<String> scheduleId,
+      Value<String> dueDateIso,
+      Value<String> status,
+      Value<String?> transactionId,
+      Value<bool> isDeleted,
+      Value<String> updatedAtHlc,
+      Value<int> rowid,
+    });
+
+class $$RecurringOccurrencesTableFilterComposer
+    extends Composer<_$AppDatabase, $RecurringOccurrencesTable> {
+  $$RecurringOccurrencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleId => $composableBuilder(
+    column: $table.scheduleId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dueDateIso => $composableBuilder(
+    column: $table.dueDateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RecurringOccurrencesTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecurringOccurrencesTable> {
+  $$RecurringOccurrencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleId => $composableBuilder(
+    column: $table.scheduleId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dueDateIso => $composableBuilder(
+    column: $table.dueDateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RecurringOccurrencesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecurringOccurrencesTable> {
+  $$RecurringOccurrencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get scheduleId => $composableBuilder(
+    column: $table.scheduleId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dueDateIso => $composableBuilder(
+    column: $table.dueDateIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$RecurringOccurrencesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecurringOccurrencesTable,
+          RecurringOccurrenceRow,
+          $$RecurringOccurrencesTableFilterComposer,
+          $$RecurringOccurrencesTableOrderingComposer,
+          $$RecurringOccurrencesTableAnnotationComposer,
+          $$RecurringOccurrencesTableCreateCompanionBuilder,
+          $$RecurringOccurrencesTableUpdateCompanionBuilder,
+          (
+            RecurringOccurrenceRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RecurringOccurrencesTable,
+              RecurringOccurrenceRow
+            >,
+          ),
+          RecurringOccurrenceRow,
+          PrefetchHooks Function()
+        > {
+  $$RecurringOccurrencesTableTableManager(
+    _$AppDatabase db,
+    $RecurringOccurrencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecurringOccurrencesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RecurringOccurrencesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$RecurringOccurrencesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> scheduleId = const Value.absent(),
+                Value<String> dueDateIso = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> transactionId = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecurringOccurrencesCompanion(
+                id: id,
+                scheduleId: scheduleId,
+                dueDateIso: dueDateIso,
+                status: status,
+                transactionId: transactionId,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String scheduleId,
+                required String dueDateIso,
+                Value<String> status = const Value.absent(),
+                Value<String?> transactionId = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => RecurringOccurrencesCompanion.insert(
+                id: id,
+                scheduleId: scheduleId,
+                dueDateIso: dueDateIso,
+                status: status,
+                transactionId: transactionId,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $RecurringOccurrencesTable,
+                    RecurringOccurrenceRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RecurringOccurrencesTable,
+                    RecurringOccurrenceRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RecurringOccurrencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecurringOccurrencesTable,
+      RecurringOccurrenceRow,
+      $$RecurringOccurrencesTableFilterComposer,
+      $$RecurringOccurrencesTableOrderingComposer,
+      $$RecurringOccurrencesTableAnnotationComposer,
+      $$RecurringOccurrencesTableCreateCompanionBuilder,
+      $$RecurringOccurrencesTableUpdateCompanionBuilder,
+      (
+        RecurringOccurrenceRow,
+        BaseReferences<
+          _$AppDatabase,
+          $RecurringOccurrencesTable,
+          RecurringOccurrenceRow
+        >,
+      ),
+      RecurringOccurrenceRow,
+      PrefetchHooks Function()
+    >;
+typedef $$LoansTableCreateCompanionBuilder = LoansCompanion Function({
+  required String id,
+  required String direction,
+  required String counterparty,
+  required int principalPaise,
+  Value<int> interestRateBps,
+  Value<String?> linkedAccountId,
+  required String startDateIso,
+  Value<String?> dueDateIso,
+  Value<String> notes,
+  Value<bool> isDeleted,
+  required String updatedAtHlc,
+  Value<int> rowid,
+});
+typedef $$LoansTableUpdateCompanionBuilder = LoansCompanion Function({
+  Value<String> id,
+  Value<String> direction,
+  Value<String> counterparty,
+  Value<int> principalPaise,
+  Value<int> interestRateBps,
+  Value<String?> linkedAccountId,
+  Value<String> startDateIso,
+  Value<String?> dueDateIso,
+  Value<String> notes,
+  Value<bool> isDeleted,
+  Value<String> updatedAtHlc,
+  Value<int> rowid,
+});
+
+class $$LoansTableFilterComposer extends Composer<_$AppDatabase, $LoansTable> {
+  $$LoansTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get direction => $composableBuilder(
+    column: $table.direction,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get counterparty => $composableBuilder(
+    column: $table.counterparty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get principalPaise => $composableBuilder(
+    column: $table.principalPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get interestRateBps => $composableBuilder(
+    column: $table.interestRateBps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get linkedAccountId => $composableBuilder(
+    column: $table.linkedAccountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDateIso => $composableBuilder(
+    column: $table.startDateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dueDateIso => $composableBuilder(
+    column: $table.dueDateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LoansTableOrderingComposer
+    extends Composer<_$AppDatabase, $LoansTable> {
+  $$LoansTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get direction => $composableBuilder(
+    column: $table.direction,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get counterparty => $composableBuilder(
+    column: $table.counterparty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get principalPaise => $composableBuilder(
+    column: $table.principalPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get interestRateBps => $composableBuilder(
+    column: $table.interestRateBps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get linkedAccountId => $composableBuilder(
+    column: $table.linkedAccountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDateIso => $composableBuilder(
+    column: $table.startDateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dueDateIso => $composableBuilder(
+    column: $table.dueDateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LoansTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LoansTable> {
+  $$LoansTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get direction =>
+      $composableBuilder(column: $table.direction, builder: (column) => column);
+
+  GeneratedColumn<String> get counterparty => $composableBuilder(
+    column: $table.counterparty,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get principalPaise => $composableBuilder(
+    column: $table.principalPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get interestRateBps => $composableBuilder(
+    column: $table.interestRateBps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get linkedAccountId => $composableBuilder(
+    column: $table.linkedAccountId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get startDateIso => $composableBuilder(
+    column: $table.startDateIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dueDateIso => $composableBuilder(
+    column: $table.dueDateIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$LoansTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LoansTable,
+          LoanRow,
+          $$LoansTableFilterComposer,
+          $$LoansTableOrderingComposer,
+          $$LoansTableAnnotationComposer,
+          $$LoansTableCreateCompanionBuilder,
+          $$LoansTableUpdateCompanionBuilder,
+          (LoanRow, BaseReferences<_$AppDatabase, $LoansTable, LoanRow>),
+          LoanRow,
+          PrefetchHooks Function()
+        > {
+  $$LoansTableTableManager(_$AppDatabase db, $LoansTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LoansTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LoansTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LoansTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> direction = const Value.absent(),
+                Value<String> counterparty = const Value.absent(),
+                Value<int> principalPaise = const Value.absent(),
+                Value<int> interestRateBps = const Value.absent(),
+                Value<String?> linkedAccountId = const Value.absent(),
+                Value<String> startDateIso = const Value.absent(),
+                Value<String?> dueDateIso = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LoansCompanion(
+                id: id,
+                direction: direction,
+                counterparty: counterparty,
+                principalPaise: principalPaise,
+                interestRateBps: interestRateBps,
+                linkedAccountId: linkedAccountId,
+                startDateIso: startDateIso,
+                dueDateIso: dueDateIso,
+                notes: notes,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String direction,
+                required String counterparty,
+                required int principalPaise,
+                Value<int> interestRateBps = const Value.absent(),
+                Value<String?> linkedAccountId = const Value.absent(),
+                required String startDateIso,
+                Value<String?> dueDateIso = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => LoansCompanion.insert(
+                id: id,
+                direction: direction,
+                counterparty: counterparty,
+                principalPaise: principalPaise,
+                interestRateBps: interestRateBps,
+                linkedAccountId: linkedAccountId,
+                startDateIso: startDateIso,
+                dueDateIso: dueDateIso,
+                notes: notes,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LoansTable, LoanRow>(table),
+                  BaseReferences<_$AppDatabase, $LoansTable, LoanRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LoansTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LoansTable,
+      LoanRow,
+      $$LoansTableFilterComposer,
+      $$LoansTableOrderingComposer,
+      $$LoansTableAnnotationComposer,
+      $$LoansTableCreateCompanionBuilder,
+      $$LoansTableUpdateCompanionBuilder,
+      (LoanRow, BaseReferences<_$AppDatabase, $LoansTable, LoanRow>),
+      LoanRow,
+      PrefetchHooks Function()
+    >;
+typedef $$LoanRepaymentsTableCreateCompanionBuilder =
+    LoanRepaymentsCompanion Function({
+      required String id,
+      required String loanId,
+      required String dateIso,
+      required int principalPaise,
+      Value<int> interestPaise,
+      required String accountId,
+      Value<String?> principalTxnId,
+      Value<String?> interestTxnId,
+      Value<bool> isDeleted,
+      required String updatedAtHlc,
+      Value<int> rowid,
+    });
+typedef $$LoanRepaymentsTableUpdateCompanionBuilder =
+    LoanRepaymentsCompanion Function({
+      Value<String> id,
+      Value<String> loanId,
+      Value<String> dateIso,
+      Value<int> principalPaise,
+      Value<int> interestPaise,
+      Value<String> accountId,
+      Value<String?> principalTxnId,
+      Value<String?> interestTxnId,
+      Value<bool> isDeleted,
+      Value<String> updatedAtHlc,
+      Value<int> rowid,
+    });
+
+class $$LoanRepaymentsTableFilterComposer
+    extends Composer<_$AppDatabase, $LoanRepaymentsTable> {
+  $$LoanRepaymentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get loanId => $composableBuilder(
+    column: $table.loanId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dateIso => $composableBuilder(
+    column: $table.dateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get principalPaise => $composableBuilder(
+    column: $table.principalPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get interestPaise => $composableBuilder(
+    column: $table.interestPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get principalTxnId => $composableBuilder(
+    column: $table.principalTxnId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get interestTxnId => $composableBuilder(
+    column: $table.interestTxnId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LoanRepaymentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LoanRepaymentsTable> {
+  $$LoanRepaymentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get loanId => $composableBuilder(
+    column: $table.loanId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dateIso => $composableBuilder(
+    column: $table.dateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get principalPaise => $composableBuilder(
+    column: $table.principalPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get interestPaise => $composableBuilder(
+    column: $table.interestPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get principalTxnId => $composableBuilder(
+    column: $table.principalTxnId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get interestTxnId => $composableBuilder(
+    column: $table.interestTxnId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LoanRepaymentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LoanRepaymentsTable> {
+  $$LoanRepaymentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get loanId =>
+      $composableBuilder(column: $table.loanId, builder: (column) => column);
+
+  GeneratedColumn<String> get dateIso =>
+      $composableBuilder(column: $table.dateIso, builder: (column) => column);
+
+  GeneratedColumn<int> get principalPaise => $composableBuilder(
+    column: $table.principalPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get interestPaise => $composableBuilder(
+    column: $table.interestPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get accountId =>
+      $composableBuilder(column: $table.accountId, builder: (column) => column);
+
+  GeneratedColumn<String> get principalTxnId => $composableBuilder(
+    column: $table.principalTxnId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get interestTxnId => $composableBuilder(
+    column: $table.interestTxnId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$LoanRepaymentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LoanRepaymentsTable,
+          LoanRepaymentRow,
+          $$LoanRepaymentsTableFilterComposer,
+          $$LoanRepaymentsTableOrderingComposer,
+          $$LoanRepaymentsTableAnnotationComposer,
+          $$LoanRepaymentsTableCreateCompanionBuilder,
+          $$LoanRepaymentsTableUpdateCompanionBuilder,
+          (
+            LoanRepaymentRow,
+            BaseReferences<
+              _$AppDatabase,
+              $LoanRepaymentsTable,
+              LoanRepaymentRow
+            >,
+          ),
+          LoanRepaymentRow,
+          PrefetchHooks Function()
+        > {
+  $$LoanRepaymentsTableTableManager(
+    _$AppDatabase db,
+    $LoanRepaymentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LoanRepaymentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LoanRepaymentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LoanRepaymentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> loanId = const Value.absent(),
+                Value<String> dateIso = const Value.absent(),
+                Value<int> principalPaise = const Value.absent(),
+                Value<int> interestPaise = const Value.absent(),
+                Value<String> accountId = const Value.absent(),
+                Value<String?> principalTxnId = const Value.absent(),
+                Value<String?> interestTxnId = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LoanRepaymentsCompanion(
+                id: id,
+                loanId: loanId,
+                dateIso: dateIso,
+                principalPaise: principalPaise,
+                interestPaise: interestPaise,
+                accountId: accountId,
+                principalTxnId: principalTxnId,
+                interestTxnId: interestTxnId,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String loanId,
+                required String dateIso,
+                required int principalPaise,
+                Value<int> interestPaise = const Value.absent(),
+                required String accountId,
+                Value<String?> principalTxnId = const Value.absent(),
+                Value<String?> interestTxnId = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => LoanRepaymentsCompanion.insert(
+                id: id,
+                loanId: loanId,
+                dateIso: dateIso,
+                principalPaise: principalPaise,
+                interestPaise: interestPaise,
+                accountId: accountId,
+                principalTxnId: principalTxnId,
+                interestTxnId: interestTxnId,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LoanRepaymentsTable, LoanRepaymentRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LoanRepaymentsTable,
+                    LoanRepaymentRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LoanRepaymentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LoanRepaymentsTable,
+      LoanRepaymentRow,
+      $$LoanRepaymentsTableFilterComposer,
+      $$LoanRepaymentsTableOrderingComposer,
+      $$LoanRepaymentsTableAnnotationComposer,
+      $$LoanRepaymentsTableCreateCompanionBuilder,
+      $$LoanRepaymentsTableUpdateCompanionBuilder,
+      (
+        LoanRepaymentRow,
+        BaseReferences<_$AppDatabase, $LoanRepaymentsTable, LoanRepaymentRow>,
+      ),
+      LoanRepaymentRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SavingsGoalsTableCreateCompanionBuilder =
+    SavingsGoalsCompanion Function({
+      required String id,
+      required String name,
+      required int targetPaise,
+      Value<int> savedPaise,
+      Value<String?> linkedAccountId,
+      Value<String?> targetDateIso,
+      Value<String> note,
+      Value<bool> isDeleted,
+      required String updatedAtHlc,
+      Value<int> rowid,
+    });
+typedef $$SavingsGoalsTableUpdateCompanionBuilder =
+    SavingsGoalsCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<int> targetPaise,
+      Value<int> savedPaise,
+      Value<String?> linkedAccountId,
+      Value<String?> targetDateIso,
+      Value<String> note,
+      Value<bool> isDeleted,
+      Value<String> updatedAtHlc,
+      Value<int> rowid,
+    });
+
+class $$SavingsGoalsTableFilterComposer
+    extends Composer<_$AppDatabase, $SavingsGoalsTable> {
+  $$SavingsGoalsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetPaise => $composableBuilder(
+    column: $table.targetPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get savedPaise => $composableBuilder(
+    column: $table.savedPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get linkedAccountId => $composableBuilder(
+    column: $table.linkedAccountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetDateIso => $composableBuilder(
+    column: $table.targetDateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SavingsGoalsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SavingsGoalsTable> {
+  $$SavingsGoalsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetPaise => $composableBuilder(
+    column: $table.targetPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get savedPaise => $composableBuilder(
+    column: $table.savedPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get linkedAccountId => $composableBuilder(
+    column: $table.linkedAccountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetDateIso => $composableBuilder(
+    column: $table.targetDateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SavingsGoalsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SavingsGoalsTable> {
+  $$SavingsGoalsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get targetPaise => $composableBuilder(
+    column: $table.targetPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get savedPaise => $composableBuilder(
+    column: $table.savedPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get linkedAccountId => $composableBuilder(
+    column: $table.linkedAccountId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetDateIso => $composableBuilder(
+    column: $table.targetDateIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$SavingsGoalsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SavingsGoalsTable,
+          SavingsGoalRow,
+          $$SavingsGoalsTableFilterComposer,
+          $$SavingsGoalsTableOrderingComposer,
+          $$SavingsGoalsTableAnnotationComposer,
+          $$SavingsGoalsTableCreateCompanionBuilder,
+          $$SavingsGoalsTableUpdateCompanionBuilder,
+          (
+            SavingsGoalRow,
+            BaseReferences<_$AppDatabase, $SavingsGoalsTable, SavingsGoalRow>,
+          ),
+          SavingsGoalRow,
+          PrefetchHooks Function()
+        > {
+  $$SavingsGoalsTableTableManager(_$AppDatabase db, $SavingsGoalsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SavingsGoalsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SavingsGoalsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SavingsGoalsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> targetPaise = const Value.absent(),
+                Value<int> savedPaise = const Value.absent(),
+                Value<String?> linkedAccountId = const Value.absent(),
+                Value<String?> targetDateIso = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SavingsGoalsCompanion(
+                id: id,
+                name: name,
+                targetPaise: targetPaise,
+                savedPaise: savedPaise,
+                linkedAccountId: linkedAccountId,
+                targetDateIso: targetDateIso,
+                note: note,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required int targetPaise,
+                Value<int> savedPaise = const Value.absent(),
+                Value<String?> linkedAccountId = const Value.absent(),
+                Value<String?> targetDateIso = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => SavingsGoalsCompanion.insert(
+                id: id,
+                name: name,
+                targetPaise: targetPaise,
+                savedPaise: savedPaise,
+                linkedAccountId: linkedAccountId,
+                targetDateIso: targetDateIso,
+                note: note,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SavingsGoalsTable, SavingsGoalRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SavingsGoalsTable,
+                    SavingsGoalRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SavingsGoalsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SavingsGoalsTable,
+      SavingsGoalRow,
+      $$SavingsGoalsTableFilterComposer,
+      $$SavingsGoalsTableOrderingComposer,
+      $$SavingsGoalsTableAnnotationComposer,
+      $$SavingsGoalsTableCreateCompanionBuilder,
+      $$SavingsGoalsTableUpdateCompanionBuilder,
+      (
+        SavingsGoalRow,
+        BaseReferences<_$AppDatabase, $SavingsGoalsTable, SavingsGoalRow>,
+      ),
+      SavingsGoalRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -16715,4 +22391,16 @@ class $AppDatabaseManager {
       $$RentAllocationsTableTableManager(_db, _db.rentAllocations);
   $$DepositEntriesTableTableManager get depositEntries =>
       $$DepositEntriesTableTableManager(_db, _db.depositEntries);
+  $$BudgetAllocationsTableTableManager get budgetAllocations =>
+      $$BudgetAllocationsTableTableManager(_db, _db.budgetAllocations);
+  $$RecurringSchedulesTableTableManager get recurringSchedules =>
+      $$RecurringSchedulesTableTableManager(_db, _db.recurringSchedules);
+  $$RecurringOccurrencesTableTableManager get recurringOccurrences =>
+      $$RecurringOccurrencesTableTableManager(_db, _db.recurringOccurrences);
+  $$LoansTableTableManager get loans =>
+      $$LoansTableTableManager(_db, _db.loans);
+  $$LoanRepaymentsTableTableManager get loanRepayments =>
+      $$LoanRepaymentsTableTableManager(_db, _db.loanRepayments);
+  $$SavingsGoalsTableTableManager get savingsGoals =>
+      $$SavingsGoalsTableTableManager(_db, _db.savingsGoals);
 }

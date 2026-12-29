@@ -9,6 +9,7 @@ import '../core/sync/mdns_discovery.dart';
 import '../core/sync/sync_engine.dart';
 import '../core/sync/sync_models.dart';
 import '../core/sync/sync_transport.dart';
+import '../modules/finance/data/finance_phase4_repository.dart';
 import '../modules/finance/data/finance_repository.dart';
 import '../modules/finance/data/rental_finance_gateway_impl.dart';
 import '../modules/finance/domain/balance_engine.dart';
@@ -56,6 +57,14 @@ final financeRepositoryProvider = Provider<FinanceRepository>((ref) {
     db: ref.watch(appDatabaseProvider),
     clock: ref.watch(hlcClockProvider),
     syncEngine: ref.watch(syncEngineProvider),
+  );
+});
+
+final financePhase4RepositoryProvider = Provider<FinancePhase4Repository>((ref) {
+  return FinancePhase4Repository(
+    db: ref.watch(appDatabaseProvider),
+    clock: ref.watch(hlcClockProvider),
+    financeRepo: ref.watch(financeRepositoryProvider),
   );
 });
 

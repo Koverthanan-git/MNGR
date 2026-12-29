@@ -9,7 +9,7 @@
 | **1** | Core, Database, Accounts, Transactions, Presets, Backup, Importer & Security | **Completed & Verified** | `Update 102` (`db4fc45`), `Update 103` (`9283fa9`), `Update 104` (`a1d0e18`) | `v1` | 21 / 21 passing | [PHASE_1_CORE_FINANCE.md](phases/PHASE_1_CORE_FINANCE.md) |
 | **2** | Local-Network Sync (P2P Encrypted, mDNS, QR Pairing, HLC Merge) | **Completed & Verified** | `Update 105` | `v2` | 25 / 25 passing (total) | [PHASE_2_LOCAL_SYNC.md](phases/PHASE_2_LOCAL_SYNC.md) |
 | **3** | Rental Module (Properties, Leases, FIFO Rent, Deposits, PDF, WhatsApp) | **Completed & Verified** | `Update 106` | `v3` | 27 / 27 passing (total) | [PHASE_3_RENTAL.md](phases/PHASE_3_RENTAL.md) |
-| **4** | Envelope Budgets, Recurring Schedules, Loans & Savings Goals | **Planned** | Pending Phase 3 | `v4` (planned) | Pending | [PHASE_4_BUDGETS_SCHEDULES_LOANS_GOALS.md](phases/PHASE_4_BUDGETS_SCHEDULES_LOANS_GOALS.md) |
+| **4** | Envelope Budgets, Recurring Schedules, Loans & Savings Goals | **Completed & Verified** | `Update 107` | `v4` | 30 / 30 passing (total) | [PHASE_4_BUDGETS_SCHEDULES_LOANS_GOALS.md](phases/PHASE_4_BUDGETS_SCHEDULES_LOANS_GOALS.md) |
 | **5** | Reports, Roles UI, CSV Export, Localization & Release Installers | **Planned** | Pending Phase 4 | `v4` / `v5` | Pending | [PHASE_5_REPORTS_ROLES_CSV_INSTALLERS.md](phases/PHASE_5_REPORTS_ROLES_CSV_INSTALLERS.md) |
 
 ## 2. SDLC Stage Gates (Applied to Every Phase)
@@ -32,7 +32,8 @@
 | `Update 103` | `9283fa9` | CSV/Excel `.xlsx`/PDF statement importer, security hardening (PIN backoff, auto-lock, Android `FLAG_SECURE`, backup verify), Keychain popup fix & reset recovery |
 | `Update 104` | `a1d0e18` | GitHub Actions workflow (`.github/workflows/build.yml`) for Android APK & Windows builds, Gradle heap capped to `-Xmx2G` for 8 GB Mac |
 | `Update 105` | `260b3e9` | Phase 2 local-network P2P encrypted sync, mDNS discovery, QR pairing, Needs Review conflicts, and complete SDLC documentation sheets |
-| `Update 106` | *(current)* | Phase 3 Rental module (properties/units/tenants/leases, deterministic monthly charges, FIFO rent + advance allocation, deposit liability, 1-to-1 Finance gateway, PDF receipts, WhatsApp reminders) |
+| `Update 106` | `5fc8a08` | Phase 3 Rental module (properties/units/tenants/leases, deterministic monthly charges, FIFO rent + advance allocation, deposit liability, 1-to-1 Finance gateway, PDF receipts, WhatsApp reminders) |
+| `Update 107` | *(current)* | Phase 4 Envelope Budgets (unassigned conservation, overspending reset vs carry-negative), Recurring Schedules (month-end clamping, deterministic keys), Loans (lent/borrowed principal vs interest), and Savings Goals |
 
 ## 4. Confirmed Cross-Cutting Money & Role Rules
 
