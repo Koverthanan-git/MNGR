@@ -10,9 +10,12 @@ import '../core/sync/sync_engine.dart';
 import '../core/sync/sync_models.dart';
 import '../core/sync/sync_transport.dart';
 import '../modules/finance/data/finance_repository.dart';
+import '../modules/finance/data/rental_finance_gateway_impl.dart';
 import '../modules/finance/domain/balance_engine.dart';
 import '../modules/finance/domain/models.dart';
 import '../modules/finance/domain/statement_parser.dart';
+import '../modules/rental/contracts/rental_finance_gateway.dart';
+import '../modules/rental/data/rental_repository.dart';
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   throw UnimplementedError('appDatabaseProvider must be overridden at startup');
@@ -56,6 +59,36 @@ final financeRepositoryProvider = Provider<FinanceRepository>((ref) {
   );
 });
 
+final rentalFinanceGatewayProvider = Provider<RentalFinanceGateway>((ref) {
+  return RentalFinanceGatewayImpl(ref.watch(financeRepositoryProvider));
+});
+
+final rentalRepositoryProvider = Provider<RentalRepository>((ref) {
+  final financeRepo = ref.watch(financeRepositoryProvider);
+  final rentalRepo = RentalRepository(
+    db: ref.watch(appDatabaseProvider),
+    clock: ref.watch(hlcClockProvider),
+    financeGateway: ref.watch(rentalFinanceGatewayProvider),
+  );
+  financeRepo.setLinkedTxnChangedCallback((txn) async {
+    final now = DateTime.now();
+    final todayIso =
+        '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    await rentalRepo.syncFromLinkedFinanceTransaction(
+      financeTxnId: txn.id,
+      amountPaise: txn.amountPaise,
+      dateIso: txn.dateIso,
+      accountId: txn.accountId,
+      paymentMethod: txn.paymentMethod.storageValue,
+      note: txn.note,
+      isVoid: txn.status == TransactionStatus.voided,
+      isDeleted: txn.isDeleted,
+      todayIso: todayIso,
+    );
+  });
+  return rentalRepo;
+});
+
 final backupServiceProvider = Provider<BackupService>((ref) {
   return BackupService(db: ref.watch(appDatabaseProvider));
 });
@@ -91,6 +124,7 @@ class HomeBookSnapshot {
     required this.lastSyncIso,
     required this.pairedDevices,
     required this.syncConflicts,
+    required this.rentalEnabled,
   });
 
   final FamilyMember activeMember;
@@ -110,6 +144,7 @@ class HomeBookSnapshot {
   final String? lastSyncIso;
   final List<PairedDeviceRecord> pairedDevices;
   final List<SyncConflictRecord> syncConflicts;
+  final bool rentalEnabled;
 
   AccountRecord? accountById(String id) {
     for (final a in accounts) {
@@ -153,6 +188,7 @@ class HomeBookController extends AsyncNotifier<HomeBookSnapshot> {
     final lastSyncIso = await syncEngine.getLatestSyncIso();
     final pairedDevices = await syncEngine.listPairedDevices();
     final syncConflicts = await syncEngine.listConflicts();
+    final rentalEnabled = (await repo.getSetting('rental_enabled')) == 'true';
 
     return HomeBookSnapshot(
       activeMember: activeMember,
@@ -172,6 +208,7 @@ class HomeBookController extends AsyncNotifier<HomeBookSnapshot> {
       lastSyncIso: lastSyncIso,
       pairedDevices: pairedDevices,
       syncConflicts: syncConflicts,
+      rentalEnabled: rentalEnabled,
     );
   }
 

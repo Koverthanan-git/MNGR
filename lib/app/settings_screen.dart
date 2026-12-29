@@ -255,9 +255,16 @@ class SettingsScreen extends ConsumerWidget {
             Card(
               child: SwitchListTile(
                 dense: true,
-                title: Text(l10n.rentalModuleToggle),
-                value: false,
-                onChanged: null,
+                title: const Text('Enable Rental Module'),
+                value: snap.rentalEnabled,
+                onChanged: isOwner
+                    ? (v) async {
+                        await ref
+                            .read(financeRepositoryProvider)
+                            .setSetting('rental_enabled', v ? 'true' : 'false');
+                        await ref.read(homeBookControllerProvider.notifier).refresh();
+                      }
+                    : null,
               ),
             ),
           ],

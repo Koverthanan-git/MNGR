@@ -13,21 +13,30 @@ import '../domain/models.dart';
 import '../domain/statement_parser.dart';
 import '../domain/transaction_validator.dart';
 
+typedef LinkedTxnChangedCallback = Future<void> Function(TransactionRecord txn);
+
 class FinanceRepository {
   FinanceRepository({
     required AppDatabase db,
     required HlcClock clock,
     SyncEngine? syncEngine,
+    LinkedTxnChangedCallback? onLinkedTxnChanged,
     Uuid? uuid,
   }) : _db = db,
        _clock = clock,
        _syncEngine = syncEngine ?? SyncEngine(db: db, clock: clock),
+       _onLinkedTxnChanged = onLinkedTxnChanged,
        _uuid = uuid ?? const Uuid();
 
   final AppDatabase _db;
   final HlcClock _clock;
   final SyncEngine _syncEngine;
+  LinkedTxnChangedCallback? _onLinkedTxnChanged;
   final Uuid _uuid;
+
+  void setLinkedTxnChangedCallback(LinkedTxnChangedCallback? cb) {
+    _onLinkedTxnChanged = cb;
+  }
 
   SyncEngine get syncEngine => _syncEngine;
 
@@ -480,6 +489,10 @@ class FinanceRepository {
       }
     });
 
+    if (candidate.linkedModule == 'rental' && _onLinkedTxnChanged != null) {
+      await _onLinkedTxnChanged!(candidate);
+    }
+
     return candidate;
   }
 
@@ -643,6 +656,12 @@ class FinanceRepository {
         'updatedAtHlc': hlc,
       },
     );
+    if (existing.linkedModule == 'rental' && _onLinkedTxnChanged != null) {
+      final updated = (await getTransactions(includeDeleted: true))
+          .where((t) => t.id == transactionId)
+          .firstOrNull;
+      if (updated != null) await _onLinkedTxnChanged!(updated);
+    }
   }
 
   /// Compares cleared+reconciled balance against [statementBalancePaise].

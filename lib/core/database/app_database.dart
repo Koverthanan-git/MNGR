@@ -9,6 +9,7 @@ import '../sync/hlc.dart';
 import '../sync/sync_tables.dart';
 import '../../modules/finance/data/finance_tables.dart';
 import '../../modules/finance/domain/seeds.dart';
+import '../../modules/rental/data/rental_tables.dart';
 import 'core_tables.dart';
 
 part 'app_database.g.dart';
@@ -36,6 +37,14 @@ class CipherUnavailableException implements Exception {
     SyncFieldClocks,
     SyncWatermarks,
     SyncConflicts,
+    Properties,
+    Units,
+    Tenants,
+    Leases,
+    RentCharges,
+    RentPayments,
+    RentAllocations,
+    DepositEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -75,7 +84,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -91,6 +100,16 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(syncFieldClocks);
             await m.createTable(syncWatermarks);
             await m.createTable(syncConflicts);
+          }
+          if (from < 3) {
+            await m.createTable(properties);
+            await m.createTable(units);
+            await m.createTable(tenants);
+            await m.createTable(leases);
+            await m.createTable(rentCharges);
+            await m.createTable(rentPayments);
+            await m.createTable(rentAllocations);
+            await m.createTable(depositEntries);
           }
         },
       );

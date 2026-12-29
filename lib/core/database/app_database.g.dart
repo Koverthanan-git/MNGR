@@ -6619,6 +6619,4308 @@ class SyncConflictsCompanion extends UpdateCompanion<SyncConflictRow> {
   }
 }
 
+class $PropertiesTable extends Properties
+    with TableInfo<$PropertiesTable, PropertyRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PropertiesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _addressMeta = const VerificationMeta(
+    'address',
+  );
+  @override
+  late final GeneratedColumn<String> address = GeneratedColumn<String>(
+    'address',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    address,
+    notes,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'properties';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PropertyRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('address')) {
+      context.handle(
+        _addressMeta,
+        address.isAcceptableOrUnknown(data['address']!, _addressMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PropertyRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PropertyRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      address: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}address'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $PropertiesTable createAlias(String alias) {
+    return $PropertiesTable(attachedDatabase, alias);
+  }
+}
+
+class PropertyRow extends DataClass implements Insertable<PropertyRow> {
+  final String id;
+  final String name;
+  final String address;
+  final String notes;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const PropertyRow({
+    required this.id,
+    required this.name,
+    required this.address,
+    required this.notes,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['address'] = Variable<String>(address);
+    map['notes'] = Variable<String>(notes);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  PropertiesCompanion toCompanion(bool nullToAbsent) {
+    return PropertiesCompanion(
+      id: Value(id),
+      name: Value(name),
+      address: Value(address),
+      notes: Value(notes),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory PropertyRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PropertyRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      address: serializer.fromJson<String>(json['address']),
+      notes: serializer.fromJson<String>(json['notes']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'address': serializer.toJson<String>(address),
+      'notes': serializer.toJson<String>(notes),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  PropertyRow copyWith({
+    String? id,
+    String? name,
+    String? address,
+    String? notes,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => PropertyRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    address: address ?? this.address,
+    notes: notes ?? this.notes,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  PropertyRow copyWithCompanion(PropertiesCompanion data) {
+    return PropertyRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      address: data.address.present ? data.address.value : this.address,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PropertyRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('address: $address, ')
+          ..write('notes: $notes, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, name, address, notes, isDeleted, updatedAtHlc);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PropertyRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.address == this.address &&
+          other.notes == this.notes &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> address;
+  final Value<String> notes;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const PropertiesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.address = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PropertiesCompanion.insert({
+    required String id,
+    required String name,
+    this.address = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<PropertyRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? address,
+    Expression<String>? notes,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (address != null) 'address': address,
+      if (notes != null) 'notes': notes,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PropertiesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? address,
+    Value<String>? notes,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return PropertiesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      address: address ?? this.address,
+      notes: notes ?? this.notes,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (address.present) {
+      map['address'] = Variable<String>(address.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PropertiesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('address: $address, ')
+          ..write('notes: $notes, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $UnitsTable extends Units with TableInfo<$UnitsTable, UnitRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UnitsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _propertyIdMeta = const VerificationMeta(
+    'propertyId',
+  );
+  @override
+  late final GeneratedColumn<String> propertyId = GeneratedColumn<String>(
+    'property_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+    'label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    propertyId,
+    label,
+    notes,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'units';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UnitRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('property_id')) {
+      context.handle(
+        _propertyIdMeta,
+        propertyId.isAcceptableOrUnknown(data['property_id']!, _propertyIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_propertyIdMeta);
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  UnitRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UnitRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      propertyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}property_id'],
+      )!,
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $UnitsTable createAlias(String alias) {
+    return $UnitsTable(attachedDatabase, alias);
+  }
+}
+
+class UnitRow extends DataClass implements Insertable<UnitRow> {
+  final String id;
+  final String propertyId;
+  final String label;
+  final String notes;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const UnitRow({
+    required this.id,
+    required this.propertyId,
+    required this.label,
+    required this.notes,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['property_id'] = Variable<String>(propertyId);
+    map['label'] = Variable<String>(label);
+    map['notes'] = Variable<String>(notes);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  UnitsCompanion toCompanion(bool nullToAbsent) {
+    return UnitsCompanion(
+      id: Value(id),
+      propertyId: Value(propertyId),
+      label: Value(label),
+      notes: Value(notes),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory UnitRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UnitRow(
+      id: serializer.fromJson<String>(json['id']),
+      propertyId: serializer.fromJson<String>(json['propertyId']),
+      label: serializer.fromJson<String>(json['label']),
+      notes: serializer.fromJson<String>(json['notes']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'propertyId': serializer.toJson<String>(propertyId),
+      'label': serializer.toJson<String>(label),
+      'notes': serializer.toJson<String>(notes),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  UnitRow copyWith({
+    String? id,
+    String? propertyId,
+    String? label,
+    String? notes,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => UnitRow(
+    id: id ?? this.id,
+    propertyId: propertyId ?? this.propertyId,
+    label: label ?? this.label,
+    notes: notes ?? this.notes,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  UnitRow copyWithCompanion(UnitsCompanion data) {
+    return UnitRow(
+      id: data.id.present ? data.id.value : this.id,
+      propertyId: data.propertyId.present
+          ? data.propertyId.value
+          : this.propertyId,
+      label: data.label.present ? data.label.value : this.label,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UnitRow(')
+          ..write('id: $id, ')
+          ..write('propertyId: $propertyId, ')
+          ..write('label: $label, ')
+          ..write('notes: $notes, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, propertyId, label, notes, isDeleted, updatedAtHlc);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UnitRow &&
+          other.id == this.id &&
+          other.propertyId == this.propertyId &&
+          other.label == this.label &&
+          other.notes == this.notes &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class UnitsCompanion extends UpdateCompanion<UnitRow> {
+  final Value<String> id;
+  final Value<String> propertyId;
+  final Value<String> label;
+  final Value<String> notes;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const UnitsCompanion({
+    this.id = const Value.absent(),
+    this.propertyId = const Value.absent(),
+    this.label = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UnitsCompanion.insert({
+    required String id,
+    required String propertyId,
+    required String label,
+    this.notes = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       propertyId = Value(propertyId),
+       label = Value(label),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<UnitRow> custom({
+    Expression<String>? id,
+    Expression<String>? propertyId,
+    Expression<String>? label,
+    Expression<String>? notes,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (propertyId != null) 'property_id': propertyId,
+      if (label != null) 'label': label,
+      if (notes != null) 'notes': notes,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UnitsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? propertyId,
+    Value<String>? label,
+    Value<String>? notes,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return UnitsCompanion(
+      id: id ?? this.id,
+      propertyId: propertyId ?? this.propertyId,
+      label: label ?? this.label,
+      notes: notes ?? this.notes,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (propertyId.present) {
+      map['property_id'] = Variable<String>(propertyId.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UnitsCompanion(')
+          ..write('id: $id, ')
+          ..write('propertyId: $propertyId, ')
+          ..write('label: $label, ')
+          ..write('notes: $notes, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TenantsTable extends Tenants with TableInfo<$TenantsTable, TenantRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TenantsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _phoneMeta = const VerificationMeta('phone');
+  @override
+  late final GeneratedColumn<String> phone = GeneratedColumn<String>(
+    'phone',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    phone,
+    notes,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tenants';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TenantRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('phone')) {
+      context.handle(
+        _phoneMeta,
+        phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TenantRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TenantRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      phone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phone'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $TenantsTable createAlias(String alias) {
+    return $TenantsTable(attachedDatabase, alias);
+  }
+}
+
+class TenantRow extends DataClass implements Insertable<TenantRow> {
+  final String id;
+  final String name;
+  final String phone;
+  final String notes;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const TenantRow({
+    required this.id,
+    required this.name,
+    required this.phone,
+    required this.notes,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['phone'] = Variable<String>(phone);
+    map['notes'] = Variable<String>(notes);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  TenantsCompanion toCompanion(bool nullToAbsent) {
+    return TenantsCompanion(
+      id: Value(id),
+      name: Value(name),
+      phone: Value(phone),
+      notes: Value(notes),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory TenantRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TenantRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      phone: serializer.fromJson<String>(json['phone']),
+      notes: serializer.fromJson<String>(json['notes']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'phone': serializer.toJson<String>(phone),
+      'notes': serializer.toJson<String>(notes),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  TenantRow copyWith({
+    String? id,
+    String? name,
+    String? phone,
+    String? notes,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => TenantRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    phone: phone ?? this.phone,
+    notes: notes ?? this.notes,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  TenantRow copyWithCompanion(TenantsCompanion data) {
+    return TenantRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      phone: data.phone.present ? data.phone.value : this.phone,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TenantRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('phone: $phone, ')
+          ..write('notes: $notes, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, name, phone, notes, isDeleted, updatedAtHlc);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TenantRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.phone == this.phone &&
+          other.notes == this.notes &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class TenantsCompanion extends UpdateCompanion<TenantRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> phone;
+  final Value<String> notes;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const TenantsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TenantsCompanion.insert({
+    required String id,
+    required String name,
+    this.phone = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<TenantRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? phone,
+    Expression<String>? notes,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (phone != null) 'phone': phone,
+      if (notes != null) 'notes': notes,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TenantsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? phone,
+    Value<String>? notes,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return TenantsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      phone: phone ?? this.phone,
+      notes: notes ?? this.notes,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (phone.present) {
+      map['phone'] = Variable<String>(phone.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TenantsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('phone: $phone, ')
+          ..write('notes: $notes, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LeasesTable extends Leases with TableInfo<$LeasesTable, LeaseRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LeasesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitIdMeta = const VerificationMeta('unitId');
+  @override
+  late final GeneratedColumn<String> unitId = GeneratedColumn<String>(
+    'unit_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tenantIdMeta = const VerificationMeta(
+    'tenantId',
+  );
+  @override
+  late final GeneratedColumn<String> tenantId = GeneratedColumn<String>(
+    'tenant_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rentPaiseMeta = const VerificationMeta(
+    'rentPaise',
+  );
+  @override
+  late final GeneratedColumn<int> rentPaise = GeneratedColumn<int>(
+    'rent_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dueDayMeta = const VerificationMeta('dueDay');
+  @override
+  late final GeneratedColumn<int> dueDay = GeneratedColumn<int>(
+    'due_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(5),
+  );
+  static const VerificationMeta _startDateIsoMeta = const VerificationMeta(
+    'startDateIso',
+  );
+  @override
+  late final GeneratedColumn<String> startDateIso = GeneratedColumn<String>(
+    'start_date_iso',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateIsoMeta = const VerificationMeta(
+    'endDateIso',
+  );
+  @override
+  late final GeneratedColumn<String> endDateIso = GeneratedColumn<String>(
+    'end_date_iso',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _depositAgreedPaiseMeta =
+      const VerificationMeta('depositAgreedPaise');
+  @override
+  late final GeneratedColumn<int> depositAgreedPaise = GeneratedColumn<int>(
+    'deposit_agreed_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('active'),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    unitId,
+    tenantId,
+    rentPaise,
+    dueDay,
+    startDateIso,
+    endDateIso,
+    depositAgreedPaise,
+    status,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'leases';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LeaseRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('unit_id')) {
+      context.handle(
+        _unitIdMeta,
+        unitId.isAcceptableOrUnknown(data['unit_id']!, _unitIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitIdMeta);
+    }
+    if (data.containsKey('tenant_id')) {
+      context.handle(
+        _tenantIdMeta,
+        tenantId.isAcceptableOrUnknown(data['tenant_id']!, _tenantIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tenantIdMeta);
+    }
+    if (data.containsKey('rent_paise')) {
+      context.handle(
+        _rentPaiseMeta,
+        rentPaise.isAcceptableOrUnknown(data['rent_paise']!, _rentPaiseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rentPaiseMeta);
+    }
+    if (data.containsKey('due_day')) {
+      context.handle(
+        _dueDayMeta,
+        dueDay.isAcceptableOrUnknown(data['due_day']!, _dueDayMeta),
+      );
+    }
+    if (data.containsKey('start_date_iso')) {
+      context.handle(
+        _startDateIsoMeta,
+        startDateIso.isAcceptableOrUnknown(
+          data['start_date_iso']!,
+          _startDateIsoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateIsoMeta);
+    }
+    if (data.containsKey('end_date_iso')) {
+      context.handle(
+        _endDateIsoMeta,
+        endDateIso.isAcceptableOrUnknown(
+          data['end_date_iso']!,
+          _endDateIsoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deposit_agreed_paise')) {
+      context.handle(
+        _depositAgreedPaiseMeta,
+        depositAgreedPaise.isAcceptableOrUnknown(
+          data['deposit_agreed_paise']!,
+          _depositAgreedPaiseMeta,
+        ),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LeaseRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LeaseRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      unitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_id'],
+      )!,
+      tenantId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tenant_id'],
+      )!,
+      rentPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rent_paise'],
+      )!,
+      dueDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}due_day'],
+      )!,
+      startDateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date_iso'],
+      )!,
+      endDateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_date_iso'],
+      ),
+      depositAgreedPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deposit_agreed_paise'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $LeasesTable createAlias(String alias) {
+    return $LeasesTable(attachedDatabase, alias);
+  }
+}
+
+class LeaseRow extends DataClass implements Insertable<LeaseRow> {
+  final String id;
+  final String unitId;
+  final String tenantId;
+  final int rentPaise;
+  final int dueDay;
+  final String startDateIso;
+  final String? endDateIso;
+  final int depositAgreedPaise;
+  final String status;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const LeaseRow({
+    required this.id,
+    required this.unitId,
+    required this.tenantId,
+    required this.rentPaise,
+    required this.dueDay,
+    required this.startDateIso,
+    this.endDateIso,
+    required this.depositAgreedPaise,
+    required this.status,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['unit_id'] = Variable<String>(unitId);
+    map['tenant_id'] = Variable<String>(tenantId);
+    map['rent_paise'] = Variable<int>(rentPaise);
+    map['due_day'] = Variable<int>(dueDay);
+    map['start_date_iso'] = Variable<String>(startDateIso);
+    if (!nullToAbsent || endDateIso != null) {
+      map['end_date_iso'] = Variable<String>(endDateIso);
+    }
+    map['deposit_agreed_paise'] = Variable<int>(depositAgreedPaise);
+    map['status'] = Variable<String>(status);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  LeasesCompanion toCompanion(bool nullToAbsent) {
+    return LeasesCompanion(
+      id: Value(id),
+      unitId: Value(unitId),
+      tenantId: Value(tenantId),
+      rentPaise: Value(rentPaise),
+      dueDay: Value(dueDay),
+      startDateIso: Value(startDateIso),
+      endDateIso: endDateIso == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDateIso),
+      depositAgreedPaise: Value(depositAgreedPaise),
+      status: Value(status),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory LeaseRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LeaseRow(
+      id: serializer.fromJson<String>(json['id']),
+      unitId: serializer.fromJson<String>(json['unitId']),
+      tenantId: serializer.fromJson<String>(json['tenantId']),
+      rentPaise: serializer.fromJson<int>(json['rentPaise']),
+      dueDay: serializer.fromJson<int>(json['dueDay']),
+      startDateIso: serializer.fromJson<String>(json['startDateIso']),
+      endDateIso: serializer.fromJson<String?>(json['endDateIso']),
+      depositAgreedPaise: serializer.fromJson<int>(json['depositAgreedPaise']),
+      status: serializer.fromJson<String>(json['status']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'unitId': serializer.toJson<String>(unitId),
+      'tenantId': serializer.toJson<String>(tenantId),
+      'rentPaise': serializer.toJson<int>(rentPaise),
+      'dueDay': serializer.toJson<int>(dueDay),
+      'startDateIso': serializer.toJson<String>(startDateIso),
+      'endDateIso': serializer.toJson<String?>(endDateIso),
+      'depositAgreedPaise': serializer.toJson<int>(depositAgreedPaise),
+      'status': serializer.toJson<String>(status),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  LeaseRow copyWith({
+    String? id,
+    String? unitId,
+    String? tenantId,
+    int? rentPaise,
+    int? dueDay,
+    String? startDateIso,
+    Value<String?> endDateIso = const Value.absent(),
+    int? depositAgreedPaise,
+    String? status,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => LeaseRow(
+    id: id ?? this.id,
+    unitId: unitId ?? this.unitId,
+    tenantId: tenantId ?? this.tenantId,
+    rentPaise: rentPaise ?? this.rentPaise,
+    dueDay: dueDay ?? this.dueDay,
+    startDateIso: startDateIso ?? this.startDateIso,
+    endDateIso: endDateIso.present ? endDateIso.value : this.endDateIso,
+    depositAgreedPaise: depositAgreedPaise ?? this.depositAgreedPaise,
+    status: status ?? this.status,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  LeaseRow copyWithCompanion(LeasesCompanion data) {
+    return LeaseRow(
+      id: data.id.present ? data.id.value : this.id,
+      unitId: data.unitId.present ? data.unitId.value : this.unitId,
+      tenantId: data.tenantId.present ? data.tenantId.value : this.tenantId,
+      rentPaise: data.rentPaise.present ? data.rentPaise.value : this.rentPaise,
+      dueDay: data.dueDay.present ? data.dueDay.value : this.dueDay,
+      startDateIso: data.startDateIso.present
+          ? data.startDateIso.value
+          : this.startDateIso,
+      endDateIso: data.endDateIso.present
+          ? data.endDateIso.value
+          : this.endDateIso,
+      depositAgreedPaise: data.depositAgreedPaise.present
+          ? data.depositAgreedPaise.value
+          : this.depositAgreedPaise,
+      status: data.status.present ? data.status.value : this.status,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LeaseRow(')
+          ..write('id: $id, ')
+          ..write('unitId: $unitId, ')
+          ..write('tenantId: $tenantId, ')
+          ..write('rentPaise: $rentPaise, ')
+          ..write('dueDay: $dueDay, ')
+          ..write('startDateIso: $startDateIso, ')
+          ..write('endDateIso: $endDateIso, ')
+          ..write('depositAgreedPaise: $depositAgreedPaise, ')
+          ..write('status: $status, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    unitId,
+    tenantId,
+    rentPaise,
+    dueDay,
+    startDateIso,
+    endDateIso,
+    depositAgreedPaise,
+    status,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LeaseRow &&
+          other.id == this.id &&
+          other.unitId == this.unitId &&
+          other.tenantId == this.tenantId &&
+          other.rentPaise == this.rentPaise &&
+          other.dueDay == this.dueDay &&
+          other.startDateIso == this.startDateIso &&
+          other.endDateIso == this.endDateIso &&
+          other.depositAgreedPaise == this.depositAgreedPaise &&
+          other.status == this.status &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class LeasesCompanion extends UpdateCompanion<LeaseRow> {
+  final Value<String> id;
+  final Value<String> unitId;
+  final Value<String> tenantId;
+  final Value<int> rentPaise;
+  final Value<int> dueDay;
+  final Value<String> startDateIso;
+  final Value<String?> endDateIso;
+  final Value<int> depositAgreedPaise;
+  final Value<String> status;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const LeasesCompanion({
+    this.id = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.tenantId = const Value.absent(),
+    this.rentPaise = const Value.absent(),
+    this.dueDay = const Value.absent(),
+    this.startDateIso = const Value.absent(),
+    this.endDateIso = const Value.absent(),
+    this.depositAgreedPaise = const Value.absent(),
+    this.status = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LeasesCompanion.insert({
+    required String id,
+    required String unitId,
+    required String tenantId,
+    required int rentPaise,
+    this.dueDay = const Value.absent(),
+    required String startDateIso,
+    this.endDateIso = const Value.absent(),
+    this.depositAgreedPaise = const Value.absent(),
+    this.status = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       unitId = Value(unitId),
+       tenantId = Value(tenantId),
+       rentPaise = Value(rentPaise),
+       startDateIso = Value(startDateIso),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<LeaseRow> custom({
+    Expression<String>? id,
+    Expression<String>? unitId,
+    Expression<String>? tenantId,
+    Expression<int>? rentPaise,
+    Expression<int>? dueDay,
+    Expression<String>? startDateIso,
+    Expression<String>? endDateIso,
+    Expression<int>? depositAgreedPaise,
+    Expression<String>? status,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (unitId != null) 'unit_id': unitId,
+      if (tenantId != null) 'tenant_id': tenantId,
+      if (rentPaise != null) 'rent_paise': rentPaise,
+      if (dueDay != null) 'due_day': dueDay,
+      if (startDateIso != null) 'start_date_iso': startDateIso,
+      if (endDateIso != null) 'end_date_iso': endDateIso,
+      if (depositAgreedPaise != null)
+        'deposit_agreed_paise': depositAgreedPaise,
+      if (status != null) 'status': status,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LeasesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? unitId,
+    Value<String>? tenantId,
+    Value<int>? rentPaise,
+    Value<int>? dueDay,
+    Value<String>? startDateIso,
+    Value<String?>? endDateIso,
+    Value<int>? depositAgreedPaise,
+    Value<String>? status,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return LeasesCompanion(
+      id: id ?? this.id,
+      unitId: unitId ?? this.unitId,
+      tenantId: tenantId ?? this.tenantId,
+      rentPaise: rentPaise ?? this.rentPaise,
+      dueDay: dueDay ?? this.dueDay,
+      startDateIso: startDateIso ?? this.startDateIso,
+      endDateIso: endDateIso ?? this.endDateIso,
+      depositAgreedPaise: depositAgreedPaise ?? this.depositAgreedPaise,
+      status: status ?? this.status,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (unitId.present) {
+      map['unit_id'] = Variable<String>(unitId.value);
+    }
+    if (tenantId.present) {
+      map['tenant_id'] = Variable<String>(tenantId.value);
+    }
+    if (rentPaise.present) {
+      map['rent_paise'] = Variable<int>(rentPaise.value);
+    }
+    if (dueDay.present) {
+      map['due_day'] = Variable<int>(dueDay.value);
+    }
+    if (startDateIso.present) {
+      map['start_date_iso'] = Variable<String>(startDateIso.value);
+    }
+    if (endDateIso.present) {
+      map['end_date_iso'] = Variable<String>(endDateIso.value);
+    }
+    if (depositAgreedPaise.present) {
+      map['deposit_agreed_paise'] = Variable<int>(depositAgreedPaise.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LeasesCompanion(')
+          ..write('id: $id, ')
+          ..write('unitId: $unitId, ')
+          ..write('tenantId: $tenantId, ')
+          ..write('rentPaise: $rentPaise, ')
+          ..write('dueDay: $dueDay, ')
+          ..write('startDateIso: $startDateIso, ')
+          ..write('endDateIso: $endDateIso, ')
+          ..write('depositAgreedPaise: $depositAgreedPaise, ')
+          ..write('status: $status, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RentChargesTable extends RentCharges
+    with TableInfo<$RentChargesTable, RentChargeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RentChargesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leaseIdMeta = const VerificationMeta(
+    'leaseId',
+  );
+  @override
+  late final GeneratedColumn<String> leaseId = GeneratedColumn<String>(
+    'lease_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _monthKeyMeta = const VerificationMeta(
+    'monthKey',
+  );
+  @override
+  late final GeneratedColumn<String> monthKey = GeneratedColumn<String>(
+    'month_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dueDateIsoMeta = const VerificationMeta(
+    'dueDateIso',
+  );
+  @override
+  late final GeneratedColumn<String> dueDateIso = GeneratedColumn<String>(
+    'due_date_iso',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountPaiseMeta = const VerificationMeta(
+    'amountPaise',
+  );
+  @override
+  late final GeneratedColumn<int> amountPaise = GeneratedColumn<int>(
+    'amount_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    leaseId,
+    monthKey,
+    dueDateIso,
+    amountPaise,
+    status,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'rent_charges';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RentChargeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('lease_id')) {
+      context.handle(
+        _leaseIdMeta,
+        leaseId.isAcceptableOrUnknown(data['lease_id']!, _leaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_leaseIdMeta);
+    }
+    if (data.containsKey('month_key')) {
+      context.handle(
+        _monthKeyMeta,
+        monthKey.isAcceptableOrUnknown(data['month_key']!, _monthKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_monthKeyMeta);
+    }
+    if (data.containsKey('due_date_iso')) {
+      context.handle(
+        _dueDateIsoMeta,
+        dueDateIso.isAcceptableOrUnknown(
+          data['due_date_iso']!,
+          _dueDateIsoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_dueDateIsoMeta);
+    }
+    if (data.containsKey('amount_paise')) {
+      context.handle(
+        _amountPaiseMeta,
+        amountPaise.isAcceptableOrUnknown(
+          data['amount_paise']!,
+          _amountPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountPaiseMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RentChargeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RentChargeRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      leaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_id'],
+      )!,
+      monthKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}month_key'],
+      )!,
+      dueDateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}due_date_iso'],
+      )!,
+      amountPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_paise'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $RentChargesTable createAlias(String alias) {
+    return $RentChargesTable(attachedDatabase, alias);
+  }
+}
+
+class RentChargeRow extends DataClass implements Insertable<RentChargeRow> {
+  final String id;
+  final String leaseId;
+  final String monthKey;
+  final String dueDateIso;
+  final int amountPaise;
+  final String status;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const RentChargeRow({
+    required this.id,
+    required this.leaseId,
+    required this.monthKey,
+    required this.dueDateIso,
+    required this.amountPaise,
+    required this.status,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['lease_id'] = Variable<String>(leaseId);
+    map['month_key'] = Variable<String>(monthKey);
+    map['due_date_iso'] = Variable<String>(dueDateIso);
+    map['amount_paise'] = Variable<int>(amountPaise);
+    map['status'] = Variable<String>(status);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  RentChargesCompanion toCompanion(bool nullToAbsent) {
+    return RentChargesCompanion(
+      id: Value(id),
+      leaseId: Value(leaseId),
+      monthKey: Value(monthKey),
+      dueDateIso: Value(dueDateIso),
+      amountPaise: Value(amountPaise),
+      status: Value(status),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory RentChargeRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RentChargeRow(
+      id: serializer.fromJson<String>(json['id']),
+      leaseId: serializer.fromJson<String>(json['leaseId']),
+      monthKey: serializer.fromJson<String>(json['monthKey']),
+      dueDateIso: serializer.fromJson<String>(json['dueDateIso']),
+      amountPaise: serializer.fromJson<int>(json['amountPaise']),
+      status: serializer.fromJson<String>(json['status']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'leaseId': serializer.toJson<String>(leaseId),
+      'monthKey': serializer.toJson<String>(monthKey),
+      'dueDateIso': serializer.toJson<String>(dueDateIso),
+      'amountPaise': serializer.toJson<int>(amountPaise),
+      'status': serializer.toJson<String>(status),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  RentChargeRow copyWith({
+    String? id,
+    String? leaseId,
+    String? monthKey,
+    String? dueDateIso,
+    int? amountPaise,
+    String? status,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => RentChargeRow(
+    id: id ?? this.id,
+    leaseId: leaseId ?? this.leaseId,
+    monthKey: monthKey ?? this.monthKey,
+    dueDateIso: dueDateIso ?? this.dueDateIso,
+    amountPaise: amountPaise ?? this.amountPaise,
+    status: status ?? this.status,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  RentChargeRow copyWithCompanion(RentChargesCompanion data) {
+    return RentChargeRow(
+      id: data.id.present ? data.id.value : this.id,
+      leaseId: data.leaseId.present ? data.leaseId.value : this.leaseId,
+      monthKey: data.monthKey.present ? data.monthKey.value : this.monthKey,
+      dueDateIso: data.dueDateIso.present
+          ? data.dueDateIso.value
+          : this.dueDateIso,
+      amountPaise: data.amountPaise.present
+          ? data.amountPaise.value
+          : this.amountPaise,
+      status: data.status.present ? data.status.value : this.status,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RentChargeRow(')
+          ..write('id: $id, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('monthKey: $monthKey, ')
+          ..write('dueDateIso: $dueDateIso, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('status: $status, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    leaseId,
+    monthKey,
+    dueDateIso,
+    amountPaise,
+    status,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RentChargeRow &&
+          other.id == this.id &&
+          other.leaseId == this.leaseId &&
+          other.monthKey == this.monthKey &&
+          other.dueDateIso == this.dueDateIso &&
+          other.amountPaise == this.amountPaise &&
+          other.status == this.status &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class RentChargesCompanion extends UpdateCompanion<RentChargeRow> {
+  final Value<String> id;
+  final Value<String> leaseId;
+  final Value<String> monthKey;
+  final Value<String> dueDateIso;
+  final Value<int> amountPaise;
+  final Value<String> status;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const RentChargesCompanion({
+    this.id = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.monthKey = const Value.absent(),
+    this.dueDateIso = const Value.absent(),
+    this.amountPaise = const Value.absent(),
+    this.status = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RentChargesCompanion.insert({
+    required String id,
+    required String leaseId,
+    required String monthKey,
+    required String dueDateIso,
+    required int amountPaise,
+    required String status,
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       leaseId = Value(leaseId),
+       monthKey = Value(monthKey),
+       dueDateIso = Value(dueDateIso),
+       amountPaise = Value(amountPaise),
+       status = Value(status),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<RentChargeRow> custom({
+    Expression<String>? id,
+    Expression<String>? leaseId,
+    Expression<String>? monthKey,
+    Expression<String>? dueDateIso,
+    Expression<int>? amountPaise,
+    Expression<String>? status,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (leaseId != null) 'lease_id': leaseId,
+      if (monthKey != null) 'month_key': monthKey,
+      if (dueDateIso != null) 'due_date_iso': dueDateIso,
+      if (amountPaise != null) 'amount_paise': amountPaise,
+      if (status != null) 'status': status,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RentChargesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? leaseId,
+    Value<String>? monthKey,
+    Value<String>? dueDateIso,
+    Value<int>? amountPaise,
+    Value<String>? status,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return RentChargesCompanion(
+      id: id ?? this.id,
+      leaseId: leaseId ?? this.leaseId,
+      monthKey: monthKey ?? this.monthKey,
+      dueDateIso: dueDateIso ?? this.dueDateIso,
+      amountPaise: amountPaise ?? this.amountPaise,
+      status: status ?? this.status,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (leaseId.present) {
+      map['lease_id'] = Variable<String>(leaseId.value);
+    }
+    if (monthKey.present) {
+      map['month_key'] = Variable<String>(monthKey.value);
+    }
+    if (dueDateIso.present) {
+      map['due_date_iso'] = Variable<String>(dueDateIso.value);
+    }
+    if (amountPaise.present) {
+      map['amount_paise'] = Variable<int>(amountPaise.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RentChargesCompanion(')
+          ..write('id: $id, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('monthKey: $monthKey, ')
+          ..write('dueDateIso: $dueDateIso, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('status: $status, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RentPaymentsTable extends RentPayments
+    with TableInfo<$RentPaymentsTable, RentPaymentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RentPaymentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leaseIdMeta = const VerificationMeta(
+    'leaseId',
+  );
+  @override
+  late final GeneratedColumn<String> leaseId = GeneratedColumn<String>(
+    'lease_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tenantIdMeta = const VerificationMeta(
+    'tenantId',
+  );
+  @override
+  late final GeneratedColumn<String> tenantId = GeneratedColumn<String>(
+    'tenant_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountPaiseMeta = const VerificationMeta(
+    'amountPaise',
+  );
+  @override
+  late final GeneratedColumn<int> amountPaise = GeneratedColumn<int>(
+    'amount_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateIsoMeta = const VerificationMeta(
+    'dateIso',
+  );
+  @override
+  late final GeneratedColumn<String> dateIso = GeneratedColumn<String>(
+    'date_iso',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentMethodMeta = const VerificationMeta(
+    'paymentMethod',
+  );
+  @override
+  late final GeneratedColumn<String> paymentMethod = GeneratedColumn<String>(
+    'payment_method',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('upi'),
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _linkedFinanceTxnIdMeta =
+      const VerificationMeta('linkedFinanceTxnId');
+  @override
+  late final GeneratedColumn<String> linkedFinanceTxnId =
+      GeneratedColumn<String>(
+        'linked_finance_txn_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _isVoidMeta = const VerificationMeta('isVoid');
+  @override
+  late final GeneratedColumn<bool> isVoid = GeneratedColumn<bool>(
+    'is_void',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_void" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdByMemberIdMeta = const VerificationMeta(
+    'createdByMemberId',
+  );
+  @override
+  late final GeneratedColumn<String> createdByMemberId =
+      GeneratedColumn<String>(
+        'created_by_member_id',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _updatedByMemberIdMeta = const VerificationMeta(
+    'updatedByMemberId',
+  );
+  @override
+  late final GeneratedColumn<String> updatedByMemberId =
+      GeneratedColumn<String>(
+        'updated_by_member_id',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    leaseId,
+    tenantId,
+    amountPaise,
+    dateIso,
+    accountId,
+    paymentMethod,
+    note,
+    linkedFinanceTxnId,
+    isVoid,
+    isDeleted,
+    createdByMemberId,
+    updatedByMemberId,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'rent_payments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RentPaymentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('lease_id')) {
+      context.handle(
+        _leaseIdMeta,
+        leaseId.isAcceptableOrUnknown(data['lease_id']!, _leaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_leaseIdMeta);
+    }
+    if (data.containsKey('tenant_id')) {
+      context.handle(
+        _tenantIdMeta,
+        tenantId.isAcceptableOrUnknown(data['tenant_id']!, _tenantIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tenantIdMeta);
+    }
+    if (data.containsKey('amount_paise')) {
+      context.handle(
+        _amountPaiseMeta,
+        amountPaise.isAcceptableOrUnknown(
+          data['amount_paise']!,
+          _amountPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountPaiseMeta);
+    }
+    if (data.containsKey('date_iso')) {
+      context.handle(
+        _dateIsoMeta,
+        dateIso.isAcceptableOrUnknown(data['date_iso']!, _dateIsoMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateIsoMeta);
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('payment_method')) {
+      context.handle(
+        _paymentMethodMeta,
+        paymentMethod.isAcceptableOrUnknown(
+          data['payment_method']!,
+          _paymentMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('linked_finance_txn_id')) {
+      context.handle(
+        _linkedFinanceTxnIdMeta,
+        linkedFinanceTxnId.isAcceptableOrUnknown(
+          data['linked_finance_txn_id']!,
+          _linkedFinanceTxnIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_void')) {
+      context.handle(
+        _isVoidMeta,
+        isVoid.isAcceptableOrUnknown(data['is_void']!, _isVoidMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('created_by_member_id')) {
+      context.handle(
+        _createdByMemberIdMeta,
+        createdByMemberId.isAcceptableOrUnknown(
+          data['created_by_member_id']!,
+          _createdByMemberIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdByMemberIdMeta);
+    }
+    if (data.containsKey('updated_by_member_id')) {
+      context.handle(
+        _updatedByMemberIdMeta,
+        updatedByMemberId.isAcceptableOrUnknown(
+          data['updated_by_member_id']!,
+          _updatedByMemberIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedByMemberIdMeta);
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RentPaymentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RentPaymentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      leaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_id'],
+      )!,
+      tenantId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tenant_id'],
+      )!,
+      amountPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_paise'],
+      )!,
+      dateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_iso'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      )!,
+      paymentMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_method'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      linkedFinanceTxnId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}linked_finance_txn_id'],
+      ),
+      isVoid: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_void'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      createdByMemberId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_by_member_id'],
+      )!,
+      updatedByMemberId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_by_member_id'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $RentPaymentsTable createAlias(String alias) {
+    return $RentPaymentsTable(attachedDatabase, alias);
+  }
+}
+
+class RentPaymentRow extends DataClass implements Insertable<RentPaymentRow> {
+  final String id;
+  final String leaseId;
+  final String tenantId;
+  final int amountPaise;
+  final String dateIso;
+  final String accountId;
+  final String paymentMethod;
+  final String note;
+  final String? linkedFinanceTxnId;
+  final bool isVoid;
+  final bool isDeleted;
+  final String createdByMemberId;
+  final String updatedByMemberId;
+  final String updatedAtHlc;
+  const RentPaymentRow({
+    required this.id,
+    required this.leaseId,
+    required this.tenantId,
+    required this.amountPaise,
+    required this.dateIso,
+    required this.accountId,
+    required this.paymentMethod,
+    required this.note,
+    this.linkedFinanceTxnId,
+    required this.isVoid,
+    required this.isDeleted,
+    required this.createdByMemberId,
+    required this.updatedByMemberId,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['lease_id'] = Variable<String>(leaseId);
+    map['tenant_id'] = Variable<String>(tenantId);
+    map['amount_paise'] = Variable<int>(amountPaise);
+    map['date_iso'] = Variable<String>(dateIso);
+    map['account_id'] = Variable<String>(accountId);
+    map['payment_method'] = Variable<String>(paymentMethod);
+    map['note'] = Variable<String>(note);
+    if (!nullToAbsent || linkedFinanceTxnId != null) {
+      map['linked_finance_txn_id'] = Variable<String>(linkedFinanceTxnId);
+    }
+    map['is_void'] = Variable<bool>(isVoid);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['created_by_member_id'] = Variable<String>(createdByMemberId);
+    map['updated_by_member_id'] = Variable<String>(updatedByMemberId);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  RentPaymentsCompanion toCompanion(bool nullToAbsent) {
+    return RentPaymentsCompanion(
+      id: Value(id),
+      leaseId: Value(leaseId),
+      tenantId: Value(tenantId),
+      amountPaise: Value(amountPaise),
+      dateIso: Value(dateIso),
+      accountId: Value(accountId),
+      paymentMethod: Value(paymentMethod),
+      note: Value(note),
+      linkedFinanceTxnId: linkedFinanceTxnId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(linkedFinanceTxnId),
+      isVoid: Value(isVoid),
+      isDeleted: Value(isDeleted),
+      createdByMemberId: Value(createdByMemberId),
+      updatedByMemberId: Value(updatedByMemberId),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory RentPaymentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RentPaymentRow(
+      id: serializer.fromJson<String>(json['id']),
+      leaseId: serializer.fromJson<String>(json['leaseId']),
+      tenantId: serializer.fromJson<String>(json['tenantId']),
+      amountPaise: serializer.fromJson<int>(json['amountPaise']),
+      dateIso: serializer.fromJson<String>(json['dateIso']),
+      accountId: serializer.fromJson<String>(json['accountId']),
+      paymentMethod: serializer.fromJson<String>(json['paymentMethod']),
+      note: serializer.fromJson<String>(json['note']),
+      linkedFinanceTxnId: serializer.fromJson<String?>(
+        json['linkedFinanceTxnId'],
+      ),
+      isVoid: serializer.fromJson<bool>(json['isVoid']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      createdByMemberId: serializer.fromJson<String>(json['createdByMemberId']),
+      updatedByMemberId: serializer.fromJson<String>(json['updatedByMemberId']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'leaseId': serializer.toJson<String>(leaseId),
+      'tenantId': serializer.toJson<String>(tenantId),
+      'amountPaise': serializer.toJson<int>(amountPaise),
+      'dateIso': serializer.toJson<String>(dateIso),
+      'accountId': serializer.toJson<String>(accountId),
+      'paymentMethod': serializer.toJson<String>(paymentMethod),
+      'note': serializer.toJson<String>(note),
+      'linkedFinanceTxnId': serializer.toJson<String?>(linkedFinanceTxnId),
+      'isVoid': serializer.toJson<bool>(isVoid),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'createdByMemberId': serializer.toJson<String>(createdByMemberId),
+      'updatedByMemberId': serializer.toJson<String>(updatedByMemberId),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  RentPaymentRow copyWith({
+    String? id,
+    String? leaseId,
+    String? tenantId,
+    int? amountPaise,
+    String? dateIso,
+    String? accountId,
+    String? paymentMethod,
+    String? note,
+    Value<String?> linkedFinanceTxnId = const Value.absent(),
+    bool? isVoid,
+    bool? isDeleted,
+    String? createdByMemberId,
+    String? updatedByMemberId,
+    String? updatedAtHlc,
+  }) => RentPaymentRow(
+    id: id ?? this.id,
+    leaseId: leaseId ?? this.leaseId,
+    tenantId: tenantId ?? this.tenantId,
+    amountPaise: amountPaise ?? this.amountPaise,
+    dateIso: dateIso ?? this.dateIso,
+    accountId: accountId ?? this.accountId,
+    paymentMethod: paymentMethod ?? this.paymentMethod,
+    note: note ?? this.note,
+    linkedFinanceTxnId: linkedFinanceTxnId.present
+        ? linkedFinanceTxnId.value
+        : this.linkedFinanceTxnId,
+    isVoid: isVoid ?? this.isVoid,
+    isDeleted: isDeleted ?? this.isDeleted,
+    createdByMemberId: createdByMemberId ?? this.createdByMemberId,
+    updatedByMemberId: updatedByMemberId ?? this.updatedByMemberId,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  RentPaymentRow copyWithCompanion(RentPaymentsCompanion data) {
+    return RentPaymentRow(
+      id: data.id.present ? data.id.value : this.id,
+      leaseId: data.leaseId.present ? data.leaseId.value : this.leaseId,
+      tenantId: data.tenantId.present ? data.tenantId.value : this.tenantId,
+      amountPaise: data.amountPaise.present
+          ? data.amountPaise.value
+          : this.amountPaise,
+      dateIso: data.dateIso.present ? data.dateIso.value : this.dateIso,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      paymentMethod: data.paymentMethod.present
+          ? data.paymentMethod.value
+          : this.paymentMethod,
+      note: data.note.present ? data.note.value : this.note,
+      linkedFinanceTxnId: data.linkedFinanceTxnId.present
+          ? data.linkedFinanceTxnId.value
+          : this.linkedFinanceTxnId,
+      isVoid: data.isVoid.present ? data.isVoid.value : this.isVoid,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      createdByMemberId: data.createdByMemberId.present
+          ? data.createdByMemberId.value
+          : this.createdByMemberId,
+      updatedByMemberId: data.updatedByMemberId.present
+          ? data.updatedByMemberId.value
+          : this.updatedByMemberId,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RentPaymentRow(')
+          ..write('id: $id, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('tenantId: $tenantId, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('dateIso: $dateIso, ')
+          ..write('accountId: $accountId, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('note: $note, ')
+          ..write('linkedFinanceTxnId: $linkedFinanceTxnId, ')
+          ..write('isVoid: $isVoid, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('createdByMemberId: $createdByMemberId, ')
+          ..write('updatedByMemberId: $updatedByMemberId, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    leaseId,
+    tenantId,
+    amountPaise,
+    dateIso,
+    accountId,
+    paymentMethod,
+    note,
+    linkedFinanceTxnId,
+    isVoid,
+    isDeleted,
+    createdByMemberId,
+    updatedByMemberId,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RentPaymentRow &&
+          other.id == this.id &&
+          other.leaseId == this.leaseId &&
+          other.tenantId == this.tenantId &&
+          other.amountPaise == this.amountPaise &&
+          other.dateIso == this.dateIso &&
+          other.accountId == this.accountId &&
+          other.paymentMethod == this.paymentMethod &&
+          other.note == this.note &&
+          other.linkedFinanceTxnId == this.linkedFinanceTxnId &&
+          other.isVoid == this.isVoid &&
+          other.isDeleted == this.isDeleted &&
+          other.createdByMemberId == this.createdByMemberId &&
+          other.updatedByMemberId == this.updatedByMemberId &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class RentPaymentsCompanion extends UpdateCompanion<RentPaymentRow> {
+  final Value<String> id;
+  final Value<String> leaseId;
+  final Value<String> tenantId;
+  final Value<int> amountPaise;
+  final Value<String> dateIso;
+  final Value<String> accountId;
+  final Value<String> paymentMethod;
+  final Value<String> note;
+  final Value<String?> linkedFinanceTxnId;
+  final Value<bool> isVoid;
+  final Value<bool> isDeleted;
+  final Value<String> createdByMemberId;
+  final Value<String> updatedByMemberId;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const RentPaymentsCompanion({
+    this.id = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.tenantId = const Value.absent(),
+    this.amountPaise = const Value.absent(),
+    this.dateIso = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.note = const Value.absent(),
+    this.linkedFinanceTxnId = const Value.absent(),
+    this.isVoid = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.createdByMemberId = const Value.absent(),
+    this.updatedByMemberId = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RentPaymentsCompanion.insert({
+    required String id,
+    required String leaseId,
+    required String tenantId,
+    required int amountPaise,
+    required String dateIso,
+    required String accountId,
+    this.paymentMethod = const Value.absent(),
+    this.note = const Value.absent(),
+    this.linkedFinanceTxnId = const Value.absent(),
+    this.isVoid = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String createdByMemberId,
+    required String updatedByMemberId,
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       leaseId = Value(leaseId),
+       tenantId = Value(tenantId),
+       amountPaise = Value(amountPaise),
+       dateIso = Value(dateIso),
+       accountId = Value(accountId),
+       createdByMemberId = Value(createdByMemberId),
+       updatedByMemberId = Value(updatedByMemberId),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<RentPaymentRow> custom({
+    Expression<String>? id,
+    Expression<String>? leaseId,
+    Expression<String>? tenantId,
+    Expression<int>? amountPaise,
+    Expression<String>? dateIso,
+    Expression<String>? accountId,
+    Expression<String>? paymentMethod,
+    Expression<String>? note,
+    Expression<String>? linkedFinanceTxnId,
+    Expression<bool>? isVoid,
+    Expression<bool>? isDeleted,
+    Expression<String>? createdByMemberId,
+    Expression<String>? updatedByMemberId,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (leaseId != null) 'lease_id': leaseId,
+      if (tenantId != null) 'tenant_id': tenantId,
+      if (amountPaise != null) 'amount_paise': amountPaise,
+      if (dateIso != null) 'date_iso': dateIso,
+      if (accountId != null) 'account_id': accountId,
+      if (paymentMethod != null) 'payment_method': paymentMethod,
+      if (note != null) 'note': note,
+      if (linkedFinanceTxnId != null)
+        'linked_finance_txn_id': linkedFinanceTxnId,
+      if (isVoid != null) 'is_void': isVoid,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (createdByMemberId != null) 'created_by_member_id': createdByMemberId,
+      if (updatedByMemberId != null) 'updated_by_member_id': updatedByMemberId,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RentPaymentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? leaseId,
+    Value<String>? tenantId,
+    Value<int>? amountPaise,
+    Value<String>? dateIso,
+    Value<String>? accountId,
+    Value<String>? paymentMethod,
+    Value<String>? note,
+    Value<String?>? linkedFinanceTxnId,
+    Value<bool>? isVoid,
+    Value<bool>? isDeleted,
+    Value<String>? createdByMemberId,
+    Value<String>? updatedByMemberId,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return RentPaymentsCompanion(
+      id: id ?? this.id,
+      leaseId: leaseId ?? this.leaseId,
+      tenantId: tenantId ?? this.tenantId,
+      amountPaise: amountPaise ?? this.amountPaise,
+      dateIso: dateIso ?? this.dateIso,
+      accountId: accountId ?? this.accountId,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      note: note ?? this.note,
+      linkedFinanceTxnId: linkedFinanceTxnId ?? this.linkedFinanceTxnId,
+      isVoid: isVoid ?? this.isVoid,
+      isDeleted: isDeleted ?? this.isDeleted,
+      createdByMemberId: createdByMemberId ?? this.createdByMemberId,
+      updatedByMemberId: updatedByMemberId ?? this.updatedByMemberId,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (leaseId.present) {
+      map['lease_id'] = Variable<String>(leaseId.value);
+    }
+    if (tenantId.present) {
+      map['tenant_id'] = Variable<String>(tenantId.value);
+    }
+    if (amountPaise.present) {
+      map['amount_paise'] = Variable<int>(amountPaise.value);
+    }
+    if (dateIso.present) {
+      map['date_iso'] = Variable<String>(dateIso.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (paymentMethod.present) {
+      map['payment_method'] = Variable<String>(paymentMethod.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (linkedFinanceTxnId.present) {
+      map['linked_finance_txn_id'] = Variable<String>(linkedFinanceTxnId.value);
+    }
+    if (isVoid.present) {
+      map['is_void'] = Variable<bool>(isVoid.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (createdByMemberId.present) {
+      map['created_by_member_id'] = Variable<String>(createdByMemberId.value);
+    }
+    if (updatedByMemberId.present) {
+      map['updated_by_member_id'] = Variable<String>(updatedByMemberId.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RentPaymentsCompanion(')
+          ..write('id: $id, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('tenantId: $tenantId, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('dateIso: $dateIso, ')
+          ..write('accountId: $accountId, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('note: $note, ')
+          ..write('linkedFinanceTxnId: $linkedFinanceTxnId, ')
+          ..write('isVoid: $isVoid, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('createdByMemberId: $createdByMemberId, ')
+          ..write('updatedByMemberId: $updatedByMemberId, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RentAllocationsTable extends RentAllocations
+    with TableInfo<$RentAllocationsTable, RentAllocationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RentAllocationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentIdMeta = const VerificationMeta(
+    'paymentId',
+  );
+  @override
+  late final GeneratedColumn<String> paymentId = GeneratedColumn<String>(
+    'payment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _chargeIdMeta = const VerificationMeta(
+    'chargeId',
+  );
+  @override
+  late final GeneratedColumn<String> chargeId = GeneratedColumn<String>(
+    'charge_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _allocatedPaiseMeta = const VerificationMeta(
+    'allocatedPaise',
+  );
+  @override
+  late final GeneratedColumn<int> allocatedPaise = GeneratedColumn<int>(
+    'allocated_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    paymentId,
+    chargeId,
+    allocatedPaise,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'rent_allocations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RentAllocationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('payment_id')) {
+      context.handle(
+        _paymentIdMeta,
+        paymentId.isAcceptableOrUnknown(data['payment_id']!, _paymentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentIdMeta);
+    }
+    if (data.containsKey('charge_id')) {
+      context.handle(
+        _chargeIdMeta,
+        chargeId.isAcceptableOrUnknown(data['charge_id']!, _chargeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_chargeIdMeta);
+    }
+    if (data.containsKey('allocated_paise')) {
+      context.handle(
+        _allocatedPaiseMeta,
+        allocatedPaise.isAcceptableOrUnknown(
+          data['allocated_paise']!,
+          _allocatedPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_allocatedPaiseMeta);
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RentAllocationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RentAllocationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      paymentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_id'],
+      )!,
+      chargeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}charge_id'],
+      )!,
+      allocatedPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}allocated_paise'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $RentAllocationsTable createAlias(String alias) {
+    return $RentAllocationsTable(attachedDatabase, alias);
+  }
+}
+
+class RentAllocationRow extends DataClass
+    implements Insertable<RentAllocationRow> {
+  final String id;
+  final String paymentId;
+  final String chargeId;
+  final int allocatedPaise;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const RentAllocationRow({
+    required this.id,
+    required this.paymentId,
+    required this.chargeId,
+    required this.allocatedPaise,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['payment_id'] = Variable<String>(paymentId);
+    map['charge_id'] = Variable<String>(chargeId);
+    map['allocated_paise'] = Variable<int>(allocatedPaise);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  RentAllocationsCompanion toCompanion(bool nullToAbsent) {
+    return RentAllocationsCompanion(
+      id: Value(id),
+      paymentId: Value(paymentId),
+      chargeId: Value(chargeId),
+      allocatedPaise: Value(allocatedPaise),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory RentAllocationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RentAllocationRow(
+      id: serializer.fromJson<String>(json['id']),
+      paymentId: serializer.fromJson<String>(json['paymentId']),
+      chargeId: serializer.fromJson<String>(json['chargeId']),
+      allocatedPaise: serializer.fromJson<int>(json['allocatedPaise']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'paymentId': serializer.toJson<String>(paymentId),
+      'chargeId': serializer.toJson<String>(chargeId),
+      'allocatedPaise': serializer.toJson<int>(allocatedPaise),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  RentAllocationRow copyWith({
+    String? id,
+    String? paymentId,
+    String? chargeId,
+    int? allocatedPaise,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => RentAllocationRow(
+    id: id ?? this.id,
+    paymentId: paymentId ?? this.paymentId,
+    chargeId: chargeId ?? this.chargeId,
+    allocatedPaise: allocatedPaise ?? this.allocatedPaise,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  RentAllocationRow copyWithCompanion(RentAllocationsCompanion data) {
+    return RentAllocationRow(
+      id: data.id.present ? data.id.value : this.id,
+      paymentId: data.paymentId.present ? data.paymentId.value : this.paymentId,
+      chargeId: data.chargeId.present ? data.chargeId.value : this.chargeId,
+      allocatedPaise: data.allocatedPaise.present
+          ? data.allocatedPaise.value
+          : this.allocatedPaise,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RentAllocationRow(')
+          ..write('id: $id, ')
+          ..write('paymentId: $paymentId, ')
+          ..write('chargeId: $chargeId, ')
+          ..write('allocatedPaise: $allocatedPaise, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    paymentId,
+    chargeId,
+    allocatedPaise,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RentAllocationRow &&
+          other.id == this.id &&
+          other.paymentId == this.paymentId &&
+          other.chargeId == this.chargeId &&
+          other.allocatedPaise == this.allocatedPaise &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class RentAllocationsCompanion extends UpdateCompanion<RentAllocationRow> {
+  final Value<String> id;
+  final Value<String> paymentId;
+  final Value<String> chargeId;
+  final Value<int> allocatedPaise;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const RentAllocationsCompanion({
+    this.id = const Value.absent(),
+    this.paymentId = const Value.absent(),
+    this.chargeId = const Value.absent(),
+    this.allocatedPaise = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RentAllocationsCompanion.insert({
+    required String id,
+    required String paymentId,
+    required String chargeId,
+    required int allocatedPaise,
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       paymentId = Value(paymentId),
+       chargeId = Value(chargeId),
+       allocatedPaise = Value(allocatedPaise),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<RentAllocationRow> custom({
+    Expression<String>? id,
+    Expression<String>? paymentId,
+    Expression<String>? chargeId,
+    Expression<int>? allocatedPaise,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (paymentId != null) 'payment_id': paymentId,
+      if (chargeId != null) 'charge_id': chargeId,
+      if (allocatedPaise != null) 'allocated_paise': allocatedPaise,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RentAllocationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? paymentId,
+    Value<String>? chargeId,
+    Value<int>? allocatedPaise,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return RentAllocationsCompanion(
+      id: id ?? this.id,
+      paymentId: paymentId ?? this.paymentId,
+      chargeId: chargeId ?? this.chargeId,
+      allocatedPaise: allocatedPaise ?? this.allocatedPaise,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (paymentId.present) {
+      map['payment_id'] = Variable<String>(paymentId.value);
+    }
+    if (chargeId.present) {
+      map['charge_id'] = Variable<String>(chargeId.value);
+    }
+    if (allocatedPaise.present) {
+      map['allocated_paise'] = Variable<int>(allocatedPaise.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RentAllocationsCompanion(')
+          ..write('id: $id, ')
+          ..write('paymentId: $paymentId, ')
+          ..write('chargeId: $chargeId, ')
+          ..write('allocatedPaise: $allocatedPaise, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DepositEntriesTable extends DepositEntries
+    with TableInfo<$DepositEntriesTable, DepositEntryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DepositEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leaseIdMeta = const VerificationMeta(
+    'leaseId',
+  );
+  @override
+  late final GeneratedColumn<String> leaseId = GeneratedColumn<String>(
+    'lease_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entryTypeMeta = const VerificationMeta(
+    'entryType',
+  );
+  @override
+  late final GeneratedColumn<String> entryType = GeneratedColumn<String>(
+    'entry_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountPaiseMeta = const VerificationMeta(
+    'amountPaise',
+  );
+  @override
+  late final GeneratedColumn<int> amountPaise = GeneratedColumn<int>(
+    'amount_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateIsoMeta = const VerificationMeta(
+    'dateIso',
+  );
+  @override
+  late final GeneratedColumn<String> dateIso = GeneratedColumn<String>(
+    'date_iso',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _linkedFinanceTxnIdMeta =
+      const VerificationMeta('linkedFinanceTxnId');
+  @override
+  late final GeneratedColumn<String> linkedFinanceTxnId =
+      GeneratedColumn<String>(
+        'linked_finance_txn_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtHlcMeta = const VerificationMeta(
+    'updatedAtHlc',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAtHlc = GeneratedColumn<String>(
+    'updated_at_hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    leaseId,
+    entryType,
+    amountPaise,
+    dateIso,
+    accountId,
+    linkedFinanceTxnId,
+    note,
+    isDeleted,
+    updatedAtHlc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'deposit_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DepositEntryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('lease_id')) {
+      context.handle(
+        _leaseIdMeta,
+        leaseId.isAcceptableOrUnknown(data['lease_id']!, _leaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_leaseIdMeta);
+    }
+    if (data.containsKey('entry_type')) {
+      context.handle(
+        _entryTypeMeta,
+        entryType.isAcceptableOrUnknown(data['entry_type']!, _entryTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryTypeMeta);
+    }
+    if (data.containsKey('amount_paise')) {
+      context.handle(
+        _amountPaiseMeta,
+        amountPaise.isAcceptableOrUnknown(
+          data['amount_paise']!,
+          _amountPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountPaiseMeta);
+    }
+    if (data.containsKey('date_iso')) {
+      context.handle(
+        _dateIsoMeta,
+        dateIso.isAcceptableOrUnknown(data['date_iso']!, _dateIsoMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateIsoMeta);
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    }
+    if (data.containsKey('linked_finance_txn_id')) {
+      context.handle(
+        _linkedFinanceTxnIdMeta,
+        linkedFinanceTxnId.isAcceptableOrUnknown(
+          data['linked_finance_txn_id']!,
+          _linkedFinanceTxnIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('updated_at_hlc')) {
+      context.handle(
+        _updatedAtHlcMeta,
+        updatedAtHlc.isAcceptableOrUnknown(
+          data['updated_at_hlc']!,
+          _updatedAtHlcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DepositEntryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DepositEntryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      leaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_id'],
+      )!,
+      entryType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_type'],
+      )!,
+      amountPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_paise'],
+      )!,
+      dateIso: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_iso'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      ),
+      linkedFinanceTxnId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}linked_finance_txn_id'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      updatedAtHlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at_hlc'],
+      )!,
+    );
+  }
+
+  @override
+  $DepositEntriesTable createAlias(String alias) {
+    return $DepositEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class DepositEntryRow extends DataClass implements Insertable<DepositEntryRow> {
+  final String id;
+  final String leaseId;
+  final String entryType;
+  final int amountPaise;
+  final String dateIso;
+  final String? accountId;
+  final String? linkedFinanceTxnId;
+  final String note;
+  final bool isDeleted;
+  final String updatedAtHlc;
+  const DepositEntryRow({
+    required this.id,
+    required this.leaseId,
+    required this.entryType,
+    required this.amountPaise,
+    required this.dateIso,
+    this.accountId,
+    this.linkedFinanceTxnId,
+    required this.note,
+    required this.isDeleted,
+    required this.updatedAtHlc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['lease_id'] = Variable<String>(leaseId);
+    map['entry_type'] = Variable<String>(entryType);
+    map['amount_paise'] = Variable<int>(amountPaise);
+    map['date_iso'] = Variable<String>(dateIso);
+    if (!nullToAbsent || accountId != null) {
+      map['account_id'] = Variable<String>(accountId);
+    }
+    if (!nullToAbsent || linkedFinanceTxnId != null) {
+      map['linked_finance_txn_id'] = Variable<String>(linkedFinanceTxnId);
+    }
+    map['note'] = Variable<String>(note);
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['updated_at_hlc'] = Variable<String>(updatedAtHlc);
+    return map;
+  }
+
+  DepositEntriesCompanion toCompanion(bool nullToAbsent) {
+    return DepositEntriesCompanion(
+      id: Value(id),
+      leaseId: Value(leaseId),
+      entryType: Value(entryType),
+      amountPaise: Value(amountPaise),
+      dateIso: Value(dateIso),
+      accountId: accountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(accountId),
+      linkedFinanceTxnId: linkedFinanceTxnId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(linkedFinanceTxnId),
+      note: Value(note),
+      isDeleted: Value(isDeleted),
+      updatedAtHlc: Value(updatedAtHlc),
+    );
+  }
+
+  factory DepositEntryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DepositEntryRow(
+      id: serializer.fromJson<String>(json['id']),
+      leaseId: serializer.fromJson<String>(json['leaseId']),
+      entryType: serializer.fromJson<String>(json['entryType']),
+      amountPaise: serializer.fromJson<int>(json['amountPaise']),
+      dateIso: serializer.fromJson<String>(json['dateIso']),
+      accountId: serializer.fromJson<String?>(json['accountId']),
+      linkedFinanceTxnId: serializer.fromJson<String?>(
+        json['linkedFinanceTxnId'],
+      ),
+      note: serializer.fromJson<String>(json['note']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      updatedAtHlc: serializer.fromJson<String>(json['updatedAtHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'leaseId': serializer.toJson<String>(leaseId),
+      'entryType': serializer.toJson<String>(entryType),
+      'amountPaise': serializer.toJson<int>(amountPaise),
+      'dateIso': serializer.toJson<String>(dateIso),
+      'accountId': serializer.toJson<String?>(accountId),
+      'linkedFinanceTxnId': serializer.toJson<String?>(linkedFinanceTxnId),
+      'note': serializer.toJson<String>(note),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'updatedAtHlc': serializer.toJson<String>(updatedAtHlc),
+    };
+  }
+
+  DepositEntryRow copyWith({
+    String? id,
+    String? leaseId,
+    String? entryType,
+    int? amountPaise,
+    String? dateIso,
+    Value<String?> accountId = const Value.absent(),
+    Value<String?> linkedFinanceTxnId = const Value.absent(),
+    String? note,
+    bool? isDeleted,
+    String? updatedAtHlc,
+  }) => DepositEntryRow(
+    id: id ?? this.id,
+    leaseId: leaseId ?? this.leaseId,
+    entryType: entryType ?? this.entryType,
+    amountPaise: amountPaise ?? this.amountPaise,
+    dateIso: dateIso ?? this.dateIso,
+    accountId: accountId.present ? accountId.value : this.accountId,
+    linkedFinanceTxnId: linkedFinanceTxnId.present
+        ? linkedFinanceTxnId.value
+        : this.linkedFinanceTxnId,
+    note: note ?? this.note,
+    isDeleted: isDeleted ?? this.isDeleted,
+    updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+  );
+  DepositEntryRow copyWithCompanion(DepositEntriesCompanion data) {
+    return DepositEntryRow(
+      id: data.id.present ? data.id.value : this.id,
+      leaseId: data.leaseId.present ? data.leaseId.value : this.leaseId,
+      entryType: data.entryType.present ? data.entryType.value : this.entryType,
+      amountPaise: data.amountPaise.present
+          ? data.amountPaise.value
+          : this.amountPaise,
+      dateIso: data.dateIso.present ? data.dateIso.value : this.dateIso,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      linkedFinanceTxnId: data.linkedFinanceTxnId.present
+          ? data.linkedFinanceTxnId.value
+          : this.linkedFinanceTxnId,
+      note: data.note.present ? data.note.value : this.note,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      updatedAtHlc: data.updatedAtHlc.present
+          ? data.updatedAtHlc.value
+          : this.updatedAtHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DepositEntryRow(')
+          ..write('id: $id, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('entryType: $entryType, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('dateIso: $dateIso, ')
+          ..write('accountId: $accountId, ')
+          ..write('linkedFinanceTxnId: $linkedFinanceTxnId, ')
+          ..write('note: $note, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    leaseId,
+    entryType,
+    amountPaise,
+    dateIso,
+    accountId,
+    linkedFinanceTxnId,
+    note,
+    isDeleted,
+    updatedAtHlc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DepositEntryRow &&
+          other.id == this.id &&
+          other.leaseId == this.leaseId &&
+          other.entryType == this.entryType &&
+          other.amountPaise == this.amountPaise &&
+          other.dateIso == this.dateIso &&
+          other.accountId == this.accountId &&
+          other.linkedFinanceTxnId == this.linkedFinanceTxnId &&
+          other.note == this.note &&
+          other.isDeleted == this.isDeleted &&
+          other.updatedAtHlc == this.updatedAtHlc);
+}
+
+class DepositEntriesCompanion extends UpdateCompanion<DepositEntryRow> {
+  final Value<String> id;
+  final Value<String> leaseId;
+  final Value<String> entryType;
+  final Value<int> amountPaise;
+  final Value<String> dateIso;
+  final Value<String?> accountId;
+  final Value<String?> linkedFinanceTxnId;
+  final Value<String> note;
+  final Value<bool> isDeleted;
+  final Value<String> updatedAtHlc;
+  final Value<int> rowid;
+  const DepositEntriesCompanion({
+    this.id = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.entryType = const Value.absent(),
+    this.amountPaise = const Value.absent(),
+    this.dateIso = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.linkedFinanceTxnId = const Value.absent(),
+    this.note = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.updatedAtHlc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DepositEntriesCompanion.insert({
+    required String id,
+    required String leaseId,
+    required String entryType,
+    required int amountPaise,
+    required String dateIso,
+    this.accountId = const Value.absent(),
+    this.linkedFinanceTxnId = const Value.absent(),
+    this.note = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required String updatedAtHlc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       leaseId = Value(leaseId),
+       entryType = Value(entryType),
+       amountPaise = Value(amountPaise),
+       dateIso = Value(dateIso),
+       updatedAtHlc = Value(updatedAtHlc);
+  static Insertable<DepositEntryRow> custom({
+    Expression<String>? id,
+    Expression<String>? leaseId,
+    Expression<String>? entryType,
+    Expression<int>? amountPaise,
+    Expression<String>? dateIso,
+    Expression<String>? accountId,
+    Expression<String>? linkedFinanceTxnId,
+    Expression<String>? note,
+    Expression<bool>? isDeleted,
+    Expression<String>? updatedAtHlc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (leaseId != null) 'lease_id': leaseId,
+      if (entryType != null) 'entry_type': entryType,
+      if (amountPaise != null) 'amount_paise': amountPaise,
+      if (dateIso != null) 'date_iso': dateIso,
+      if (accountId != null) 'account_id': accountId,
+      if (linkedFinanceTxnId != null)
+        'linked_finance_txn_id': linkedFinanceTxnId,
+      if (note != null) 'note': note,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (updatedAtHlc != null) 'updated_at_hlc': updatedAtHlc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DepositEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? leaseId,
+    Value<String>? entryType,
+    Value<int>? amountPaise,
+    Value<String>? dateIso,
+    Value<String?>? accountId,
+    Value<String?>? linkedFinanceTxnId,
+    Value<String>? note,
+    Value<bool>? isDeleted,
+    Value<String>? updatedAtHlc,
+    Value<int>? rowid,
+  }) {
+    return DepositEntriesCompanion(
+      id: id ?? this.id,
+      leaseId: leaseId ?? this.leaseId,
+      entryType: entryType ?? this.entryType,
+      amountPaise: amountPaise ?? this.amountPaise,
+      dateIso: dateIso ?? this.dateIso,
+      accountId: accountId ?? this.accountId,
+      linkedFinanceTxnId: linkedFinanceTxnId ?? this.linkedFinanceTxnId,
+      note: note ?? this.note,
+      isDeleted: isDeleted ?? this.isDeleted,
+      updatedAtHlc: updatedAtHlc ?? this.updatedAtHlc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (leaseId.present) {
+      map['lease_id'] = Variable<String>(leaseId.value);
+    }
+    if (entryType.present) {
+      map['entry_type'] = Variable<String>(entryType.value);
+    }
+    if (amountPaise.present) {
+      map['amount_paise'] = Variable<int>(amountPaise.value);
+    }
+    if (dateIso.present) {
+      map['date_iso'] = Variable<String>(dateIso.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (linkedFinanceTxnId.present) {
+      map['linked_finance_txn_id'] = Variable<String>(linkedFinanceTxnId.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (updatedAtHlc.present) {
+      map['updated_at_hlc'] = Variable<String>(updatedAtHlc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DepositEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('entryType: $entryType, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('dateIso: $dateIso, ')
+          ..write('accountId: $accountId, ')
+          ..write('linkedFinanceTxnId: $linkedFinanceTxnId, ')
+          ..write('note: $note, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('updatedAtHlc: $updatedAtHlc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6640,6 +10942,16 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $SyncWatermarksTable syncWatermarks = $SyncWatermarksTable(this);
   late final $SyncConflictsTable syncConflicts = $SyncConflictsTable(this);
+  late final $PropertiesTable properties = $PropertiesTable(this);
+  late final $UnitsTable units = $UnitsTable(this);
+  late final $TenantsTable tenants = $TenantsTable(this);
+  late final $LeasesTable leases = $LeasesTable(this);
+  late final $RentChargesTable rentCharges = $RentChargesTable(this);
+  late final $RentPaymentsTable rentPayments = $RentPaymentsTable(this);
+  late final $RentAllocationsTable rentAllocations = $RentAllocationsTable(
+    this,
+  );
+  late final $DepositEntriesTable depositEntries = $DepositEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6658,6 +10970,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     syncFieldClocks,
     syncWatermarks,
     syncConflicts,
+    properties,
+    units,
+    tenants,
+    leases,
+    rentCharges,
+    rentPayments,
+    rentAllocations,
+    depositEntries,
   ];
 }
 
@@ -10135,6 +14455,2220 @@ typedef $$SyncConflictsTableProcessedTableManager =
       SyncConflictRow,
       PrefetchHooks Function()
     >;
+typedef $$PropertiesTableCreateCompanionBuilder = PropertiesCompanion Function({
+  required String id,
+  required String name,
+  Value<String> address,
+  Value<String> notes,
+  Value<bool> isDeleted,
+  required String updatedAtHlc,
+  Value<int> rowid,
+});
+typedef $$PropertiesTableUpdateCompanionBuilder = PropertiesCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<String> address,
+  Value<String> notes,
+  Value<bool> isDeleted,
+  Value<String> updatedAtHlc,
+  Value<int> rowid,
+});
+
+class $$PropertiesTableFilterComposer
+    extends Composer<_$AppDatabase, $PropertiesTable> {
+  $$PropertiesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get address => $composableBuilder(
+    column: $table.address,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PropertiesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PropertiesTable> {
+  $$PropertiesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get address => $composableBuilder(
+    column: $table.address,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PropertiesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PropertiesTable> {
+  $$PropertiesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get address =>
+      $composableBuilder(column: $table.address, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$PropertiesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PropertiesTable,
+          PropertyRow,
+          $$PropertiesTableFilterComposer,
+          $$PropertiesTableOrderingComposer,
+          $$PropertiesTableAnnotationComposer,
+          $$PropertiesTableCreateCompanionBuilder,
+          $$PropertiesTableUpdateCompanionBuilder,
+          (
+            PropertyRow,
+            BaseReferences<_$AppDatabase, $PropertiesTable, PropertyRow>,
+          ),
+          PropertyRow,
+          PrefetchHooks Function()
+        > {
+  $$PropertiesTableTableManager(_$AppDatabase db, $PropertiesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PropertiesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PropertiesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PropertiesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> address = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PropertiesCompanion(
+                id: id,
+                name: name,
+                address: address,
+                notes: notes,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String> address = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => PropertiesCompanion.insert(
+                id: id,
+                name: name,
+                address: address,
+                notes: notes,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PropertiesTable, PropertyRow>(table),
+                  BaseReferences<_$AppDatabase, $PropertiesTable, PropertyRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PropertiesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PropertiesTable,
+      PropertyRow,
+      $$PropertiesTableFilterComposer,
+      $$PropertiesTableOrderingComposer,
+      $$PropertiesTableAnnotationComposer,
+      $$PropertiesTableCreateCompanionBuilder,
+      $$PropertiesTableUpdateCompanionBuilder,
+      (
+        PropertyRow,
+        BaseReferences<_$AppDatabase, $PropertiesTable, PropertyRow>,
+      ),
+      PropertyRow,
+      PrefetchHooks Function()
+    >;
+typedef $$UnitsTableCreateCompanionBuilder = UnitsCompanion Function({
+  required String id,
+  required String propertyId,
+  required String label,
+  Value<String> notes,
+  Value<bool> isDeleted,
+  required String updatedAtHlc,
+  Value<int> rowid,
+});
+typedef $$UnitsTableUpdateCompanionBuilder = UnitsCompanion Function({
+  Value<String> id,
+  Value<String> propertyId,
+  Value<String> label,
+  Value<String> notes,
+  Value<bool> isDeleted,
+  Value<String> updatedAtHlc,
+  Value<int> rowid,
+});
+
+class $$UnitsTableFilterComposer extends Composer<_$AppDatabase, $UnitsTable> {
+  $$UnitsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get propertyId => $composableBuilder(
+    column: $table.propertyId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UnitsTableOrderingComposer
+    extends Composer<_$AppDatabase, $UnitsTable> {
+  $$UnitsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get propertyId => $composableBuilder(
+    column: $table.propertyId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UnitsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $UnitsTable> {
+  $$UnitsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get propertyId => $composableBuilder(
+    column: $table.propertyId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$UnitsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $UnitsTable,
+          UnitRow,
+          $$UnitsTableFilterComposer,
+          $$UnitsTableOrderingComposer,
+          $$UnitsTableAnnotationComposer,
+          $$UnitsTableCreateCompanionBuilder,
+          $$UnitsTableUpdateCompanionBuilder,
+          (UnitRow, BaseReferences<_$AppDatabase, $UnitsTable, UnitRow>),
+          UnitRow,
+          PrefetchHooks Function()
+        > {
+  $$UnitsTableTableManager(_$AppDatabase db, $UnitsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UnitsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UnitsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UnitsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> propertyId = const Value.absent(),
+                Value<String> label = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UnitsCompanion(
+                id: id,
+                propertyId: propertyId,
+                label: label,
+                notes: notes,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String propertyId,
+                required String label,
+                Value<String> notes = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => UnitsCompanion.insert(
+                id: id,
+                propertyId: propertyId,
+                label: label,
+                notes: notes,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UnitsTable, UnitRow>(table),
+                  BaseReferences<_$AppDatabase, $UnitsTable, UnitRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UnitsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $UnitsTable,
+      UnitRow,
+      $$UnitsTableFilterComposer,
+      $$UnitsTableOrderingComposer,
+      $$UnitsTableAnnotationComposer,
+      $$UnitsTableCreateCompanionBuilder,
+      $$UnitsTableUpdateCompanionBuilder,
+      (UnitRow, BaseReferences<_$AppDatabase, $UnitsTable, UnitRow>),
+      UnitRow,
+      PrefetchHooks Function()
+    >;
+typedef $$TenantsTableCreateCompanionBuilder = TenantsCompanion Function({
+  required String id,
+  required String name,
+  Value<String> phone,
+  Value<String> notes,
+  Value<bool> isDeleted,
+  required String updatedAtHlc,
+  Value<int> rowid,
+});
+typedef $$TenantsTableUpdateCompanionBuilder = TenantsCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<String> phone,
+  Value<String> notes,
+  Value<bool> isDeleted,
+  Value<String> updatedAtHlc,
+  Value<int> rowid,
+});
+
+class $$TenantsTableFilterComposer
+    extends Composer<_$AppDatabase, $TenantsTable> {
+  $$TenantsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TenantsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TenantsTable> {
+  $$TenantsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TenantsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TenantsTable> {
+  $$TenantsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get phone =>
+      $composableBuilder(column: $table.phone, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$TenantsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TenantsTable,
+          TenantRow,
+          $$TenantsTableFilterComposer,
+          $$TenantsTableOrderingComposer,
+          $$TenantsTableAnnotationComposer,
+          $$TenantsTableCreateCompanionBuilder,
+          $$TenantsTableUpdateCompanionBuilder,
+          (TenantRow, BaseReferences<_$AppDatabase, $TenantsTable, TenantRow>),
+          TenantRow,
+          PrefetchHooks Function()
+        > {
+  $$TenantsTableTableManager(_$AppDatabase db, $TenantsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TenantsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TenantsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TenantsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> phone = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TenantsCompanion(
+                id: id,
+                name: name,
+                phone: phone,
+                notes: notes,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String> phone = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => TenantsCompanion.insert(
+                id: id,
+                name: name,
+                phone: phone,
+                notes: notes,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TenantsTable, TenantRow>(table),
+                  BaseReferences<_$AppDatabase, $TenantsTable, TenantRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TenantsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TenantsTable,
+      TenantRow,
+      $$TenantsTableFilterComposer,
+      $$TenantsTableOrderingComposer,
+      $$TenantsTableAnnotationComposer,
+      $$TenantsTableCreateCompanionBuilder,
+      $$TenantsTableUpdateCompanionBuilder,
+      (TenantRow, BaseReferences<_$AppDatabase, $TenantsTable, TenantRow>),
+      TenantRow,
+      PrefetchHooks Function()
+    >;
+typedef $$LeasesTableCreateCompanionBuilder = LeasesCompanion Function({
+  required String id,
+  required String unitId,
+  required String tenantId,
+  required int rentPaise,
+  Value<int> dueDay,
+  required String startDateIso,
+  Value<String?> endDateIso,
+  Value<int> depositAgreedPaise,
+  Value<String> status,
+  Value<bool> isDeleted,
+  required String updatedAtHlc,
+  Value<int> rowid,
+});
+typedef $$LeasesTableUpdateCompanionBuilder = LeasesCompanion Function({
+  Value<String> id,
+  Value<String> unitId,
+  Value<String> tenantId,
+  Value<int> rentPaise,
+  Value<int> dueDay,
+  Value<String> startDateIso,
+  Value<String?> endDateIso,
+  Value<int> depositAgreedPaise,
+  Value<String> status,
+  Value<bool> isDeleted,
+  Value<String> updatedAtHlc,
+  Value<int> rowid,
+});
+
+class $$LeasesTableFilterComposer
+    extends Composer<_$AppDatabase, $LeasesTable> {
+  $$LeasesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tenantId => $composableBuilder(
+    column: $table.tenantId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rentPaise => $composableBuilder(
+    column: $table.rentPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dueDay => $composableBuilder(
+    column: $table.dueDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDateIso => $composableBuilder(
+    column: $table.startDateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endDateIso => $composableBuilder(
+    column: $table.endDateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get depositAgreedPaise => $composableBuilder(
+    column: $table.depositAgreedPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LeasesTableOrderingComposer
+    extends Composer<_$AppDatabase, $LeasesTable> {
+  $$LeasesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tenantId => $composableBuilder(
+    column: $table.tenantId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rentPaise => $composableBuilder(
+    column: $table.rentPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dueDay => $composableBuilder(
+    column: $table.dueDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDateIso => $composableBuilder(
+    column: $table.startDateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endDateIso => $composableBuilder(
+    column: $table.endDateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get depositAgreedPaise => $composableBuilder(
+    column: $table.depositAgreedPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LeasesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LeasesTable> {
+  $$LeasesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get unitId =>
+      $composableBuilder(column: $table.unitId, builder: (column) => column);
+
+  GeneratedColumn<String> get tenantId =>
+      $composableBuilder(column: $table.tenantId, builder: (column) => column);
+
+  GeneratedColumn<int> get rentPaise =>
+      $composableBuilder(column: $table.rentPaise, builder: (column) => column);
+
+  GeneratedColumn<int> get dueDay =>
+      $composableBuilder(column: $table.dueDay, builder: (column) => column);
+
+  GeneratedColumn<String> get startDateIso => $composableBuilder(
+    column: $table.startDateIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get endDateIso => $composableBuilder(
+    column: $table.endDateIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get depositAgreedPaise => $composableBuilder(
+    column: $table.depositAgreedPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$LeasesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LeasesTable,
+          LeaseRow,
+          $$LeasesTableFilterComposer,
+          $$LeasesTableOrderingComposer,
+          $$LeasesTableAnnotationComposer,
+          $$LeasesTableCreateCompanionBuilder,
+          $$LeasesTableUpdateCompanionBuilder,
+          (LeaseRow, BaseReferences<_$AppDatabase, $LeasesTable, LeaseRow>),
+          LeaseRow,
+          PrefetchHooks Function()
+        > {
+  $$LeasesTableTableManager(_$AppDatabase db, $LeasesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LeasesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LeasesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LeasesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> unitId = const Value.absent(),
+                Value<String> tenantId = const Value.absent(),
+                Value<int> rentPaise = const Value.absent(),
+                Value<int> dueDay = const Value.absent(),
+                Value<String> startDateIso = const Value.absent(),
+                Value<String?> endDateIso = const Value.absent(),
+                Value<int> depositAgreedPaise = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LeasesCompanion(
+                id: id,
+                unitId: unitId,
+                tenantId: tenantId,
+                rentPaise: rentPaise,
+                dueDay: dueDay,
+                startDateIso: startDateIso,
+                endDateIso: endDateIso,
+                depositAgreedPaise: depositAgreedPaise,
+                status: status,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String unitId,
+                required String tenantId,
+                required int rentPaise,
+                Value<int> dueDay = const Value.absent(),
+                required String startDateIso,
+                Value<String?> endDateIso = const Value.absent(),
+                Value<int> depositAgreedPaise = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => LeasesCompanion.insert(
+                id: id,
+                unitId: unitId,
+                tenantId: tenantId,
+                rentPaise: rentPaise,
+                dueDay: dueDay,
+                startDateIso: startDateIso,
+                endDateIso: endDateIso,
+                depositAgreedPaise: depositAgreedPaise,
+                status: status,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LeasesTable, LeaseRow>(table),
+                  BaseReferences<_$AppDatabase, $LeasesTable, LeaseRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LeasesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LeasesTable,
+      LeaseRow,
+      $$LeasesTableFilterComposer,
+      $$LeasesTableOrderingComposer,
+      $$LeasesTableAnnotationComposer,
+      $$LeasesTableCreateCompanionBuilder,
+      $$LeasesTableUpdateCompanionBuilder,
+      (LeaseRow, BaseReferences<_$AppDatabase, $LeasesTable, LeaseRow>),
+      LeaseRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RentChargesTableCreateCompanionBuilder =
+    RentChargesCompanion Function({
+      required String id,
+      required String leaseId,
+      required String monthKey,
+      required String dueDateIso,
+      required int amountPaise,
+      required String status,
+      Value<bool> isDeleted,
+      required String updatedAtHlc,
+      Value<int> rowid,
+    });
+typedef $$RentChargesTableUpdateCompanionBuilder =
+    RentChargesCompanion Function({
+      Value<String> id,
+      Value<String> leaseId,
+      Value<String> monthKey,
+      Value<String> dueDateIso,
+      Value<int> amountPaise,
+      Value<String> status,
+      Value<bool> isDeleted,
+      Value<String> updatedAtHlc,
+      Value<int> rowid,
+    });
+
+class $$RentChargesTableFilterComposer
+    extends Composer<_$AppDatabase, $RentChargesTable> {
+  $$RentChargesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get monthKey => $composableBuilder(
+    column: $table.monthKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dueDateIso => $composableBuilder(
+    column: $table.dueDateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RentChargesTableOrderingComposer
+    extends Composer<_$AppDatabase, $RentChargesTable> {
+  $$RentChargesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get monthKey => $composableBuilder(
+    column: $table.monthKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dueDateIso => $composableBuilder(
+    column: $table.dueDateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RentChargesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RentChargesTable> {
+  $$RentChargesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get leaseId =>
+      $composableBuilder(column: $table.leaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get monthKey =>
+      $composableBuilder(column: $table.monthKey, builder: (column) => column);
+
+  GeneratedColumn<String> get dueDateIso => $composableBuilder(
+    column: $table.dueDateIso,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$RentChargesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RentChargesTable,
+          RentChargeRow,
+          $$RentChargesTableFilterComposer,
+          $$RentChargesTableOrderingComposer,
+          $$RentChargesTableAnnotationComposer,
+          $$RentChargesTableCreateCompanionBuilder,
+          $$RentChargesTableUpdateCompanionBuilder,
+          (
+            RentChargeRow,
+            BaseReferences<_$AppDatabase, $RentChargesTable, RentChargeRow>,
+          ),
+          RentChargeRow,
+          PrefetchHooks Function()
+        > {
+  $$RentChargesTableTableManager(_$AppDatabase db, $RentChargesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RentChargesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RentChargesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RentChargesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> leaseId = const Value.absent(),
+                Value<String> monthKey = const Value.absent(),
+                Value<String> dueDateIso = const Value.absent(),
+                Value<int> amountPaise = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RentChargesCompanion(
+                id: id,
+                leaseId: leaseId,
+                monthKey: monthKey,
+                dueDateIso: dueDateIso,
+                amountPaise: amountPaise,
+                status: status,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String leaseId,
+                required String monthKey,
+                required String dueDateIso,
+                required int amountPaise,
+                required String status,
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => RentChargesCompanion.insert(
+                id: id,
+                leaseId: leaseId,
+                monthKey: monthKey,
+                dueDateIso: dueDateIso,
+                amountPaise: amountPaise,
+                status: status,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RentChargesTable, RentChargeRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RentChargesTable,
+                    RentChargeRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RentChargesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RentChargesTable,
+      RentChargeRow,
+      $$RentChargesTableFilterComposer,
+      $$RentChargesTableOrderingComposer,
+      $$RentChargesTableAnnotationComposer,
+      $$RentChargesTableCreateCompanionBuilder,
+      $$RentChargesTableUpdateCompanionBuilder,
+      (
+        RentChargeRow,
+        BaseReferences<_$AppDatabase, $RentChargesTable, RentChargeRow>,
+      ),
+      RentChargeRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RentPaymentsTableCreateCompanionBuilder =
+    RentPaymentsCompanion Function({
+      required String id,
+      required String leaseId,
+      required String tenantId,
+      required int amountPaise,
+      required String dateIso,
+      required String accountId,
+      Value<String> paymentMethod,
+      Value<String> note,
+      Value<String?> linkedFinanceTxnId,
+      Value<bool> isVoid,
+      Value<bool> isDeleted,
+      required String createdByMemberId,
+      required String updatedByMemberId,
+      required String updatedAtHlc,
+      Value<int> rowid,
+    });
+typedef $$RentPaymentsTableUpdateCompanionBuilder =
+    RentPaymentsCompanion Function({
+      Value<String> id,
+      Value<String> leaseId,
+      Value<String> tenantId,
+      Value<int> amountPaise,
+      Value<String> dateIso,
+      Value<String> accountId,
+      Value<String> paymentMethod,
+      Value<String> note,
+      Value<String?> linkedFinanceTxnId,
+      Value<bool> isVoid,
+      Value<bool> isDeleted,
+      Value<String> createdByMemberId,
+      Value<String> updatedByMemberId,
+      Value<String> updatedAtHlc,
+      Value<int> rowid,
+    });
+
+class $$RentPaymentsTableFilterComposer
+    extends Composer<_$AppDatabase, $RentPaymentsTable> {
+  $$RentPaymentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tenantId => $composableBuilder(
+    column: $table.tenantId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dateIso => $composableBuilder(
+    column: $table.dateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get linkedFinanceTxnId => $composableBuilder(
+    column: $table.linkedFinanceTxnId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isVoid => $composableBuilder(
+    column: $table.isVoid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdByMemberId => $composableBuilder(
+    column: $table.createdByMemberId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedByMemberId => $composableBuilder(
+    column: $table.updatedByMemberId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RentPaymentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RentPaymentsTable> {
+  $$RentPaymentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tenantId => $composableBuilder(
+    column: $table.tenantId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dateIso => $composableBuilder(
+    column: $table.dateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get linkedFinanceTxnId => $composableBuilder(
+    column: $table.linkedFinanceTxnId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isVoid => $composableBuilder(
+    column: $table.isVoid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdByMemberId => $composableBuilder(
+    column: $table.createdByMemberId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedByMemberId => $composableBuilder(
+    column: $table.updatedByMemberId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RentPaymentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RentPaymentsTable> {
+  $$RentPaymentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get leaseId =>
+      $composableBuilder(column: $table.leaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get tenantId =>
+      $composableBuilder(column: $table.tenantId, builder: (column) => column);
+
+  GeneratedColumn<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dateIso =>
+      $composableBuilder(column: $table.dateIso, builder: (column) => column);
+
+  GeneratedColumn<String> get accountId =>
+      $composableBuilder(column: $table.accountId, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get linkedFinanceTxnId => $composableBuilder(
+    column: $table.linkedFinanceTxnId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isVoid =>
+      $composableBuilder(column: $table.isVoid, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get createdByMemberId => $composableBuilder(
+    column: $table.createdByMemberId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get updatedByMemberId => $composableBuilder(
+    column: $table.updatedByMemberId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$RentPaymentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RentPaymentsTable,
+          RentPaymentRow,
+          $$RentPaymentsTableFilterComposer,
+          $$RentPaymentsTableOrderingComposer,
+          $$RentPaymentsTableAnnotationComposer,
+          $$RentPaymentsTableCreateCompanionBuilder,
+          $$RentPaymentsTableUpdateCompanionBuilder,
+          (
+            RentPaymentRow,
+            BaseReferences<_$AppDatabase, $RentPaymentsTable, RentPaymentRow>,
+          ),
+          RentPaymentRow,
+          PrefetchHooks Function()
+        > {
+  $$RentPaymentsTableTableManager(_$AppDatabase db, $RentPaymentsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RentPaymentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RentPaymentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RentPaymentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> leaseId = const Value.absent(),
+                Value<String> tenantId = const Value.absent(),
+                Value<int> amountPaise = const Value.absent(),
+                Value<String> dateIso = const Value.absent(),
+                Value<String> accountId = const Value.absent(),
+                Value<String> paymentMethod = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String?> linkedFinanceTxnId = const Value.absent(),
+                Value<bool> isVoid = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> createdByMemberId = const Value.absent(),
+                Value<String> updatedByMemberId = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RentPaymentsCompanion(
+                id: id,
+                leaseId: leaseId,
+                tenantId: tenantId,
+                amountPaise: amountPaise,
+                dateIso: dateIso,
+                accountId: accountId,
+                paymentMethod: paymentMethod,
+                note: note,
+                linkedFinanceTxnId: linkedFinanceTxnId,
+                isVoid: isVoid,
+                isDeleted: isDeleted,
+                createdByMemberId: createdByMemberId,
+                updatedByMemberId: updatedByMemberId,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String leaseId,
+                required String tenantId,
+                required int amountPaise,
+                required String dateIso,
+                required String accountId,
+                Value<String> paymentMethod = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String?> linkedFinanceTxnId = const Value.absent(),
+                Value<bool> isVoid = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String createdByMemberId,
+                required String updatedByMemberId,
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => RentPaymentsCompanion.insert(
+                id: id,
+                leaseId: leaseId,
+                tenantId: tenantId,
+                amountPaise: amountPaise,
+                dateIso: dateIso,
+                accountId: accountId,
+                paymentMethod: paymentMethod,
+                note: note,
+                linkedFinanceTxnId: linkedFinanceTxnId,
+                isVoid: isVoid,
+                isDeleted: isDeleted,
+                createdByMemberId: createdByMemberId,
+                updatedByMemberId: updatedByMemberId,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RentPaymentsTable, RentPaymentRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RentPaymentsTable,
+                    RentPaymentRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RentPaymentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RentPaymentsTable,
+      RentPaymentRow,
+      $$RentPaymentsTableFilterComposer,
+      $$RentPaymentsTableOrderingComposer,
+      $$RentPaymentsTableAnnotationComposer,
+      $$RentPaymentsTableCreateCompanionBuilder,
+      $$RentPaymentsTableUpdateCompanionBuilder,
+      (
+        RentPaymentRow,
+        BaseReferences<_$AppDatabase, $RentPaymentsTable, RentPaymentRow>,
+      ),
+      RentPaymentRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RentAllocationsTableCreateCompanionBuilder =
+    RentAllocationsCompanion Function({
+      required String id,
+      required String paymentId,
+      required String chargeId,
+      required int allocatedPaise,
+      Value<bool> isDeleted,
+      required String updatedAtHlc,
+      Value<int> rowid,
+    });
+typedef $$RentAllocationsTableUpdateCompanionBuilder =
+    RentAllocationsCompanion Function({
+      Value<String> id,
+      Value<String> paymentId,
+      Value<String> chargeId,
+      Value<int> allocatedPaise,
+      Value<bool> isDeleted,
+      Value<String> updatedAtHlc,
+      Value<int> rowid,
+    });
+
+class $$RentAllocationsTableFilterComposer
+    extends Composer<_$AppDatabase, $RentAllocationsTable> {
+  $$RentAllocationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get chargeId => $composableBuilder(
+    column: $table.chargeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get allocatedPaise => $composableBuilder(
+    column: $table.allocatedPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RentAllocationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RentAllocationsTable> {
+  $$RentAllocationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get chargeId => $composableBuilder(
+    column: $table.chargeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get allocatedPaise => $composableBuilder(
+    column: $table.allocatedPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RentAllocationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RentAllocationsTable> {
+  $$RentAllocationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentId =>
+      $composableBuilder(column: $table.paymentId, builder: (column) => column);
+
+  GeneratedColumn<String> get chargeId =>
+      $composableBuilder(column: $table.chargeId, builder: (column) => column);
+
+  GeneratedColumn<int> get allocatedPaise => $composableBuilder(
+    column: $table.allocatedPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$RentAllocationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RentAllocationsTable,
+          RentAllocationRow,
+          $$RentAllocationsTableFilterComposer,
+          $$RentAllocationsTableOrderingComposer,
+          $$RentAllocationsTableAnnotationComposer,
+          $$RentAllocationsTableCreateCompanionBuilder,
+          $$RentAllocationsTableUpdateCompanionBuilder,
+          (
+            RentAllocationRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RentAllocationsTable,
+              RentAllocationRow
+            >,
+          ),
+          RentAllocationRow,
+          PrefetchHooks Function()
+        > {
+  $$RentAllocationsTableTableManager(
+    _$AppDatabase db,
+    $RentAllocationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RentAllocationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RentAllocationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RentAllocationsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> paymentId = const Value.absent(),
+                Value<String> chargeId = const Value.absent(),
+                Value<int> allocatedPaise = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RentAllocationsCompanion(
+                id: id,
+                paymentId: paymentId,
+                chargeId: chargeId,
+                allocatedPaise: allocatedPaise,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String paymentId,
+                required String chargeId,
+                required int allocatedPaise,
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => RentAllocationsCompanion.insert(
+                id: id,
+                paymentId: paymentId,
+                chargeId: chargeId,
+                allocatedPaise: allocatedPaise,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RentAllocationsTable, RentAllocationRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RentAllocationsTable,
+                    RentAllocationRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RentAllocationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RentAllocationsTable,
+      RentAllocationRow,
+      $$RentAllocationsTableFilterComposer,
+      $$RentAllocationsTableOrderingComposer,
+      $$RentAllocationsTableAnnotationComposer,
+      $$RentAllocationsTableCreateCompanionBuilder,
+      $$RentAllocationsTableUpdateCompanionBuilder,
+      (
+        RentAllocationRow,
+        BaseReferences<_$AppDatabase, $RentAllocationsTable, RentAllocationRow>,
+      ),
+      RentAllocationRow,
+      PrefetchHooks Function()
+    >;
+typedef $$DepositEntriesTableCreateCompanionBuilder =
+    DepositEntriesCompanion Function({
+      required String id,
+      required String leaseId,
+      required String entryType,
+      required int amountPaise,
+      required String dateIso,
+      Value<String?> accountId,
+      Value<String?> linkedFinanceTxnId,
+      Value<String> note,
+      Value<bool> isDeleted,
+      required String updatedAtHlc,
+      Value<int> rowid,
+    });
+typedef $$DepositEntriesTableUpdateCompanionBuilder =
+    DepositEntriesCompanion Function({
+      Value<String> id,
+      Value<String> leaseId,
+      Value<String> entryType,
+      Value<int> amountPaise,
+      Value<String> dateIso,
+      Value<String?> accountId,
+      Value<String?> linkedFinanceTxnId,
+      Value<String> note,
+      Value<bool> isDeleted,
+      Value<String> updatedAtHlc,
+      Value<int> rowid,
+    });
+
+class $$DepositEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $DepositEntriesTable> {
+  $$DepositEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryType => $composableBuilder(
+    column: $table.entryType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dateIso => $composableBuilder(
+    column: $table.dateIso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get linkedFinanceTxnId => $composableBuilder(
+    column: $table.linkedFinanceTxnId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DepositEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $DepositEntriesTable> {
+  $$DepositEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryType => $composableBuilder(
+    column: $table.entryType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dateIso => $composableBuilder(
+    column: $table.dateIso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get linkedFinanceTxnId => $composableBuilder(
+    column: $table.linkedFinanceTxnId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DepositEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DepositEntriesTable> {
+  $$DepositEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get leaseId =>
+      $composableBuilder(column: $table.leaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get entryType =>
+      $composableBuilder(column: $table.entryType, builder: (column) => column);
+
+  GeneratedColumn<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dateIso =>
+      $composableBuilder(column: $table.dateIso, builder: (column) => column);
+
+  GeneratedColumn<String> get accountId =>
+      $composableBuilder(column: $table.accountId, builder: (column) => column);
+
+  GeneratedColumn<String> get linkedFinanceTxnId => $composableBuilder(
+    column: $table.linkedFinanceTxnId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAtHlc => $composableBuilder(
+    column: $table.updatedAtHlc,
+    builder: (column) => column,
+  );
+}
+
+class $$DepositEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DepositEntriesTable,
+          DepositEntryRow,
+          $$DepositEntriesTableFilterComposer,
+          $$DepositEntriesTableOrderingComposer,
+          $$DepositEntriesTableAnnotationComposer,
+          $$DepositEntriesTableCreateCompanionBuilder,
+          $$DepositEntriesTableUpdateCompanionBuilder,
+          (
+            DepositEntryRow,
+            BaseReferences<
+              _$AppDatabase,
+              $DepositEntriesTable,
+              DepositEntryRow
+            >,
+          ),
+          DepositEntryRow,
+          PrefetchHooks Function()
+        > {
+  $$DepositEntriesTableTableManager(
+    _$AppDatabase db,
+    $DepositEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DepositEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DepositEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DepositEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> leaseId = const Value.absent(),
+                Value<String> entryType = const Value.absent(),
+                Value<int> amountPaise = const Value.absent(),
+                Value<String> dateIso = const Value.absent(),
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> linkedFinanceTxnId = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<String> updatedAtHlc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DepositEntriesCompanion(
+                id: id,
+                leaseId: leaseId,
+                entryType: entryType,
+                amountPaise: amountPaise,
+                dateIso: dateIso,
+                accountId: accountId,
+                linkedFinanceTxnId: linkedFinanceTxnId,
+                note: note,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String leaseId,
+                required String entryType,
+                required int amountPaise,
+                required String dateIso,
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> linkedFinanceTxnId = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required String updatedAtHlc,
+                Value<int> rowid = const Value.absent(),
+              }) => DepositEntriesCompanion.insert(
+                id: id,
+                leaseId: leaseId,
+                entryType: entryType,
+                amountPaise: amountPaise,
+                dateIso: dateIso,
+                accountId: accountId,
+                linkedFinanceTxnId: linkedFinanceTxnId,
+                note: note,
+                isDeleted: isDeleted,
+                updatedAtHlc: updatedAtHlc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DepositEntriesTable, DepositEntryRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $DepositEntriesTable,
+                    DepositEntryRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DepositEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DepositEntriesTable,
+      DepositEntryRow,
+      $$DepositEntriesTableFilterComposer,
+      $$DepositEntriesTableOrderingComposer,
+      $$DepositEntriesTableAnnotationComposer,
+      $$DepositEntriesTableCreateCompanionBuilder,
+      $$DepositEntriesTableUpdateCompanionBuilder,
+      (
+        DepositEntryRow,
+        BaseReferences<_$AppDatabase, $DepositEntriesTable, DepositEntryRow>,
+      ),
+      DepositEntryRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -10165,4 +16699,20 @@ class $AppDatabaseManager {
       $$SyncWatermarksTableTableManager(_db, _db.syncWatermarks);
   $$SyncConflictsTableTableManager get syncConflicts =>
       $$SyncConflictsTableTableManager(_db, _db.syncConflicts);
+  $$PropertiesTableTableManager get properties =>
+      $$PropertiesTableTableManager(_db, _db.properties);
+  $$UnitsTableTableManager get units =>
+      $$UnitsTableTableManager(_db, _db.units);
+  $$TenantsTableTableManager get tenants =>
+      $$TenantsTableTableManager(_db, _db.tenants);
+  $$LeasesTableTableManager get leases =>
+      $$LeasesTableTableManager(_db, _db.leases);
+  $$RentChargesTableTableManager get rentCharges =>
+      $$RentChargesTableTableManager(_db, _db.rentCharges);
+  $$RentPaymentsTableTableManager get rentPayments =>
+      $$RentPaymentsTableTableManager(_db, _db.rentPayments);
+  $$RentAllocationsTableTableManager get rentAllocations =>
+      $$RentAllocationsTableTableManager(_db, _db.rentAllocations);
+  $$DepositEntriesTableTableManager get depositEntries =>
+      $$DepositEntriesTableTableManager(_db, _db.depositEntries);
 }
