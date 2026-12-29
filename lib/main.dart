@@ -47,6 +47,7 @@ class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
       _error = null;
       _canOfferReset = false;
     });
+    AppDatabase? candidateDb;
     try {
       // Read/create the master 256-bit DB key from OS Keychain ONCE at startup.
       final keyStore = FlutterSecureKeyStore();
@@ -57,6 +58,7 @@ class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
       final dbFile = File(p.join(dir.path, 'home_book.db'));
       _dbFile = dbFile;
       final db = AppDatabase.openEncrypted(file: dbFile, encryptionKeyHex: dbKeyHex);
+      candidateDb = db;
 
       // Keep PIN hash, lockout state, and auto-lock settings inside the
       // already-encrypted SQLite database so UI clicks never hit the Keychain.
@@ -97,6 +99,7 @@ class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
         _pinEnabled = pinEnabled;
       });
     } on PlatformException catch (e) {
+      await candidateDb?.close();
       if (!mounted) return;
       final isCanceled = e.code == 'Unexpected security result code' &&
           (e.message?.contains('canceled') ?? false);
@@ -106,6 +109,7 @@ class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
             : 'Secure storage error: ${e.message ?? e.code}';
       });
     } on Object catch (e) {
+      await candidateDb?.close();
       if (!mounted) return;
       final msg = e.toString().toLowerCase();
       final likelyKeyMismatch = msg.contains('not a database') ||
@@ -121,11 +125,11 @@ class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
     }
   }
 
-  Future<void> _confirmResetDb() async {
+  Future<void> _confirmResetDb(BuildContext dialogContext) async {
     final file = _dbFile;
     if (file == null) return;
     final confirmed = await showDialog<bool>(
-      context: context,
+      context: dialogContext,
       builder: (ctx) => AlertDialog(
         title: const Text('Reset Local Database?'),
         content: const Text(
@@ -187,9 +191,11 @@ class _HomeBookBootstrapState extends State<_HomeBookBootstrap> {
                     ),
                     if (_canOfferReset) ...[
                       const SizedBox(height: 8),
-                      OutlinedButton(
-                        onPressed: _confirmResetDb,
-                        child: const Text('Move Old DB Aside & Start Fresh'),
+                      Builder(
+                        builder: (dialogCtx) => OutlinedButton(
+                          onPressed: () => _confirmResetDb(dialogCtx),
+                          child: const Text('Move Old DB Aside & Start Fresh'),
+                        ),
                       ),
                     ],
                   ],
