@@ -170,7 +170,7 @@ class SettingsScreen extends ConsumerWidget {
                         ],
                       ],
                     ),
-                    if (snap.pinEnabled)
+                    if (snap.pinEnabled) ...[
                       SwitchListTile(
                         dense: true,
                         contentPadding: EdgeInsets.zero,
@@ -181,6 +181,41 @@ class SettingsScreen extends ConsumerWidget {
                           await ref.read(homeBookControllerProvider.notifier).refresh();
                         },
                       ),
+                      SwitchListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Lock automatically when app goes to background'),
+                        value: snap.lockOnBackground,
+                        onChanged: (v) async {
+                          await ref.read(appLockServiceProvider).setLockOnBackgroundEnabled(v);
+                          await ref.read(homeBookControllerProvider.notifier).refresh();
+                        },
+                      ),
+                      const SizedBox(height: 6),
+                      DropdownButtonFormField<int>(
+                        initialValue: const [0, 1, 5, 15, 30].contains(snap.autoLockMinutes)
+                            ? snap.autoLockMinutes
+                            : 5,
+                        isDense: true,
+                        decoration: const InputDecoration(
+                          labelText: 'Inactivity auto-lock',
+                          border: OutlineInputBorder(),
+                          isDense: true,
+                        ),
+                        items: const [
+                          DropdownMenuItem(value: 0, child: Text('Off')),
+                          DropdownMenuItem(value: 1, child: Text('1 minute')),
+                          DropdownMenuItem(value: 5, child: Text('5 minutes')),
+                          DropdownMenuItem(value: 15, child: Text('15 minutes')),
+                          DropdownMenuItem(value: 30, child: Text('30 minutes')),
+                        ],
+                        onChanged: (v) async {
+                          if (v == null) return;
+                          await ref.read(appLockServiceProvider).setAutoLockMinutes(v);
+                          await ref.read(homeBookControllerProvider.notifier).refresh();
+                        },
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -205,6 +240,10 @@ class SettingsScreen extends ConsumerWidget {
                         OutlinedButton(
                           onPressed: canBackup ? () => _restoreBackup(context, ref, snap) : null,
                           child: Text(l10n.restoreBackup),
+                        ),
+                        OutlinedButton(
+                          onPressed: () => _verifyBackup(context, ref),
+                          child: const Text('Verify Backup Integrity'),
                         ),
                       ],
                     ),
@@ -440,27 +479,73 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Future<String?> _promptPassphrase(BuildContext context, String title) async {
+  Future<String?> _promptPassphrase(
+    BuildContext context,
+    String title, {
+    bool requireConfirm = false,
+  }) async {
     final ctrl = TextEditingController();
+    final confirmCtrl = TextEditingController();
+    String? error;
     return showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: ctrl,
-          obscureText: true,
-          decoration: const InputDecoration(
-            labelText: 'Backup Passphrase',
-            border: OutlineInputBorder(),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setState) => AlertDialog(
+          title: Text(title),
+          content: SizedBox(
+            width: 340,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: ctrl,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: 'Backup Passphrase',
+                    helperText: requireConfirm ? 'Use 8+ characters for strong encryption.' : null,
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+                if (requireConfirm) ...[
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: confirmCtrl,
+                    obscureText: true,
+                    decoration: const InputDecoration(
+                      labelText: 'Confirm Passphrase',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ],
+                if (error != null) ...[
+                  const SizedBox(height: 6),
+                  Text(error!, style: TextStyle(color: Theme.of(ctx).colorScheme.error)),
+                ],
+              ],
+            ),
           ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            FilledButton(
+              onPressed: () {
+                if (ctrl.text.isEmpty) {
+                  setState(() => error = 'Passphrase cannot be empty.');
+                  return;
+                }
+                if (requireConfirm && ctrl.text != confirmCtrl.text) {
+                  setState(() => error = 'Passphrases do not match.');
+                  return;
+                }
+                if (requireConfirm && ctrl.text.length < 8) {
+                  setState(() => error = 'Use at least 8 characters for backup security.');
+                  return;
+                }
+                Navigator.pop(ctx, ctrl.text);
+              },
+              child: const Text('Continue'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, ctrl.text),
-            child: const Text('Continue'),
-          ),
-        ],
       ),
     );
   }
@@ -470,7 +555,11 @@ class SettingsScreen extends ConsumerWidget {
     WidgetRef ref,
     HomeBookSnapshot snap,
   ) async {
-    final pass = await _promptPassphrase(context, 'Create Encrypted Backup');
+    final pass = await _promptPassphrase(
+      context,
+      'Create Encrypted Backup',
+      requireConfirm: true,
+    );
     if (pass == null || pass.isEmpty) return;
 
     try {
@@ -525,6 +614,40 @@ class SettingsScreen extends ConsumerWidget {
     } on Object catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Restore failed: $e')));
+      }
+    }
+  }
+
+  Future<void> _verifyBackup(BuildContext context, WidgetRef ref) async {
+    final picked = await FilePicker.pickFile(
+      dialogTitle: 'Select .hbbackup File to Verify',
+      type: FileType.any,
+    );
+    if (picked == null || !context.mounted) return;
+    final pass = await _promptPassphrase(context, 'Verify Backup Passphrase');
+    if (pass == null || pass.isEmpty) return;
+
+    try {
+      final content = utf8.decode(await picked.readAsBytes());
+      final info = await ref.read(backupServiceProvider).verifyBackup(
+            encryptedEnvelope: content,
+            passphrase: pass,
+          );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Backup valid: ${info.accounts} accounts, ${info.transactions} txns, ${info.splits} splits.',
+            ),
+            duration: const Duration(seconds: 5),
+          ),
+        );
+      }
+    } on Object catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Backup verification failed: $e')),
+        );
       }
     }
   }

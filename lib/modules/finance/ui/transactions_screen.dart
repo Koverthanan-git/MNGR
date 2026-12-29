@@ -6,6 +6,7 @@ import '../../../core/auth/role.dart';
 import '../../../core/money/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/models.dart';
+import 'statement_import_dialog.dart';
 import 'transaction_form_dialog.dart';
 import 'ui_helpers.dart';
 
@@ -88,12 +89,18 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                         onChanged: (v) => setState(() => _accountFilter = v),
                       ),
                     ),
-                    if (canCreate && snap.accounts.isNotEmpty)
+                    if (canCreate && snap.accounts.isNotEmpty) ...[
                       FilledButton.icon(
                         icon: const Icon(Icons.add, size: 16),
                         label: Text(l10n.newTransaction),
                         onPressed: () => showTransactionFormDialog(context, ref, snap),
                       ),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.upload_file, size: 16),
+                        label: const Text('Import CSV/XLSX/PDF'),
+                        onPressed: () => showStatementImportDialog(context, ref, snap),
+                      ),
+                    ],
                   ],
                 ),
               ),

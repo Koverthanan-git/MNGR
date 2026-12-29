@@ -132,6 +132,29 @@ class BackupService {
     return _crypto.encryptJson(payload, passphrase);
   }
 
+  /// Verifies backup decryption and authentication integrity without altering the database.
+  Future<({
+    int accounts,
+    int transactions,
+    int splits,
+    int members,
+    int presets,
+    String exportedAtIso,
+  })> verifyBackup({
+    required String encryptedEnvelope,
+    required String passphrase,
+  }) async {
+    final payload = await _crypto.decryptJson(encryptedEnvelope, passphrase);
+    return (
+      accounts: (payload['accounts'] as List<dynamic>? ?? const []).length,
+      transactions: (payload['transactions'] as List<dynamic>? ?? const []).length,
+      splits: (payload['transactionSplits'] as List<dynamic>? ?? const []).length,
+      members: (payload['familyMembers'] as List<dynamic>? ?? const []).length,
+      presets: (payload['quickPresets'] as List<dynamic>? ?? const []).length,
+      exportedAtIso: (payload['exportedAtIso'] as String?) ?? '',
+    );
+  }
+
   Future<void> restoreEncryptedBackup({
     required FamilyMember actor,
     required String encryptedEnvelope,

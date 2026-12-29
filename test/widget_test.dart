@@ -95,7 +95,7 @@ void main() {
     await tester.enterText(find.widgetWithText(TextField, 'Enter PIN'), '0000');
     await tester.tap(find.widgetWithText(FilledButton, 'Unlock Home Book'));
     await tester.pumpAndSettle();
-    expect(find.text('Incorrect PIN'), findsOneWidget);
+    expect(find.textContaining('Incorrect PIN'), findsOneWidget);
 
     await tester.enterText(find.widgetWithText(TextField, 'Enter PIN'), '1357');
     await tester.tap(find.widgetWithText(FilledButton, 'Unlock Home Book'));

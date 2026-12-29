@@ -48,7 +48,11 @@ dependencies:
   path: ^1.9.1
   uuid: ^4.7.0
   intl: ^0.20.3
-
+  csv: ^9.0.0
+  pdf_document: ^16.6.0
+  pdf_graphics: ^16.6.0
+  archive: ^4.8.3
+  xml: ^7.4.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

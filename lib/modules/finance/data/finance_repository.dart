@@ -8,6 +8,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/sync/hlc.dart';
 import '../domain/balance_engine.dart';
 import '../domain/models.dart';
+import '../domain/statement_parser.dart';
 import '../domain/transaction_validator.dart';
 
 class FinanceRepository {
@@ -701,6 +702,124 @@ class FinanceRepository {
           .map((l) => (categoryId: l.categoryId, amountPaise: l.amountPaise, note: l.note))
           .toList(growable: false),
     );
+  }
+
+  /// Imports reviewed historical statement rows atomically.
+  /// When [preserveCurrentBalances] is true, each affected account's opening balance
+  /// is shifted by the inverse of the imported net delta so current derived balances
+  /// remain completely unchanged while past transactions appear in the ledger.
+  Future<({int importedCount, Map<String, int> openingAdjustmentsPaise})> importTransactions({
+    required FamilyMember actor,
+    required List<StatementDraftRow> rows,
+    required bool preserveCurrentBalances,
+  }) async {
+    RoleGuard.requireAllowed(actor: actor, action: DomainAction.createTransaction);
+
+    final selected = rows.where((r) => r.include).toList(growable: false);
+    if (selected.isEmpty) {
+      return (importedCount: 0, openingAdjustmentsPaise: const <String, int>{});
+    }
+
+    final accounts = await getAccounts(includeArchived: true);
+    final accountsById = {for (final a in accounts) a.id: a};
+    final categoriesById = {for (final c in await getCategories()) c.id: c};
+    final hlc = nextHlc();
+
+    // Validate all selected rows BEFORE writing anything.
+    final builtTxns = <TransactionRecord>[];
+    final netImpactByAccount = <String, int>{};
+
+    for (final row in selected) {
+      final txnId = nextId();
+      final candidate = TransactionRecord(
+        id: txnId,
+        type: row.type,
+        accountId: row.accountId,
+        toAccountId: row.type == TransactionType.transfer ? row.toAccountId : null,
+        categoryId: row.type == TransactionType.transfer ? null : row.categoryId,
+        amountPaise: row.amountPaise,
+        dateIso: row.dateIso.trim(),
+        payee: row.payee.trim(),
+        paymentMethod: row.paymentMethod,
+        note: row.note.trim(),
+        status: row.status,
+        toStatus: row.type == TransactionType.transfer ? row.status : null,
+        linkedModule: 'import',
+        createdByMemberId: actor.id,
+        updatedByMemberId: actor.id,
+        updatedAtHlc: hlc,
+      );
+
+      TransactionValidator.validate(
+        candidate,
+        accountsById: accountsById,
+        categoriesById: categoriesById,
+      );
+      builtTxns.add(candidate);
+
+      if (candidate.status != TransactionStatus.voided) {
+        switch (candidate.type) {
+          case TransactionType.expense:
+            netImpactByAccount[candidate.accountId] =
+                (netImpactByAccount[candidate.accountId] ?? 0) - candidate.amountPaise;
+          case TransactionType.income:
+            netImpactByAccount[candidate.accountId] =
+                (netImpactByAccount[candidate.accountId] ?? 0) + candidate.amountPaise;
+          case TransactionType.transfer:
+            netImpactByAccount[candidate.accountId] =
+                (netImpactByAccount[candidate.accountId] ?? 0) - candidate.amountPaise;
+            if (candidate.toAccountId != null) {
+              netImpactByAccount[candidate.toAccountId!] =
+                  (netImpactByAccount[candidate.toAccountId!] ?? 0) + candidate.amountPaise;
+            }
+        }
+      }
+    }
+
+    final openingAdjustments = <String, int>{};
+    await _db.transaction(() async {
+      for (final txn in builtTxns) {
+        await _db.into(_db.transactions).insert(
+              TransactionsCompanion.insert(
+                id: txn.id,
+                type: txn.type.storageValue,
+                accountId: txn.accountId,
+                toAccountId: Value(txn.toAccountId),
+                categoryId: Value(txn.categoryId),
+                amountPaise: txn.amountPaise,
+                dateIso: txn.dateIso,
+                payee: Value(txn.payee),
+                paymentMethod: Value(txn.paymentMethod.storageValue),
+                note: Value(txn.note),
+                status: Value(txn.status.storageValue),
+                toStatus: Value(txn.toStatus?.storageValue),
+                linkedModule: Value(txn.linkedModule),
+                isDeleted: const Value(false),
+                createdByMemberId: txn.createdByMemberId,
+                updatedByMemberId: txn.updatedByMemberId,
+                updatedAtHlc: txn.updatedAtHlc,
+              ),
+            );
+      }
+
+      if (preserveCurrentBalances) {
+        for (final entry in netImpactByAccount.entries) {
+          final acc = accountsById[entry.key];
+          if (acc == null || entry.value == 0) continue;
+          final adj = -entry.value;
+          openingAdjustments[acc.id] = adj;
+          await (_db.update(_db.accounts)..where((t) => t.id.equals(acc.id))).write(
+            AccountsCompanion(
+              openingBalancePaise: Value(acc.openingBalancePaise + adj),
+              updatedByMemberId: Value(actor.id),
+              updatedAtHlc: Value(hlc),
+            ),
+          );
+        }
+      }
+    });
+
+    return (importedCount: builtTxns.length, openingAdjustmentsPaise: openingAdjustments);
   }
 
   Future<NetWorthSummary> computeNetWorth() async {

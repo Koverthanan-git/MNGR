@@ -8,6 +8,7 @@ import '../core/sync/hlc.dart';
 import '../modules/finance/data/finance_repository.dart';
 import '../modules/finance/domain/balance_engine.dart';
 import '../modules/finance/domain/models.dart';
+import '../modules/finance/domain/statement_parser.dart';
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   throw UnimplementedError('appDatabaseProvider must be overridden at startup');
@@ -57,6 +58,8 @@ class HomeBookSnapshot {
     required this.defaultsByType,
     required this.pinEnabled,
     required this.biometricEnabled,
+    required this.autoLockMinutes,
+    required this.lockOnBackground,
   });
 
   final FamilyMember activeMember;
@@ -70,6 +73,8 @@ class HomeBookSnapshot {
   final Map<TransactionType, ({String? accountId, String? categoryId})> defaultsByType;
   final bool pinEnabled;
   final bool biometricEnabled;
+  final int autoLockMinutes;
+  final bool lockOnBackground;
 
   AccountRecord? accountById(String id) {
     for (final a in accounts) {
@@ -120,6 +125,8 @@ class HomeBookController extends AsyncNotifier<HomeBookSnapshot> {
       defaultsByType: defaults,
       pinEnabled: await lock.isPinEnabled(),
       biometricEnabled: await lock.isBiometricEnabled(),
+      autoLockMinutes: await lock.getAutoLockMinutes(),
+      lockOnBackground: await lock.isLockOnBackgroundEnabled(),
     );
   }
 
@@ -297,6 +304,20 @@ class HomeBookController extends AsyncNotifier<HomeBookSnapshot> {
           presetId: presetId,
         );
     await refresh();
+  }
+
+  Future<({int importedCount, Map<String, int> openingAdjustmentsPaise})> importTransactions({
+    required List<StatementDraftRow> rows,
+    required bool preserveCurrentBalances,
+  }) async {
+    final snap = state.value!;
+    final result = await ref.read(financeRepositoryProvider).importTransactions(
+          actor: snap.activeMember,
+          rows: rows,
+          preserveCurrentBalances: preserveCurrentBalances,
+        );
+    await refresh();
+    return result;
   }
 }
 
