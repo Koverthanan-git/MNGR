@@ -6,6 +6,7 @@ import '../modules/finance/ui/accounts_screen.dart';
 import '../modules/finance/ui/budgets_screen.dart';
 import '../modules/finance/ui/overview_screen.dart';
 import '../modules/finance/ui/planning_screen.dart';
+import '../modules/finance/ui/reports_screen.dart';
 import '../modules/finance/ui/transactions_screen.dart';
 import '../modules/finance/ui/trash_screen.dart';
 import '../modules/rental/ui/rental_screen.dart';
@@ -35,6 +36,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       (label: l10n.navTransactions, icon: Icons.receipt_long_outlined, screen: const TransactionsScreen()),
       (label: 'Budgets', icon: Icons.pie_chart_outline, screen: const BudgetsScreen()),
       (label: 'Planning', icon: Icons.event_repeat, screen: const PlanningScreen()),
+      (label: 'Reports', icon: Icons.bar_chart, screen: const ReportsScreen()),
       if (rentalEnabled)
         (label: 'Rental', icon: Icons.home_work_outlined, screen: const RentalScreen()),
       (label: 'Sync', icon: Icons.sync, screen: const SyncScreen()),
@@ -49,20 +51,56 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         title: Text(l10n.appTitle),
         toolbarHeight: 48,
       ),
+      drawer: isWide
+          ? null
+          : Drawer(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  DrawerHeader(
+                    margin: EdgeInsets.zero,
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Text(l10n.appTitle, style: Theme.of(context).textTheme.titleLarge),
+                    ),
+                  ),
+                  for (var i = 0; i < tabs.length; i++)
+                    ListTile(
+                      dense: true,
+                      selected: i == idx,
+                      leading: Icon(tabs[i].icon),
+                      title: Text(tabs[i].label),
+                      onTap: () {
+                        setState(() => _selectedIndex = i);
+                        Navigator.pop(context);
+                      },
+                    ),
+                ],
+              ),
+            ),
       body: isWide
           ? Row(
               children: [
-                NavigationRail(
-                  selectedIndex: idx,
-                  labelType: NavigationRailLabelType.all,
-                  onDestinationSelected: (i) => setState(() => _selectedIndex = i),
-                  destinations: [
-                    for (final d in tabs)
-                      NavigationRailDestination(
-                        icon: Icon(d.icon),
-                        label: Text(d.label),
+                LayoutBuilder(
+                  builder: (ctx, constraints) => SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                      child: IntrinsicHeight(
+                        child: NavigationRail(
+                          selectedIndex: idx,
+                          labelType: NavigationRailLabelType.all,
+                          onDestinationSelected: (i) => setState(() => _selectedIndex = i),
+                          destinations: [
+                            for (final d in tabs)
+                              NavigationRailDestination(
+                                icon: Icon(d.icon),
+                                label: Text(d.label),
+                              ),
+                          ],
+                        ),
                       ),
-                  ],
+                    ),
+                  ),
                 ),
                 const VerticalDivider(width: 1),
                 Expanded(child: tabs[idx].screen),
@@ -73,10 +111,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           ? null
           : NavigationBar(
               height: 60,
-              selectedIndex: idx,
+              selectedIndex: idx < 4 ? idx : 0,
               onDestinationSelected: (i) => setState(() => _selectedIndex = i),
               destinations: [
-                for (final d in tabs) NavigationDestination(icon: Icon(d.icon), label: d.label),
+                for (var i = 0; i < 4; i++)
+                  NavigationDestination(icon: Icon(tabs[i].icon), label: tabs[i].label),
               ],
             ),
     );

@@ -67,6 +67,40 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                     if (isOwner) ...[
                       const SizedBox(height: 8),
+                      for (final m in snap.members)
+                        ListTile(
+                          dense: true,
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(m.name),
+                          trailing: DropdownButton<FamilyRole>(
+                            value: m.role,
+                            onChanged: (newRole) async {
+                              if (newRole == null || newRole == m.role) return;
+                              final activeOwners = snap.members
+                                  .where((x) => x.role == FamilyRole.owner && x.isActive)
+                                  .length;
+                              if (m.role == FamilyRole.owner &&
+                                  newRole != FamilyRole.owner &&
+                                  activeOwners <= 1) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Cannot demote the last active Owner.'),
+                                  ),
+                                );
+                                return;
+                              }
+                              await ref.read(homeBookControllerProvider.notifier).saveFamilyMember(
+                                    id: m.id,
+                                    name: m.name,
+                                    role: newRole,
+                                  );
+                            },
+                            items: FamilyRole.values
+                                .map((r) => DropdownMenuItem(value: r, child: Text(r.storageValue)))
+                                .toList(),
+                          ),
+                        ),
+                      const SizedBox(height: 4),
                       OutlinedButton.icon(
                         icon: const Icon(Icons.person_add, size: 16),
                         label: const Text('Add Family Member'),
@@ -246,6 +280,33 @@ class SettingsScreen extends ConsumerWidget {
                           child: const Text('Verify Backup Integrity'),
                         ),
                       ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Language', style: Theme.of(context).textTheme.titleSmall),
+                    const SizedBox(height: 8),
+                    DropdownButtonFormField<String>(
+                      initialValue: snap.localeCode,
+                      isDense: true,
+                      decoration: const InputDecoration(border: OutlineInputBorder(), isDense: true),
+                      items: const [
+                        DropdownMenuItem(value: 'en', child: Text('English')),
+                        DropdownMenuItem(value: 'ta', child: Text('தமிழ் (Tamil)')),
+                      ],
+                      onChanged: (v) async {
+                        if (v == null) return;
+                        await ref.read(financeRepositoryProvider).setSetting('app_locale', v);
+                        await ref.read(homeBookControllerProvider.notifier).refresh();
+                      },
                     ),
                   ],
                 ),

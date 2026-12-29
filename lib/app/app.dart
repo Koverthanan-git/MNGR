@@ -79,11 +79,13 @@ class _HomeBookAppState extends ConsumerState<HomeBookApp> with WidgetsBindingOb
   @override
   Widget build(BuildContext context) {
     final unlocked = ref.watch(appUnlockedProvider);
+    final localeCode = ref.watch(homeBookControllerProvider).value?.localeCode ?? 'en';
 
     return Listener(
       behavior: HitTestBehavior.translucent,
       onPointerDown: (_) => _resetIdleTimer(),
       child: MaterialApp(
+        locale: Locale(localeCode),
         onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appTitle,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

@@ -97,11 +97,23 @@ jobs:
         shell: pwsh
         run: Compress-Archive -Path "build/windows/x64/runner/Release/*" -DestinationPath "home-book-windows-x64.zip" -Force
 
+      - name: Build Windows Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (Test-Path $iscc) {
+            & $iscc "packaging\windows\home_book.iss"
+          } else {
+            Write-Host "Inno Setup not found; skipping .exe installer"
+          }
+
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
           name: home-book-windows-x64
-          path: home-book-windows-x64.zip
+          path: |
+            home-book-windows-x64.zip
+            build/windows/installer/*.exe
           retention-days: 30
 
       - name: Publish latest Windows zip to GitHub Release
@@ -114,3 +126,6 @@ jobs:
             gh release create $tag --title "Latest Home Book Build" --notes "Auto-built Android APK and Windows bundle." --prerelease
           }
           gh release upload $tag home-book-windows-x64.zip --clobber
+          if (Test-Path "build/windows/installer/HomeBook-Setup-x64.exe") {
+            gh release upload $tag "build/windows/installer/HomeBook-Setup-x64.exe" --clobber
+          }

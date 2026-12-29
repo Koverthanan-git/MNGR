@@ -134,6 +134,7 @@ class HomeBookSnapshot {
     required this.pairedDevices,
     required this.syncConflicts,
     required this.rentalEnabled,
+    required this.localeCode,
   });
 
   final FamilyMember activeMember;
@@ -154,6 +155,7 @@ class HomeBookSnapshot {
   final List<PairedDeviceRecord> pairedDevices;
   final List<SyncConflictRecord> syncConflicts;
   final bool rentalEnabled;
+  final String localeCode;
 
   AccountRecord? accountById(String id) {
     for (final a in accounts) {
@@ -198,6 +200,7 @@ class HomeBookController extends AsyncNotifier<HomeBookSnapshot> {
     final pairedDevices = await syncEngine.listPairedDevices();
     final syncConflicts = await syncEngine.listConflicts();
     final rentalEnabled = (await repo.getSetting('rental_enabled')) == 'true';
+    final localeCode = (await repo.getSetting('app_locale')) ?? 'en';
 
     return HomeBookSnapshot(
       activeMember: activeMember,
@@ -218,6 +221,7 @@ class HomeBookController extends AsyncNotifier<HomeBookSnapshot> {
       pairedDevices: pairedDevices,
       syncConflicts: syncConflicts,
       rentalEnabled: rentalEnabled,
+      localeCode: localeCode,
     );
   }
 

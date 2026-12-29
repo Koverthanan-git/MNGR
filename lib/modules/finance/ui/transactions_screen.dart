@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -5,6 +9,7 @@ import '../../../app/providers.dart';
 import '../../../core/auth/role.dart';
 import '../../../core/money/money.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/csv_exporter.dart';
 import '../domain/models.dart';
 import 'statement_import_dialog.dart';
 import 'transaction_form_dialog.dart';
@@ -101,6 +106,23 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                         onPressed: () => showStatementImportDialog(context, ref, snap),
                       ),
                     ],
+                    if (snap.transactions.isNotEmpty)
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.download, size: 16),
+                        label: const Text('Export CSV'),
+                        onPressed: () async {
+                          final csvData = CsvExporter.exportTransactions(
+                            transactions: snap.transactions,
+                            accountsById: {for (final a in snap.accounts) a.id: a},
+                            categoriesById: {for (final c in snap.categories) c.id: c},
+                          );
+                          await FilePicker.saveFile(
+                            dialogTitle: 'Export Ledger CSV',
+                            fileName: 'home-book-ledger.csv',
+                            bytes: Uint8List.fromList(utf8.encode(csvData)),
+                          );
+                        },
+                      ),
                   ],
                 ),
               ),
